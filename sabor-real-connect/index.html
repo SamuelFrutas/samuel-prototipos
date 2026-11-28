@@ -97,7 +97,7 @@ button,.btn,.filter,.tab,.tools button,.sendrow button,.chathead select{touch-ac
 .whatsapp-avatar.no-photo img~span{display:grid}
 .whatsapp-source-note{font-size:11px;line-height:1.4;color:#607267;background:#f0f7f2;border:1px solid #dcece1;border-radius:9px;padding:9px 11px;margin:-3px 0 10px}
 @media(max-width:740px){.whatsapp-source-note{font-size:10px;padding:8px 9px;margin-bottom:9px}}
-</style></head><body>
+.bubble.selectable{cursor:pointer;outline:2px solid transparent}.bubble.selectable.selected{outline:2px solid #238456;background:#e1f3e7}.bubble.selectable .select-mark{display:inline-grid;place-items:center;width:17px;height:17px;border:1px solid #a8b9ae;border-radius:50%;font-size:10px;margin-right:6px;vertical-align:middle;color:white}.bubble.selectable.selected .select-mark{background:#176b4b;border-color:#176b4b}.selection-hint{background:#edf7f0;color:#286346;padding:7px 12px;font-size:11px;text-align:center}.tools button.selection-active{background:#e5f4ec;border-color:#9bc9aa;color:#176b4b;font-weight:800}</style></head><body>
 <div class="app"><aside class="side" id="side"><div class="brand"><div class="logo">SR</div><div><b>Sabor Real</b><small>Connect · Central de conversas</small></div></div>
 <div><div class="navlabel">Principal</div><nav class="nav"><button class="active" data-page="conversations"><span>◫</span>Conversas <i id="navcount">3</i></button><button data-page="orders"><span>▤</span>Encomendas</button><button data-page="quicksettings"><span>☷</span>Respostas rápidas</button></nav></div>
 <div class="sidefoot"><span class="pill">● MODO DEMONSTRAÇÃO</span><p>Protótipo interativo. Dados salvos neste navegador.</p></div></aside>
@@ -110,7 +110,7 @@ const seed=[
 {id:3,name:"Carlos Henrique",phone:"(28) 99702-1188",initials:"CH",status:"all",time:"Ontem",preview:"Obrigado, fico no aguardo.",unread:0,messages:[["in","Você tem água de coco de 500 ml?","Ontem"],["out","Temos sim!","Ontem"],["in","Obrigado, fico no aguardo.","Ontem"]]},
 {id:4,name:"Pousada Mar Azul",phone:"(28) 99933-6102",initials:"MA",status:"done",time:"Ontem",preview:"Recebido certinho, obrigado!",unread:0,messages:[["in","Pedido recebido certinho, obrigado!","Ontem"],["out","Nós que agradecemos!","Ontem"]]},
 {id:5,name:"Ana Paula",phone:"(28) 99802-4411",initials:"AP",status:"work",time:"Seg",preview:"Vou querer 2 melancias e 1 caixa de morango.",unread:0,messages:[["in","Vou querer 2 melancias e 1 caixa de morango.","Seg"],["out","Anotado, Ana!","Seg"]]}];
-let data=readData(),page="conversations",chosen=1,filter="all",draft="",orderDraft=[];
+let data=readData(),page="conversations",chosen=1,filter="all",draft="",orderDraft=[],selectionMode=false,selectedMessageIndexes=[];
 function readData(){try{return JSON.parse(localStorage.getItem("sabor-connect-demo"))||{}}catch(e){return{}}}
 let chats=data.chats||seed;chats.forEach(c=>{if(c.status==="wait")c.status="all"});let tasks=data.tasks||[{id:1,text:"Confirmar entrega da Mariana",when:"Hoje · 10:30",done:false},{id:2,text:"Separar banana para Sabor da Praia",when:"Hoje · 11:00",done:false},{id:3,text:"Retornar ligação do fornecedor",when:"Hoje · 14:00",done:false},{id:4,text:"Conferir encomenda da Pousada",when:"Amanhã",done:true}],orders=data.orders||[],quickMessages=data.quickMessages||["Bom dia! Como posso ajudar?","Pedido recebido! Vou confirmar os itens e já retorno.","Seu pedido está em separação.","Seu pedido saiu para entrega. Obrigado pela preferência!","No momento não temos esse produto disponível."];
 function persist(){localStorage.setItem("sabor-connect-demo",JSON.stringify({chats:chats,tasks:tasks,orders:orders,quickMessages:quickMessages}))}
@@ -134,6 +134,8 @@ function refreshBoard(){let q=(document.getElementById("boardsearch")?.value||""
 function setFilter(next){filter=next;document.getElementById("layout").classList.remove("chatopen");refreshBoard()}
 function backToChats(){document.getElementById("layout").classList.remove("chatopen");refreshBoard()}
 function selectChat(id){chosen=id;let c=chats.find(x=>x.id===id);c.unread=0;persist();document.getElementById("layout").classList.add("chatopen");document.getElementById("chatview").innerHTML=chatView();document.getElementById("navcount").textContent=chats.filter(x=>x.unread).length}
+function toggleMessageSelectionMode(){selectionMode=!selectionMode;selectedMessageIndexes=[];document.getElementById("chatview").innerHTML=chatView()}
+function toggleMessageSelection(index){if(!selectionMode)return;const pos=selectedMessageIndexes.indexOf(index);if(pos>=0)selectedMessageIndexes.splice(pos,1);else selectedMessageIndexes.push(index);document.getElementById("chatview").innerHTML=chatView();const box=document.querySelector(".messages");if(box)box.scrollTop=box.scrollHeight}
 function changeStatus(id,s){let c=chats.find(x=>x.id===id);c.status=s;persist();refreshBoard();document.getElementById("chatview").innerHTML=chatView();notify("Situação atualizada")}
 function sendMessage(){let i=document.getElementById("message"),c=chats.find(x=>x.id===chosen);if(!i.value.trim())return;let now=new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});c.messages.push(["out",i.value.trim(),now]);c.preview=i.value.trim();c.time=now;persist();document.getElementById("chatview").innerHTML=chatView();notify("Mensagem adicionada à demonstração")}
 
