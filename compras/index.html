@@ -51,7 +51,33 @@ body.drawer-open{overflow:hidden}body.drawer-open .drawer-backdrop{opacity:1;vis
 @media(min-width:641px){
  .side-drawer{width:300px}.app{padding-top:20px}
 }
-@media(max-width:640px){.top{margin-bottom:5px;gap:8px}.menu-trigger{width:36px;height:36px;flex-basis:36px}.intro{margin:2px 0 6px}.intro h1{font-size:18px}.intro p{display:none}.panelhead{margin-bottom:8px}.panel{padding:11px}.product-order strong{font-size:18px;font-weight:900}.product-order .field label{font-size:13px;font-weight:900;color:#263d30}.product-order input,.product-order select{font-size:15px;font-weight:750}.product-order .supplier-select select{font-size:13px}.product-order .qty-control input{font-size:16px;font-weight:850}}\n</style><!-- Ajuste mobile: unidade, quantidade e fornecedor alinhados na mesma linha -->
+@media(max-width:640px){.top{margin-bottom:5px;gap:8px}.menu-trigger{width:36px;height:36px;flex-basis:36px}.intro{margin:2px 0 6px}.intro h1{font-size:18px}.intro p{display:none}.panelhead{margin-bottom:8px}.panel{padding:11px}.product-order strong{font-size:18px;font-weight:900}.product-order .field label{font-size:13px;font-weight:900;color:#263d30}.product-order input,.product-order select{font-size:15px;font-weight:750}.product-order .supplier-select select{font-size:13px}.product-order .qty-control input{font-size:16px;font-weight:850}}\n
+/* Correção definitiva: fornecedor abaixo dos controles, sem sobreposição no celular */
+@media(max-width:640px){
+  .product-order{
+    grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) !important;
+    column-gap:8px !important;
+    row-gap:9px !important;
+  }
+  .product-order>div:first-child{grid-column:1/-1 !important}
+  .product-order>.supplier-select{
+    grid-column:1/-1 !important;
+    width:100% !important;
+    min-width:0 !important;
+  }
+  .product-order>.supplier-select select{
+    display:block;
+    width:100% !important;
+    min-height:48px;
+    font-size:15px;
+    padding:10px 12px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .product-order .qty-control{width:100%;justify-content:flex-start}
+}
+</style><!-- Ajuste mobile: unidade, quantidade e fornecedor alinhados na mesma linha -->
 </head>
 <body><main class="app">
 <header class="top"><button class="menu-trigger" id="menuOpen" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button><div class="brand"><div class="logo">SR</div><div><b>Hortifruti Sabor Real</b><small>Central de compras</small></div></div><span class="demo">PROTÓTIPO · TESTE</span></header>
