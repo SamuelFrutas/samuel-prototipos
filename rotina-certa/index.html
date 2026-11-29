@@ -282,13 +282,13 @@ function noteDate(v){return new Date(v).toLocaleString("pt-BR",{day:"2-digit",mo
 function setupVoiceEditor(buttonId,editor,getSavedRange){
  const button=$(buttonId);if(!button||!editor)return;
  const fieldKey=buttonId;let recognition=null,listening=false;
- const setListening=value=>{listening=value;button.classList.toggle("listening",value);button.setAttribute("aria-label",value?"Concluir gravação":"Falar texto da nota");button.title=value?"Toque para concluir a gravação":"Toque para começar a falar"};
+ const setListening=value=>{listening=value;button.dataset.listening=String(value);button.classList.toggle("listening",value);button.setAttribute("aria-label",value?"Concluir gravação":"Falar texto da nota");button.title=value?"Toque para concluir a gravação":"Toque para começar a falar"};
  const insertTranscript=transcript=>{const clean=String(transcript||"").trim();if(!clean)return;editor.focus({preventScroll:true});const selection=window.getSelection();let range=getSavedRange?.();if(!range){range=document.createRange();range.selectNodeContents(editor);range.collapse(false)}range.deleteContents();const textNode=document.createTextNode((editor.textContent.trim()?" ":"")+clean+" ");range.insertNode(textNode);range.setStartAfter(textNode);range.collapse(true);selection.removeAllRanges();selection.addRange(range);editor.dispatchEvent(new Event("input",{bubbles:true}))};
  window.RotinaCertaVoiceCallbacks=window.RotinaCertaVoiceCallbacks||{};
  window.RotinaCertaVoiceCallbacks[fieldKey]=insertTranscript;
  const native=window.RotinaCertaAndroid;
  if(native&&typeof native.startSpeechRecognition==="function"&&typeof native.stopSpeechRecognition==="function"){
-  button.onclick=()=>{if(listening){native.stopSpeechRecognition();return}setListening(true);try{native.startSpeechRecognition(fieldKey)}catch(error){setListening(false);alert("Não foi possível iniciar o microfone.")}};
+  button.onclick=()=>{if(button.dataset.listening==="true"){native.stopSpeechRecognition();return}setListening(true);try{native.startSpeechRecognition(fieldKey)}catch(error){setListening(false);alert("Não foi possível iniciar o microfone.")}};
   return;
  }
  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -406,7 +406,7 @@ function setupVoiceInput(buttonId,inputId){
  if(!SpeechRecognition){button.disabled=true;button.title="O microfone estará disponível na versão APK";return}
  button.onclick=()=>{if(recognition){recognition.stop();return}recognition=new SpeechRecognition();recognition.lang="pt-BR";recognition.interimResults=false;recognition.maxAlternatives=1;setListening(true);recognition.onresult=event=>insertTranscript(event.results?.[0]?.[0]?.transcript);recognition.onerror=event=>{if(event.error!=="no-speech"&&event.error!=="aborted")alert("Não foi possível reconhecer a fala. Verifique a permissão do microfone e tente novamente.")};recognition.onend=()=>{recognition=null;setListening(false)};try{recognition.start()}catch(error){recognition=null;setListening(false);alert("Não foi possível iniciar o microfone. Tente novamente.")}};
 }
-window.onNativeSpeechResult=function(fieldKey,transcript){const callback=window.RotinaCertaVoiceCallbacks?.[fieldKey];if(callback)callback(transcript);document.querySelectorAll(".voice-input-button.listening").forEach(button=>{button.classList.remove("listening");button.setAttribute("aria-label","Falar texto")})};
+window.onNativeSpeechResult=function(fieldKey,transcript){const callback=window.RotinaCertaVoiceCallbacks?.[fieldKey];if(callback)callback(transcript);document.querySelectorAll(".voice-input-button.listening").forEach(button=>{button.dataset.listening="false";button.classList.remove("listening");button.setAttribute("aria-label","Falar texto")})};
 window.onNativeSpeechError=function(fieldKey,message){document.querySelectorAll(".voice-input-button.listening").forEach(button=>{button.classList.remove("listening");button.setAttribute("aria-label","Falar texto")});if(message)alert(message)};
 
 function openModal(preferredSessionId=null){editing=null;$("taskform").reset();$("taskdate").value="2026-11-22";$("tasksession").innerHTML=sessions.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join("");if(preferredSessionId&&sessions.some(x=>x.id===preferredSessionId))$("tasksession").value=preferredSessionId;refreshRoutineOptions();$("tasksession").onchange=refreshRoutineOptions;$("modaltitle").textContent="Nova tarefa";$("customrepeat").hidden=true;updateCustomRepeat();$("modalback").classList.add("show")}
