@@ -17,6 +17,11 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.webkit.WebChromeClient
+import android.webkit.CookieManager
+import java.net.URLEncoder
 import android.widget.Toast
 
 class MainActivity : Activity() {
@@ -140,6 +145,7 @@ class MainActivity : Activity() {
         root.addView(source, LinearLayout.LayoutParams(-1, dp(150)))
         root.addView(button("Importar texto copiado") { pasteClipboard() })
         root.addView(button("Organizar mensagens") { organize() })
+        root.addView(button("Enviar pedido ao ChatGPT") { openChatGPT() })
         root.addView(title("Pedido editável", 18f))
         result = EditText(this).apply {
             hint = "O pedido organizado aparecerá aqui..."
@@ -207,6 +213,61 @@ class MainActivity : Activity() {
             }
         }.trim()
         result.setText(output)
+    }
+
+    private fun openChatGPT() {
+        val raw = source.text.toString().trim()
+        if (raw.isBlank()) {
+            Toast.makeText(this, "Importe as mensagens primeiro.", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val prompt = "Organize este pedido do cliente do Hortifruti Sabor Real.\n\nSiga estas orientações: identifique frutas, verduras, legumes e outros; mantenha as quantidades; não invente itens; preserve observações; use • nas listas e UN para unidades. Entregue uma lista clara e pronta para conferência.\n\nMENSAGENS DO CLIENTE:\n$raw"
+        showChatGPTScreen(prompt)
+    }
+
+    private fun showChatGPTScreen(prompt: String) {
+        val root = baseLayout()
+        root.addView(title("ChatGPT integrado", 21f))
+        root.addView(TextView(this).apply {
+            text = "Tela experimental. Entre na sua conta, confira se a mensagem apareceu e toque em enviar no ChatGPT."
+            textSize = 13f
+            setTextColor(Color.DKGRAY)
+        })
+        root.addView(button("Abrir ChatGPT no aplicativo (alternativa)") {
+            val send = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_TEXT, prompt)
+                setPackage("com.openai.chatgpt")
+            }
+            try {
+                startActivity(send)
+            } catch (_: Exception) {
+                Toast.makeText(this, "Não foi possível abrir o app ChatGPT. Use a tela integrada.", Toast.LENGTH_LONG).show()
+            }
+        })
+        val web = WebView(this).apply {
+            settings.javaScriptEnabled = true
+            settings.domStorageEnabled = true
+            settings.loadsImagesAutomatically = true
+            webViewClient = WebViewClient()
+            webChromeClient = WebChromeClient()
+        }
+        CookieManager.getInstance().setAcceptCookie(true)
+        val encoded = URLEncoder.encode(prompt, "UTF-8")
+        web.loadUrl("https://chatgpt.com/?prompt=$encoded&autosubmit=false")
+        root.addView(web, LinearLayout.LayoutParams(-1, 0, 1f))
+        root.addView(button("Enviar resposta ao cliente") {
+            val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            val copied = clipboard.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(this)
+            if (copied.isNullOrBlank()) {
+                Toast.makeText(this, "No ChatGPT, copie primeiro a resposta. Depois toque aqui.", Toast.LENGTH_LONG).show()
+            } else {
+                Toast.makeText(this, "Resposta copiada. Voltando ao WhatsApp para você colar e conferir.", Toast.LENGTH_LONG).show()
+                finish()
+            }
+        })
+        root.addView(button("Voltar ao pedido") { showOrganizer() })
+        setContentView(root)
     }
 
     private fun copyResult() {
