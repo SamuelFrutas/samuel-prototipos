@@ -8,16 +8,20 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.IBinder
 import android.provider.Settings
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.WindowManager
 import android.widget.TextView
+import kotlin.math.abs
 
 class FloatingService : Service() {
     private lateinit var windowManager: WindowManager
     private var bubble: TextView? = null
+    private var params: WindowManager.LayoutParams? = null
 
     override fun onCreate() {
         super.onCreate()
@@ -50,17 +54,15 @@ class FloatingService : Service() {
             gravity = Gravity.CENTER
             setTextColor(Color.WHITE)
             setTypeface(typeface, Typeface.BOLD)
-            setBackgroundColor(Color.rgb(8, 126, 89))
-            elevation = 12f
-            setOnClickListener {
-                val intent = Intent(this@FloatingService, MainActivity::class.java).apply {
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-                }
-                startActivity(intent)
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(Color.rgb(8, 126, 89))
+                setStroke(2, Color.WHITE)
             }
+            elevation = 12f
         }
         val type = if (Build.VERSION.SDK_INT >= 26) WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY else WindowManager.LayoutParams.TYPE_PHONE
-        val params = WindowManager.LayoutParams(
+        val layout = WindowManager.LayoutParams(
             58, 58, type,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
             PixelFormat.TRANSLUCENT
@@ -69,13 +71,52 @@ class FloatingService : Service() {
             x = 18
             y = 0
         }
+        var startX = 0
+        var startY = 0
+        var touchX = 0f
+        var touchY = 0f
+        var moved = false
+        view.setOnTouchListener { _, event ->
+            when (event.action) {
+                MotionEvent.ACTION_DOWN -> {
+                    startX = layout.x
+                    startY = layout.y
+                    touchX = event.rawX
+                    touchY = event.rawY
+                    moved = false
+                    true
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    val dx = (event.rawX - touchX).toInt()
+                    val dy = (event.rawY - touchY).toInt()
+                    if (abs(dx) > 6 || abs(dy) > 6) moved = true
+                    layout.x = (startX - dx).coerceAtLeast(0)
+                    layout.y = startY + dy
+                    windowManager.updateViewLayout(view, layout)
+                    true
+                }
+                MotionEvent.ACTION_UP -> {
+                    if (!moved) {
+                        val open = Intent(this@FloatingService, MainActivity::class.java).apply {
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                            putExtra("open_organizer", true)
+                        }
+                        startActivity(open)
+                    }
+                    true
+                }
+                else -> true
+            }
+        }
         bubble = view
-        windowManager.addView(view, params)
+        params = layout
+        windowManager.addView(view, layout)
     }
 
     override fun onDestroy() {
         bubble?.let { if (::windowManager.isInitialized) windowManager.removeView(it) }
         bubble = null
+        params = null
         super.onDestroy()
     }
 
