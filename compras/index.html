@@ -248,6 +248,58 @@ body.drawer-open{overflow:hidden}body.drawer-open .drawer-backdrop{opacity:1;vis
  .order-list .qty-input{min-height:42px!important}
  .order-list .qty-btn{height:42px!important}
 }
+
+/* Envio aos fornecedores: proporção equilibrada entre identificação e seleção */
+.send-product-row{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;
+ gap:10px!important;
+ align-items:center!important;
+ padding:11px 0!important;
+ border-bottom:1px solid #e8eee9!important;
+}
+.send-product-name{
+ min-width:0!important;
+ padding:10px 11px!important;
+ background:#f0f5f1!important;
+ border:1px solid #dce8de!important;
+ border-radius:10px!important;
+ font-size:13px!important;
+ line-height:1.35!important;
+ overflow-wrap:anywhere!important;
+}
+.send-product-name b{font-weight:850;color:#234b32}
+.send-product-name .status{display:inline-block;margin:4px 0 0 3px}
+.send-supplier-field{min-width:0!important;gap:5px!important}
+.send-supplier-field label{
+ font-size:10px!important;
+ font-weight:800!important;
+ color:#53685a!important;
+ margin-left:2px;
+}
+.send-supplier-field select{
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ min-height:44px!important;
+ padding:9px 27px 9px 10px!important;
+ border:1px solid #cbd9ce!important;
+ border-radius:10px!important;
+ background:#fff!important;
+ color:#203b2a!important;
+ font-size:13px!important;
+ font-weight:650!important;
+}
+@media(max-width:640px){
+ .send-product-row{
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;
+  gap:8px!important;
+  padding:10px 0!important;
+ }
+ .send-product-name{padding:9px 8px!important;font-size:12px!important}
+ .send-supplier-field label{font-size:10px!important}
+ .send-supplier-field select{min-height:44px!important;padding:8px 22px 8px 8px!important;font-size:12px!important}
+}
 </style><!-- Ajuste mobile: unidade, quantidade e fornecedor alinhados na mesma linha -->
 </head>
 <body><main class="app">
