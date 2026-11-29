@@ -86,10 +86,9 @@ class FloatingService : Service() {
     private fun showMenu() {
         val root=panelBase()
         root.addView(TextView(this).apply { text="Sabor Real Assistente"; textSize=17f; setTextColor(Color.rgb(18,55,39)) })
-        root.addView(actionButton("Importar pedido") { openActivity("open_organizer",true,"import_clipboard",true) })
-        root.addView(actionButton("Calculadora") { showCalculator() })
+        root.addView(actionButton("Organizar pedido") { openActivity("open_organizer",true,"import_clipboard",true) })
         root.addView(actionButton("Respostas rápidas") { openActivity("open_quick_replies",true) })
-        root.addView(actionButton("Configurações") { openActivity("open_settings",true) })
+        root.addView(actionButton("Calculadora") { showCalculator() })
         root.addView(actionButton("Fechar") { closePanel() })
         showPanel(root,false,dp(230),dp(300))
     }
