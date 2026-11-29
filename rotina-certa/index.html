@@ -128,7 +128,7 @@ body.dark .notes-title-input,body.dark .notes-content{color:#f2f3fa}body.dark .d
 .new-note-modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}
 .new-note-hint{font-size:11px;color:var(--muted);margin:0 0 12px}
 body.dark .new-note-modal{background:#202434;color:#f2f3fa}body.dark .new-note-close{background:#343b50;color:#f2f3fa}
-@media(max-width:600px){.new-note-backdrop{padding:8px;align-items:end}.new-note-modal{padding:15px;border-radius:18px 18px 12px 12px;max-height:94vh}.new-note-modal .notes-content{min-height:250px;max-height:45vh}.new-note-modal-actions .btn{flex:1}}
+@media(max-width:760px){.new-note-backdrop{padding:0;place-items:stretch;overflow:hidden}.new-note-modal{width:100%;height:100%;height:100dvh;max-height:100%;max-height:100dvh;min-height:0;border-radius:0;padding:calc(16px + env(safe-area-inset-top)) 15px calc(16px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column}.new-note-modal-head{flex:none;margin-bottom:12px}.new-note-modal .notes-title-input{font-size:20px}.new-note-modal .notes-content{flex:1;min-height:220px;max-height:none;overflow-y:auto}.new-note-modal-actions{flex:none;position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));background:var(--surface,#fff);padding:12px 0 calc(4px + env(safe-area-inset-bottom));margin-top:12px}.new-note-modal-actions .btn{flex:1;min-height:44px}}
 </style>
 </head>
 <body>
