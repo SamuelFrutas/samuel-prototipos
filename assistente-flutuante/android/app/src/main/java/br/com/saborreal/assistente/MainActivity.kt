@@ -1,0 +1,169 @@
+package br.com.saborreal.assistente
+
+import android.app.Activity
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.content.Intent
+import android.graphics.Color
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.provider.Settings
+import android.view.Gravity
+import android.view.View
+import android.view.WindowManager
+import android.widget.Button
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+
+class MainActivity : Activity() {
+    private lateinit var source: EditText
+    private lateinit var result: EditText
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        showHome()
+    }
+
+    private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
+
+    private fun baseLayout(): LinearLayout = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(dp(20), dp(18), dp(20), dp(20))
+        setBackgroundColor(Color.rgb(246, 250, 247))
+    }
+
+    private fun title(text: String, size: Float = 23f) = TextView(this).apply {
+        this.text = text
+        textSize = size
+        setTextColor(Color.rgb(18, 55, 39))
+        setPadding(0, dp(8), 0, dp(10))
+    }
+
+    private fun button(text: String, action: () -> Unit) = Button(this).apply {
+        this.text = text
+        isAllCaps = false
+        setOnClickListener { action() }
+    }
+
+    private fun showHome() {
+        val root = baseLayout()
+        root.addView(title("Sabor Real Assistente"))
+        root.addView(TextView(this).apply {
+            text = "Botão flutuante para organizar pedidos do WhatsApp."
+            textSize = 15f
+            setTextColor(Color.DKGRAY)
+        })
+        root.addView(button("Ativar botão flutuante") { enableOverlay() })
+        root.addView(button("Abrir organizador de pedido") { showOrganizer() })
+        root.addView(button("Como usar") {
+            Toast.makeText(this, "Copie as mensagens no WhatsApp e abra o organizador pelo botão flutuante.", Toast.LENGTH_LONG).show()
+        })
+        root.addView(TextView(this).apply {
+            text = "Privacidade: o aplicativo só utiliza o texto que você colar ou importar manualmente. Não lê conversas em segundo plano."
+            textSize = 12f
+            setTextColor(Color.GRAY)
+            setPadding(0, dp(22), 0, 0)
+        })
+        setContentView(root)
+    }
+
+    private fun enableOverlay() {
+        if (!Settings.canDrawOverlays(this)) {
+            val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
+            startActivity(intent)
+            Toast.makeText(this, "Autorize 'sobrepor a outros apps' e volte ao aplicativo.", Toast.LENGTH_LONG).show()
+            return
+        }
+        startService(Intent(this, FloatingService::class.java))
+        Toast.makeText(this, "Botão flutuante ativado.", Toast.LENGTH_SHORT).show()
+    }
+
+    private fun showOrganizer() {
+        val root = baseLayout()
+        root.addView(title("Organizar pedido"))
+        root.addView(TextView(this).apply {
+            text = "Cole abaixo as mensagens que você copiou no WhatsApp. O organizador funciona sem IA."
+            textSize = 14f
+            setTextColor(Color.DKGRAY)
+        })
+        source = EditText(this).apply {
+            hint = "Cole aqui as mensagens do cliente..."
+            minLines = 5
+            gravity = Gravity.TOP
+            setTextColor(Color.BLACK)
+            setBackgroundColor(Color.WHITE)
+        }
+        root.addView(source, LinearLayout.LayoutParams(-1, dp(160)))
+        root.addView(button("Importar texto copiado") { pasteClipboard() })
+        root.addView(button("Organizar mensagens") { organize() })
+        root.addView(title("Pedido editável", 18f))
+        result = EditText(this).apply {
+            hint = "O pedido organizado aparecerá aqui..."
+            minLines = 7
+            gravity = Gravity.TOP
+            setTextColor(Color.BLACK)
+            setBackgroundColor(Color.WHITE)
+        }
+        root.addView(result, LinearLayout.LayoutParams(-1, dp(220)))
+        root.addView(button("Copiar pedido") { copyResult() })
+        root.addView(button("Voltar") { showHome() })
+        setContentView(root)
+    }
+
+    private fun pasteClipboard() {
+        val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        val text = clipboard.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(this)
+        if (text.isNullOrBlank()) {
+            Toast.makeText(this, "Não há texto copiado.", Toast.LENGTH_SHORT).show()
+        } else {
+            source.setText(text)
+        }
+    }
+
+    private fun organize() {
+        val raw = source.text.toString().trim()
+        if (raw.isBlank()) {
+            Toast.makeText(this, "Cole ou digite as mensagens primeiro.", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val lines = raw.lines().map { it.trim() }.filter { it.isNotBlank() }
+        val items = mutableListOf<String>()
+        val notes = mutableListOf<String>()
+        val ignored = listOf("bom dia", "boa tarde", "boa noite", "obrigado", "obrigada", "por favor", "quero fazer um pedido")
+        val quantity = Regex("""(?i)^\s*(\d+\s*(?:x|un|unidade|unidades|dz|dúzia|dúzias|kg|g|cx|caixa|caixas|bandeja|bandejas|litro|litros|ml|l)?\s+.+)$""")
+        for (line in lines) {
+            val clean = line.replace(Regex("""^[-•*\s]+"""), "").trim()
+            if (clean.isBlank()) continue
+            if (ignored.any { clean.lowercase().startsWith(it) }) continue
+            if (quantity.matches(clean) || Regex("""(?i).*\b(\d+|uma|um|duas|dois|três|tres|quatro|meia|meio)\b.*""").matches(clean)) {
+                items.add("• $clean")
+            } else {
+                notes.add(clean)
+            }
+        }
+        val output = buildString {
+            append("PEDIDO\n")
+            if (items.isEmpty()) append("• (Confira e inclua os produtos)") else items.forEach { append(it).append('\n') }
+            if (notes.isNotEmpty()) {
+                append("\nOBSERVAÇÕES\n")
+                notes.forEach { append("• ").append(it).append('\n') }
+            }
+        }.trim()
+        result.setText(output)
+    }
+
+    private fun copyResult() {
+        val text = result.text.toString()
+        if (text.isBlank()) {
+            Toast.makeText(this, "Organize ou escreva o pedido antes.", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        clipboard.setPrimaryClip(ClipData.newPlainText("Pedido Sabor Real", text))
+        Toast.makeText(this, "Pedido copiado.", Toast.LENGTH_SHORT).show()
+    }
+}
