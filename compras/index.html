@@ -161,6 +161,14 @@ body.drawer-open{overflow:hidden}body.drawer-open .drawer-backdrop{opacity:1;vis
 .fixed-order-product .fixed-qty-input{width:100%!important;max-width:none!important;height:38px!important;min-width:0!important}
 .fixed-order-product .fixed-order-label{justify-self:center!important;text-align:center}
 @media(max-width:640px){.product-order.fixed-order-product{grid-template-columns:minmax(0,1fr) 20% 17% 17%!important;gap:4px!important}.fixed-order-product .product-name-chip{padding:8px 5px!important}.fixed-order-product .product-name-chip strong{font-size:12px!important}.fixed-order-product .fixed-unit{font-size:11px!important}.fixed-order-product .fixed-qty-input{font-size:15px!important}.fixed-order-product .fixed-order-label{font-size:10px!important;padding:8px 5px!important}}
+
+/* Envio: nome e fornecedor lado a lado */
+.send-product-row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #eff3ef}
+.send-product-name{min-width:0;font-size:13px;overflow-wrap:anywhere}
+.send-supplier-field{min-width:0;gap:4px}
+.send-supplier-field label{font-size:10px;font-weight:800;color:#5f7065}
+.send-supplier-field select{width:100%;min-width:0;padding:11px 9px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:13px}
+@media(max-width:640px){.send-product-row{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:8px;padding:13px 0}.send-product-name{font-size:12px}.send-supplier-field select{font-size:12px;padding:10px 7px}}
 </style><!-- Ajuste mobile: unidade, quantidade e fornecedor alinhados na mesma linha -->
 </head>
 <body><main class="app">
@@ -208,8 +216,8 @@ function sendingView(){
 let items=state.products.filter(p=>p.active!==false).map(p=>({p,q:state.quantities[p.id]||{}})).filter(x=>(parseFloat(String(x.q.qty||'0').replace(',','.'))||0)>0);
 let groups=state.suppliers.map(s=>({s,items:items.filter(x=>String(x.q.supplier)===String(s.id))})).filter(g=>g.items.length);
 let waiting=items.filter(x=>!state.suppliers.some(s=>String(s.id)===String(x.q.supplier)));
-let choose=x=>'<div class="field" style="margin-top:8px"><label>Fornecedor deste produto</label><select data-send-supplier="'+x.p.id+'">'+suppliersOptions(x.q.supplier)+'</select></div>';
-let productLine=x=>'<div class="checkrow" style="display:block"><div><b>'+esc(x.q.qty)+' '+esc(x.q.unit||((x.p.units||[x.p.unit||"Un"])[0]))+'</b> · '+esc(x.p.name)+(x.p.fixed===true?' <span class="status">FIXO</span>':'')+'</div>'+choose(x)+'</div>';
+let choose=x=>'<div class="field send-supplier-field"><label>Fornecedor</label><select data-send-supplier="'+x.p.id+'">'+suppliersOptions(x.q.supplier)+'</select></div>';
+let productLine=x=>'<div class="send-product-row"><div class="send-product-name"><b>'+esc(x.q.qty)+' '+esc(x.q.unit||((x.p.units||[x.p.unit||"Un"])[0]))+'</b> · '+esc(x.p.name)+(x.p.fixed===true?' <span class="status">FIXO</span>':'')+'</div>'+choose(x)+'</div>';
 let html='<section class="panel"><div class="panelhead"><div><h2>Organizar e enviar pedidos</h2><div class="sub">Confira os fornecedores, altere se precisar e depois envie cada lista pelo WhatsApp.</div></div></div>';
 groups.forEach(g=>{let sent=!!state.sent[g.s.id];html+='<article class="group"><div class="grouphead"><div><b>'+esc(supplierLabel(g.s.name))+'</b><div class="sub">'+g.items.length+' produtos vinculados</div></div><span class="status '+(sent?'':'off')+'">'+(sent?'Enviado':'Pendente')+'</span></div><div class="groupbody">'+g.items.map(productLine).join('')+'<div class="sendbar"><button class="btn" data-send="'+g.s.id+'">Enviar pelo WhatsApp</button><label class="checkrow"><input type="checkbox" data-sent="'+g.s.id+'" '+(sent?'checked':'')+'><span>Marcar como enviado</span></label></div>'+(g.s.phone?'':'<div class="hint">Cadastre o WhatsApp deste fornecedor na área Fornecedores.</div>')+'</div></article>'});
 if(waiting.length)html+='<article class="group"><div class="grouphead"><div><b>Aguardando fornecedor</b><div class="sub">'+waiting.length+' produto(s) precisam de fornecedor</div></div><span class="status off">Pendente</span></div><div class="groupbody">'+waiting.map(productLine).join('')+'</div></article>';
