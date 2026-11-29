@@ -7,6 +7,10 @@ on:
       - '.github/workflows/android-apk.yml'
   workflow_dispatch:
 
+concurrency:
+  group: sabor-real-assistente-apk
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
