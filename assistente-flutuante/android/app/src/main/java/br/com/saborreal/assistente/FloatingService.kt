@@ -105,6 +105,7 @@ class FloatingService : Service() {
                         val open = Intent(this@FloatingService, MainActivity::class.java).apply {
                             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                             putExtra("open_organizer", true)
+                            putExtra("import_clipboard", true)
                         }
                         startActivity(open)
                     }
