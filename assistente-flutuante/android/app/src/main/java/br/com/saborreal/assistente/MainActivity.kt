@@ -11,8 +11,6 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.view.Gravity
-import android.view.View
-import android.view.WindowManager
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -25,7 +23,7 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        showHome()
+        if (intent.getBooleanExtra("open_organizer", false)) showOrganizer() else showHome()
     }
 
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
@@ -58,9 +56,13 @@ class MainActivity : Activity() {
             setTextColor(Color.DKGRAY)
         })
         root.addView(button("Ativar botão flutuante") { enableOverlay() })
+        root.addView(button("Desativar botão flutuante") {
+            stopService(Intent(this@MainActivity, FloatingService::class.java))
+            Toast.makeText(this, "Botão flutuante desativado.", Toast.LENGTH_SHORT).show()
+        })
         root.addView(button("Abrir organizador de pedido") { showOrganizer() })
         root.addView(button("Como usar") {
-            Toast.makeText(this, "Copie as mensagens no WhatsApp e abra o organizador pelo botão flutuante.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "No WhatsApp, copie as mensagens desejadas. Depois toque no botão flutuante e importe o texto.", Toast.LENGTH_LONG).show()
         })
         root.addView(TextView(this).apply {
             text = "Privacidade: o aplicativo só utiliza o texto que você colar ou importar manualmente. Não lê conversas em segundo plano."
@@ -73,12 +75,13 @@ class MainActivity : Activity() {
 
     private fun enableOverlay() {
         if (!Settings.canDrawOverlays(this)) {
-            val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
-            startActivity(intent)
-            Toast.makeText(this, "Autorize 'sobrepor a outros apps' e volte ao aplicativo.", Toast.LENGTH_LONG).show()
+            val permissionIntent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
+            startActivity(permissionIntent)
+            Toast.makeText(this, "Autorize 'sobrepor a outros apps' e volte para ativar o botão.", Toast.LENGTH_LONG).show()
             return
         }
-        startService(Intent(this, FloatingService::class.java))
+        val serviceIntent = Intent(this, FloatingService::class.java)
+        if (Build.VERSION.SDK_INT >= 26) startForegroundService(serviceIntent) else startService(serviceIntent)
         Toast.makeText(this, "Botão flutuante ativado.", Toast.LENGTH_SHORT).show()
     }
 
@@ -97,7 +100,7 @@ class MainActivity : Activity() {
             setTextColor(Color.BLACK)
             setBackgroundColor(Color.WHITE)
         }
-        root.addView(source, LinearLayout.LayoutParams(-1, dp(160)))
+        root.addView(source, LinearLayout.LayoutParams(-1, dp(150)))
         root.addView(button("Importar texto copiado") { pasteClipboard() })
         root.addView(button("Organizar mensagens") { organize() })
         root.addView(title("Pedido editável", 18f))
@@ -108,7 +111,7 @@ class MainActivity : Activity() {
             setTextColor(Color.BLACK)
             setBackgroundColor(Color.WHITE)
         }
-        root.addView(result, LinearLayout.LayoutParams(-1, dp(220)))
+        root.addView(result, LinearLayout.LayoutParams(-1, dp(190)))
         root.addView(button("Copiar pedido") { copyResult() })
         root.addView(button("Voltar") { showHome() })
         setContentView(root)
