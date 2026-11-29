@@ -28,8 +28,8 @@ class WhatsAppReplyAccessibilityService : AccessibilityService() {
         val args = Bundle().apply {
             putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, reply)
         }
-        if (composer.performAction(AccessibilityNodeInfo.ACTION_FOCUS) &&
-            composer.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)) {
+        composer.performAction(AccessibilityNodeInfo.ACTION_FOCUS)
+        if (composer.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)) {
             prefs.edit().putBoolean("pending_whatsapp_reply", false).apply()
             Toast.makeText(this, "Resposta preenchida. Confira e toque em Enviar.", Toast.LENGTH_LONG).show()
         }
@@ -38,18 +38,16 @@ class WhatsAppReplyAccessibilityService : AccessibilityService() {
     private fun findComposer(root: AccessibilityNodeInfo): AccessibilityNodeInfo? {
         val queue = ArrayDeque<AccessibilityNodeInfo>()
         queue.add(root)
-        var fallback: AccessibilityNodeInfo? = null
         while (queue.isNotEmpty()) {
             val node = queue.removeFirst()
             if (node.isEditable && node.isEnabled) {
                 val id = node.viewIdResourceName.orEmpty().lowercase()
                 val hint = (node.hintText?.toString() ?: node.contentDescription?.toString() ?: "").lowercase()
                 if (id.contains("entry") || hint.contains("message") || hint.contains("mensagem")) return node
-                if (fallback == null && node.className?.toString()?.contains("EditText") == true) fallback = node
             }
             for (i in 0 until node.childCount) node.getChild(i)?.let { queue.add(it) }
         }
-        return fallback
+        return null
     }
 
     override fun onInterrupt() = Unit
