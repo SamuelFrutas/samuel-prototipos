@@ -23,25 +23,28 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (intent.action == Intent.ACTION_SEND && intent.type == "text/plain") {
-            showOrganizer()
-            source.setText(intent.getStringExtra(Intent.EXTRA_TEXT).orEmpty())
-        } else if (intent.getBooleanExtra("open_organizer", false)) {
-            showOrganizer()
-        } else {
-            showHome()
+        if (!handleIncomingIntent(intent)) {
+            if (intent.getBooleanExtra("open_organizer", false)) showOrganizer() else showHome()
         }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        if (intent.action == Intent.ACTION_SEND && intent.type == "text/plain") {
-            showOrganizer()
-            source.setText(intent.getStringExtra(Intent.EXTRA_TEXT).orEmpty())
-        } else if (intent.getBooleanExtra("open_organizer", false)) {
-            showOrganizer()
+        if (!handleIncomingIntent(intent) && intent.getBooleanExtra("open_organizer", false)) showOrganizer()
+    }
+
+    private fun handleIncomingIntent(incoming: Intent): Boolean {
+        val sharedText = when (incoming.action) {
+            Intent.ACTION_SEND -> if (incoming.type == "text/plain") incoming.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString() else null
+            Intent.ACTION_PROCESS_TEXT -> incoming.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)?.toString()
+            else -> null
         }
+        if (sharedText.isNullOrBlank()) return false
+        showOrganizer()
+        source.setText(sharedText)
+        source.setSelection(source.text.length)
+        return true
     }
 
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
