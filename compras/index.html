@@ -25,14 +25,14 @@ body.drawer-open{overflow:hidden}body.drawer-open .drawer-backdrop{opacity:1;vis
 .drawer-link span{width:25px;color:var(--green);font-size:17px;text-align:center}
 .drawer-link:active,.drawer-link:hover{background:var(--soft)}
 .intro{margin:8px 0 15px}.intro h1{font-size:23px}
-.product-order{min-width:0;grid-template-columns:minmax(120px,1.2fr) minmax(90px,.7fr) minmax(125px,.95fr) minmax(150px,1.1fr);gap:8px}
+.product-order{min-width:0;grid-template-columns:minmax(0,1fr) 82px minmax(0,1fr);gap:8px}
 .order-list{overflow:visible}
 @media(max-width:640px){
  .app{padding:10px 12px 28px}.top{gap:10px;margin-bottom:16px}.brand b{font-size:13px}.brand small{font-size:10px}.logo{width:37px;height:37px}.demo{font-size:8px;padding:6px 7px}
  .intro h1{font-size:21px}.intro p{font-size:11px}
  .panel{padding:13px;border-radius:14px}.panelhead{margin-bottom:12px}.panel h2{font-size:15px}
- .product-order{min-width:0;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:8px;padding:12px 0}
- .product-order>div:first-child{grid-column:1/-1;padding-bottom:2px}
+ .product-order{min-width:0;grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);gap:6px;padding:10px 0;align-items:center}
+ .product-order>div:first-child{grid-column:auto;padding-bottom:0}
  .product-order strong{font-size:14px;font-weight:850;color:#14251b;letter-spacing:.01em}
  .product-order .field label{font-size:11px;font-weight:850;color:#344b3c}
  .product-order input,.product-order select{font-size:13px;font-weight:650;color:#1c2c22}
@@ -59,7 +59,7 @@ body.drawer-open{overflow:hidden}body.drawer-open .drawer-backdrop{opacity:1;vis
     column-gap:8px !important;
     row-gap:9px !important;
   }
-  .product-order>div:first-child{grid-column:1/-1 !important}
+  .product-order>div:first-child{grid-column:auto !important}
   .product-order>.supplier-select{
     grid-column:1/-1 !important;
     width:100% !important;
@@ -75,7 +75,7 @@ body.drawer-open{overflow:hidden}body.drawer-open .drawer-backdrop{opacity:1;vis
     overflow:hidden;
     text-overflow:ellipsis;
   }
-  .product-order .qty-control{width:100%;justify-content:flex-start}
+  .product-order .qty-control{width:100%;justify-content:stretch;gap:2px}
 }
 
 /* Destaque visual do nome do produto na montagem */
@@ -163,8 +163,7 @@ function activeItems(){return state.products.filter(p=>p.active!==false).map(p=>
 function sendingView(){
 let items=state.products.filter(p=>p.active!==false).map(p=>({p,q:state.quantities[p.id]||{}})).filter(x=>(parseFloat(String(x.q.qty||'0').replace(',','.'))||0)>0);
 let assigned=items.filter(x=>state.suppliers.some(s=>String(s.id)===String(x.q.supplier)));
-let normalSupplier=state.suppliers.find(s=>/^normal$/i.test(supplierLabel(s.name)));if(!normalSupplier)normalSupplier=state.suppliers.find(s=>/normal/i.test(supplierLabel(s.name)));let waiting=items.filter(x=>!state.suppliers.some(s=>String(s.id)===String(x.q.supplier)));waiting.forEach(x=>{x.q.supplier=String(normalSupplier?.id||'');});if(normalSupplier){save();assigned=items.filter(x=>String(x.q.supplier)===String(normalSupplier.id));groups=state.suppliers.map(s=>({s,items:items.filter(x=>String(x.q.supplier)===String(s.id))})).filter(g=>g.items.length);}
-let groups=state.suppliers.map(s=>({s,items:assigned.filter(x=>String(x.q.supplier)===String(s.id))})).filter(g=>g.items.length);
+let normalSupplier=state.suppliers.find(s=>/^normal$/i.test(supplierLabel(s.name)));if(!normalSupplier)normalSupplier=state.suppliers.find(s=>/normal/i.test(supplierLabel(s.name)));let waiting=items.filter(x=>!state.suppliers.some(s=>String(s.id)===String(x.q.supplier)));waiting.forEach(x=>{if(normalSupplier)x.q.supplier=String(normalSupplier.id);});if(waiting.length&&normalSupplier)save();let groups=state.suppliers.map(s=>({s,items:items.filter(x=>String(x.q.supplier)===String(s.id))})).filter(g=>g.items.length);
 let choose=(x)=>'<div class="field" style="margin-top:8px"><label>Fornecedor deste produto</label><select data-send-supplier="'+x.p.id+'">'+suppliersOptions(x.q.supplier)+'</select></div>';
 let productLine=(x)=>'<div class="checkrow" style="display:block"><div><b>'+esc(x.q.qty)+' '+esc(x.q.unit||((x.p.units||[x.p.unit||'Un'])[0]))+'</b> · '+esc(x.p.name)+'</div>'+choose(x)+'</div>';
 let html='<section class="panel"><div class="panelhead"><div><h2>Organizar e enviar pedidos</h2><div class="sub">Confira os fornecedores, altere se precisar e depois envie cada lista pelo WhatsApp.</div></div></div>';
