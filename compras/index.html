@@ -540,6 +540,25 @@ body.drawer-open{overflow:hidden}body.drawer-open .drawer-backdrop{opacity:1;vis
   .send-group .send-note-button{flex:0 0 54px!important;width:54px!important;min-width:54px!important;height:40px!important}
   .send-group .send-supplier-field select{font-size:12px!important;padding-left:8px!important;padding-right:20px!important}
 }
+
+/* Composição compacta dos produtos: observação abaixo do nome e OBS centralizado */
+.send-group .send-product-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important;align-items:center!important}
+.send-group .send-product-name{min-height:0!important;height:auto!important;padding:9px 10px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+.send-group .send-product-info{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:3px!important;min-width:0!important}
+.send-group .send-product-title{font-size:13px!important;line-height:1.3!important;overflow-wrap:anywhere!important}
+.send-group .send-product-title b{font-size:13px!important;font-weight:800!important}
+.send-group .send-product-note{display:block!important;margin:2px 0 0!important;padding:2px 5px!important;background:transparent!important;color:#657267!important;border-radius:0!important;font-size:11px!important;line-height:1.25!important;overflow-wrap:anywhere!important}
+.send-group .send-note-button{display:flex!important;align-items:center!important;justify-content:center!important;align-self:center!important;flex:0 0 58px!important;width:58px!important;min-width:58px!important;height:40px!important;padding:5px!important;font-size:13px!important;font-weight:900!important;line-height:1!important}
+.send-group .send-supplier-field{display:flex!important;align-items:center!important;justify-content:center!important;min-height:0!important;height:auto!important}
+.send-group .send-supplier-field select{height:48px!important;min-height:48px!important}
+@media(max-width:640px){
+ .send-group .send-product-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:9px!important;padding:7px 2px!important}
+ .send-group .send-product-name{padding:8px 8px!important;gap:6px!important;min-height:0!important}
+ .send-group .send-product-title,.send-group .send-product-title b{font-size:12px!important;line-height:1.3!important}
+ .send-group .send-product-note{font-size:10px!important;line-height:1.2!important;margin-top:2px!important;padding:1px 3px!important}
+ .send-group .send-note-button{flex:0 0 52px!important;width:52px!important;min-width:52px!important;height:38px!important;font-size:12px!important}
+ .send-group .send-supplier-field select{height:46px!important;min-height:46px!important;font-size:12px!important}
+}
 </style><!-- Ajuste mobile: unidade, quantidade e fornecedor alinhados na mesma linha -->
 </head>
 <body><main class="app">
@@ -588,8 +607,8 @@ function sendingView(){
 let items=state.products.filter(p=>p.active!==false).map(p=>({p,q:state.quantities[p.id]||{}})).filter(x=>(parseFloat(String(x.q.qty||'0').replace(',','.'))||0)>0);
 let groups=state.suppliers.map(s=>({s,items:items.filter(x=>String(x.q.supplier)===String(s.id))})).filter(g=>g.items.length);
 let waiting=items.filter(x=>!state.suppliers.some(s=>String(s.id)===String(x.q.supplier)));
-let choose=x=>'<div class="field send-supplier-field"><label>Fornecedor</label><select data-send-supplier="'+x.p.id+'">'+suppliersOptions(x.q.supplier)+'</select></div>';
-let productLine=x=>'<div class="send-product-row"><div class="send-product-name"><div class="send-product-info"><div class="send-product-title"><b>'+esc(x.q.qty)+' '+esc(x.q.unit||((x.p.units||[x.p.unit||"Un"])[0]))+'</b> · '+esc(x.p.name)+(x.p.fixed===true?' <span class="status">FIXO</span>':'')+'</div>'+((state.notes||{})[x.p.id]?'<div class="send-product-note">⚠️ OBS: '+esc((state.notes||{})[x.p.id])+'</div>':'')+'</div><button type="button" class="send-note-button check-note-button '+((state.notes||{})[x.p.id]?'has-note':'')+'" data-open-note="'+x.p.id+'">OBS</button></div>'+choose(x)+'</div>';
+let choose=x=>'<div class="field send-supplier-field"><select aria-label="Fornecedor de '+esc(x.p.name)+'" data-send-supplier="'+x.p.id+'">'+suppliersOptions(x.q.supplier)+'</select></div>';
+let productLine=x=>'<div class="send-product-row"><div class="send-product-name"><div class="send-product-info"><div class="send-product-title"><b>'+esc(x.q.qty)+' '+esc(x.q.unit||((x.p.units||[x.p.unit||"Un"])[0]))+'</b> · '+esc(x.p.name)+'</div>'+((state.notes||{})[x.p.id]?'<div class="send-product-note">⚠️ '+esc((state.notes||{})[x.p.id])+'</div>':'')+'</div><button type="button" class="send-note-button check-note-button '+((state.notes||{})[x.p.id]?'has-note':'')+'" data-open-note="'+x.p.id+'">OBS</button></div>'+choose(x)+'</div>';
 let html='<section class="panel send-organizer-panel"><div class="send-organizer-banner"><span class="send-banner-icon">➤</span><div><h2>Organizar e enviar pedidos</h2><div class="sub">Confira os fornecedores, ajuste se necessário e envie cada lista pelo WhatsApp.</div></div></div>';
 groups.forEach(g=>{let sent=!!state.sent[g.s.id];html+='<article class="group send-group"><div class="send-group-head"><div class="send-group-title"><b>'+esc(supplierLabel(g.s.name))+'</b><div class="sub">'+g.items.length+' '+(g.items.length===1?'produto vinculado':'produtos vinculados')+'</div></div><span class="send-pending '+(sent?'is-sent':'')+'"><span class="send-clock">'+(sent?'✓':'◷')+'</span>'+(sent?'Enviado':'Pendente')+'</span><span class="send-chevron">⌃</span></div><div class="send-group-body"><div class="send-columns"><span>Produto</span><span>Fornecedor</span></div>'+g.items.map(productLine).join('')+'<div class="sendbar"><button class="btn send-whatsapp-btn" data-send="'+g.s.id+'"><span class="send-wa-symbol">◉</span> Enviar pelo WhatsApp</button><label class="checkrow send-sent-check"><input type="checkbox" data-sent="'+g.s.id+'" '+(sent?'checked':'')+'><span>Marcar como enviado</span></label></div>'+(g.s.phone?'':'<div class="hint">Cadastre o WhatsApp deste fornecedor na área Fornecedores.</div>')+'</div></article>'});
 if(waiting.length)html+='<article class="group send-group"><div class="send-group-head"><div class="send-group-title"><b>Aguardando fornecedor</b><div class="sub">'+waiting.length+' produto(s) precisam de fornecedor</div></div><span class="send-pending">◷ Pendente</span></div><div class="send-group-body"><div class="send-columns"><span>Produto</span><span>Fornecedor</span></div>'+waiting.map(productLine).join('')+'</div></article>';
