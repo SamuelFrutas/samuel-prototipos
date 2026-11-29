@@ -169,6 +169,11 @@ body.drawer-open{overflow:hidden}body.drawer-open .drawer-backdrop{opacity:1;vis
 .send-supplier-field label{font-size:10px;font-weight:800;color:#5f7065}
 .send-supplier-field select{width:100%;min-width:0;padding:11px 9px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:13px}
 @media(max-width:640px){.send-product-row{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:8px;padding:13px 0}.send-product-name{font-size:12px}.send-supplier-field select{font-size:12px;padding:10px 7px}}
+
+/* Montagem do pedido: contraste sutil para separar visualmente cada produto */
+.order-list .product-order{background:#f3f6f3;border:1px solid #dfe7e0;border-radius:12px;padding:10px 8px!important;margin:8px 0;border-bottom:1px solid #dfe7e0!important}
+.order-list .product-order:nth-child(even){background:#ffffff;border-color:#e6ebe7}
+@media(max-width:640px){.order-list .product-order{padding:10px 7px!important;margin:8px 0;border-radius:12px}}
 </style><!-- Ajuste mobile: unidade, quantidade e fornecedor alinhados na mesma linha -->
 </head>
 <body><main class="app">
