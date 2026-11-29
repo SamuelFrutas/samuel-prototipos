@@ -117,6 +117,8 @@ body.dark .note-item{background:#282e40;color:#f2f3fa}body.dark .note-item.activ
 body.dark .notes-search,body.dark .notes-toolbar,body.dark .notes-toolbar button,body.dark .notes-toolbar select,body.dark .backup-action{background:#292f42;color:#f2f3fa;border-color:#414960}
 body.dark .notes-title-input,body.dark .notes-content{color:#f2f3fa}body.dark .drive-note{background:#302d4e;color:#d7d2ff;border-color:#49436f}
 
+
+@media(max-width:760px){.mobilebar{display:flex;justify-content:space-between;gap:0;padding-left:2px;padding-right:2px}.mobilebar button{flex:1;min-width:0;font-size:9px;padding:4px 1px}.mobilebar .ico{font-size:16px;width:auto}}
 </style>
 </head>
 <body>
@@ -236,7 +238,7 @@ function renderSettings(){
  $("notificationSound").onchange=e=>{p.notificationSound=e.target.value;localStorage.setItem("rotina-certa-alarm-prefs",JSON.stringify(p));if(e.target.value.includes("Selecionar"))alert("No aplicativo, esta opção abrirá o seletor de sons do Android.")};
  $("grantExact").onclick=()=>{p.exact=!p.exact;localStorage.setItem("rotina-certa-alarm-prefs",JSON.stringify(p));renderSettings();alert("Demonstração: no Android, este botão abrirá a tela do sistema para permitir alarmes e lembretes exatos.")};
  $("grantNotifications").onclick=()=>{p.notifications=!p.notifications;localStorage.setItem("rotina-certa-alarm-prefs",JSON.stringify(p));renderSettings();alert("Demonstração: no Android, este botão solicitará a permissão de notificações.")};
- $("createBackup").onclick=()=>{const data={app:"Rotina Certa",formatVersion:1,createdAt:new Date().toISOString(),sessions,tasks,notes,alarmPrefs};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="rotina-certa-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url);alert("Backup criado. Agora você pode escolher o Google Drive como destino no seletor de arquivos do dispositivo.")};
+ $("createBackup").onclick=()=>{const data={app:"Rotina Certa",formatVersion:1,createdAt:new Date().toISOString(),sessions,tasks,notes,alarmPrefs};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="rotina-certa-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url);alert("Backup criado e baixado. No protótipo, envie o arquivo baixado para sua pasta no Google Drive. No APK, vamos abrir o seletor nativo do Android para salvar diretamente no Drive.")};
  $("restoreBackup").onclick=()=>$("backupFile").click();
  $("backupFile").onchange=e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(data.app!=="Rotina Certa"||!Array.isArray(data.tasks)||!Array.isArray(data.sessions))throw new Error("Arquivo não reconhecido");if(!confirm("Restaurar este backup? Os dados atuais de demonstração serão substituídos."))return;sessions.splice(0,sessions.length,...data.sessions);tasks.splice(0,tasks.length,...data.tasks);notes=Array.isArray(data.notes)?data.notes:[];activeNoteId=notes[0]?.id||null;alarmPrefs=data.alarmPrefs||{};saveNotes();localStorage.setItem("rotina-certa-alarm-prefs",JSON.stringify(alarmPrefs));alert("Backup restaurado no protótipo.");renderSettings()}catch(err){alert("Não foi possível restaurar: "+err.message)}e.target.value=""};reader.readAsText(file)};
 }
