@@ -174,6 +174,80 @@ body.drawer-open{overflow:hidden}body.drawer-open .drawer-backdrop{opacity:1;vis
 .order-list .product-order{background:#f3f6f3;border:1px solid #dfe7e0;border-radius:12px;padding:10px 8px!important;margin:8px 0;border-bottom:1px solid #dfe7e0!important}
 .order-list .product-order:nth-child(even){background:#ffffff;border-color:#e6ebe7}
 @media(max-width:640px){.order-list .product-order{padding:10px 7px!important;margin:8px 0;border-radius:12px}}
+
+/* Redesign visual da montagem: cartões bem definidos e controles organizados */
+.order-list{display:grid;gap:10px;padding:3px 1px 8px}
+.order-list .product-order{
+  background:#fff!important;
+  border:1px solid #d8e4da!important;
+  border-left:4px solid #78a98a!important;
+  border-radius:13px!important;
+  padding:10px 9px!important;
+  margin:0!important;
+  box-shadow:0 2px 7px rgba(25,65,39,.07),0 1px 2px rgba(25,65,39,.04);
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+.order-list .product-order:has(.qty-input:not(.fixed-qty-input):not([value=""])){
+  border-left-color:#23834c!important;
+}
+.order-list .product-name-chip{
+  background:#edf5ef!important;
+  border:1px solid #d7e8db!important;
+  border-radius:9px!important;
+  min-height:39px;
+  display:flex!important;
+  align-items:center;
+  padding:7px 8px!important;
+}
+.order-list .product-name-chip strong{
+  color:#234d34!important;
+  font-size:13px!important;
+  font-weight:850!important;
+  line-height:1.2;
+  white-space:normal!important;
+}
+.order-list .product-name-chip.has-quantity{
+  background:#e0f0e5!important;
+  border-color:#b8d8c1!important;
+}
+.order-list .product-name-chip.has-quantity strong{color:#145b35!important}
+.order-list .unit-select{
+  min-height:40px!important;
+  border-radius:9px!important;
+  background:#edf3ff!important;
+  border:1px solid #b9cbea!important;
+  color:#244879!important;
+  font-weight:850!important;
+}
+.order-list .qty-input{
+  min-height:40px!important;
+  border:1px solid #cbd8ce!important;
+  border-radius:9px!important;
+  background:#f8faf8!important;
+  color:#193d29!important;
+}
+.order-list .qty-btn{box-shadow:0 1px 2px rgba(0,0,0,.12);border-radius:9px!important}
+.order-list .fixed-order-product{
+  background:#f5faf6!important;
+  border-left-color:#23834c!important;
+}
+.order-list .fixed-order-product .product-name-chip{background:#e0f0e5!important}
+.order-list .fixed-order-product .fixed-qty-input{
+  min-height:40px!important;border-radius:9px!important;font-weight:900!important
+}
+.order-list .fixed-order-product .fixed-order-label{
+  background:#176b45!important;color:#fff!important;border:0!important;border-radius:9px!important;
+  text-align:center;min-height:36px;display:flex;align-items:center;justify-content:center
+}
+@media(max-width:640px){
+ .order-list{gap:9px;padding:3px 0 7px}
+ .order-list .product-order{padding:9px 7px!important;border-radius:12px!important;column-gap:4px!important}
+ .order-list .product-name-chip{min-height:40px;padding:6px 5px!important}
+ .order-list .product-name-chip strong{font-size:12px!important}
+ .order-list .unit-select{min-height:42px!important}
+ .order-list .qty-input{min-height:42px!important}
+ .order-list .qty-btn{height:42px!important}
+}
 </style><!-- Ajuste mobile: unidade, quantidade e fornecedor alinhados na mesma linha -->
 </head>
 <body><main class="app">
