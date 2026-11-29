@@ -129,6 +129,32 @@ body.dark .notes-title-input,body.dark .notes-content{color:#f2f3fa}body.dark .d
 .new-note-hint{font-size:11px;color:var(--muted);margin:0 0 12px}
 body.dark .new-note-modal{background:#202434;color:#f2f3fa}body.dark .new-note-close{background:#343b50;color:#f2f3fa}
 @media(max-width:760px){.notes-layout{display:flex;flex-direction:column;gap:12px;min-height:0;width:100%;max-width:100%}.notes-sidebar,.notes-editor-card{width:100%;min-width:0;max-width:100%;padding:13px;border-radius:15px}.notes-sidebar{gap:10px}.notes-list{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;width:100%;max-height:220px;overflow-y:auto;overflow-x:hidden}.note-item{width:100%;min-width:0;max-width:100%;padding:10px}.notes-editor-card{padding:13px}.notes-editor-top{flex-wrap:wrap}.notes-title-input{font-size:20px;min-width:0}.notes-toolbar{display:flex;flex-wrap:wrap;gap:5px;padding:7px}.notes-toolbar button,.notes-toolbar select{max-width:100%;height:36px;padding:0 8px}.notes-content{min-height:260px;max-width:100%;overflow-wrap:anywhere}.new-note-backdrop{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;padding:0;display:grid;grid-template:1fr/1fr;place-items:stretch;overflow:hidden;z-index:2147483000}.new-note-modal{box-sizing:border-box;width:100%;height:100%;height:100dvh;max-height:100%;max-height:100dvh;min-height:0;margin:0;border:0;border-radius:0;padding:calc(14px + env(safe-area-inset-top)) 13px calc(12px + env(safe-area-inset-bottom));overflow:hidden;display:flex;flex-direction:column;gap:0}.new-note-modal-head{flex:none;margin-bottom:10px}.new-note-modal .notes-title-input{flex:none;width:100%;font-size:19px;margin-bottom:10px}.new-note-modal .notes-toolbar{flex:none;max-height:112px;overflow-y:auto;align-content:flex-start;margin-bottom:9px}.new-note-modal .notes-content{flex:1 1 auto;width:100%;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;border-radius:10px;padding:12px}.new-note-modal-actions{flex:none;position:static;display:flex;width:100%;padding:10px 0 0;margin:0;background:transparent}.new-note-modal-actions .btn{flex:1;min-width:0;min-height:44px}}body.note-modal-open{overflow:hidden}
+
+/* Ajustes específicos do formulário de nova tarefa em telas pequenas */
+@media(max-width:600px){
+ #modalback{align-items:flex-end;justify-content:center;padding:0;overflow:hidden}
+ #modalback .modal{display:block;width:100%;max-width:100%;max-height:calc(100dvh - env(safe-area-inset-top));height:auto;min-height:0;margin:0;border-radius:22px 22px 0 0;padding:18px 15px calc(12px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ #modalback .modal h2{font-size:20px;line-height:1.2;margin:0 0 14px;padding:0 0 12px}
+ #taskform{display:flex;flex-direction:column;gap:2px;min-width:0}
+ #taskform>.field,#taskform>.fields2{width:100%;min-width:0}
+ #taskform .fields2{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+ #taskform .field{min-width:0;margin:6px 0}
+ #taskform .field label{font-size:11px;margin-bottom:1px}
+ #taskform .field input,#taskform .field select,#taskform .field textarea{width:100%;min-width:0;max-width:100%;min-height:46px;padding:11px 12px;font-size:16px;border-radius:11px}
+ #taskform .field textarea{min-height:76px}
+ #taskform .custom-repeat{width:100%;min-width:0;padding:11px;margin:7px 0}
+ #taskform .custom-repeat .fields2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+ #taskform .repeat-days{gap:6px}
+ #taskform .repeat-days label{padding:8px 9px;font-size:11px}
+ #taskform .note{font-size:10px;line-height:1.45;margin:8px 0}
+ #taskform .modal-actions{position:sticky;bottom:calc(-12px - env(safe-area-inset-bottom));display:flex;gap:9px;width:100%;margin-top:10px;padding:11px 0 calc(3px + env(safe-area-inset-bottom));background:var(--surface,#fff);border-top:1px solid var(--line);z-index:2}
+ #taskform .modal-actions .btn{flex:1;min-width:0;min-height:46px;padding:11px 8px;font-size:14px}
+ body.dark #taskform .modal-actions{background:#202434;border-top-color:#343b50}
+}
+@media(max-width:360px){
+ #modalback .modal{padding-left:12px;padding-right:12px}
+ #taskform .custom-repeat .fields2{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
