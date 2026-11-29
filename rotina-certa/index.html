@@ -137,7 +137,7 @@ body.dark .new-note-modal{background:#202434;color:#f2f3fa}body.dark .new-note-c
  #modalback .modal h2{font-size:20px;line-height:1.2;margin:0 0 14px;padding:0 0 12px}
  #taskform{display:flex;flex-direction:column;gap:2px;min-width:0}
  #taskform>.field,#taskform>.fields2{width:100%;min-width:0}
- #taskform .fields2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+ #taskform .fields2{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
  #taskform .field{min-width:0;margin:6px 0}
  #taskform .field label{font-size:11px;margin-bottom:1px}
  #taskform .field input,#taskform .field select,#taskform .field textarea{width:100%;min-width:0;max-width:100%;min-height:46px;padding:11px 12px;font-size:16px;border-radius:11px}
@@ -155,19 +155,7 @@ body.dark .new-note-modal{background:#202434;color:#f2f3fa}body.dark .new-note-c
  #modalback .modal{padding-left:12px;padding-right:12px}
  #taskform .custom-repeat .fields2{grid-template-columns:minmax(0,1fr)}
 }
-.sound-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.sound-actions .btn{min-width:0;white-space:nowrap;min-height:42px;padding:9px 10px}.sound-actions .btn:disabled{opacity:.45;cursor:not-allowed}.sound-selected{display:block;margin-top:7px;color:var(--muted);font-size:10px;overflow-wrap:anywhere}body.dark .sound-actions .btn.ghost{background:#292f42;color:#f2f3fa;border-color:#414960}@media(max-width:760px){.sound-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sound-actions .btn{font-size:12px;padding:9px 6px}}.mobile-menu-toggle{display:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;width:38px;height:36px;font-size:19px;align-items:center;justify-content:center}.mobile-menu-backdrop{display:none}
-@media(max-width:760px){
- .mobile-menu-toggle{display:flex}
- aside{display:none}
- body.mobile-menu-open aside{display:block;position:fixed;z-index:1200;left:0;top:0;bottom:0;width:min(82vw,300px);min-height:100dvh;height:100dvh;overflow-y:auto;padding:22px 16px;background:var(--surface);box-shadow:18px 0 50px rgba(0,0,0,.25);border-right:1px solid var(--line);animation:menuIn .18s ease-out}
- body.mobile-menu-open .mobile-menu-backdrop{display:block;position:fixed;inset:0;background:rgba(10,12,22,.55);z-index:1199}
- body.mobile-menu-open{overflow:hidden}
- .mobilebar{display:flex;min-height:64px;justify-content:space-evenly}
- .mobilebar button{flex:1;max-width:33.333%;font-size:10px}
- .mobilebar .ico{font-size:19px}
-}
-@keyframes menuIn{from{transform:translateX(-100%)}to{transform:translateX(0)}}
-</style>
+.sound-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.sound-actions .btn{min-width:0;white-space:nowrap;min-height:42px;padding:9px 10px}.sound-actions .btn:disabled{opacity:.45;cursor:not-allowed}.sound-selected{display:block;margin-top:7px;color:var(--muted);font-size:10px;overflow-wrap:anywhere}body.dark .sound-actions .btn.ghost{background:#292f42;color:#f2f3fa;border-color:#414960}@media(max-width:760px){.sound-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sound-actions .btn{font-size:12px;padding:9px 6px}}</style>
 </head>
 <body>
 <div class="app">
@@ -189,7 +177,7 @@ body.dark .new-note-modal{background:#202434;color:#f2f3fa}body.dark .new-note-c
  <div class="side-session"><small>SESSÃO ATIVA</small><strong>Espírito Santo</strong><small>2 rotinas · 5 tarefas</small></div>
 </aside>
 <main class="main">
- <header class="top"><div><div class="crumb">ROTINA CERTA / <span id="crumb">HOJE</span></div><h1 id="title">Hoje</h1></div><div class="top-actions"><button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Abrir menu">☰</button><button class="theme-toggle" id="themeToggle" type="button" aria-label="Ativar tema escuro" title="Tema escuro"><span id="themeIcon">☾</span><span class="theme-label">Escuro</span></button><div class="avatar">S</div></div></header>
+ <header class="top"><div><div class="crumb">ROTINA CERTA / <span id="crumb">HOJE</span></div><h1 id="title">Hoje</h1></div><div class="top-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Ativar tema escuro" title="Tema escuro"><span id="themeIcon">☾</span><span class="theme-label">Escuro</span></button><div class="avatar">S</div></div></header>
  <section id="view"></section>
 </main>
 </div>
@@ -198,6 +186,9 @@ body.dark .new-note-modal{background:#202434;color:#f2f3fa}body.dark .new-note-c
  <button class="active" data-view="today"><span class="ico">◷</span>Hoje</button>
  <button data-view="sessions"><span class="ico">▦</span>Sessões</button>
  <button data-view="calendar"><span class="ico">▣</span>Calendário</button>
+ <button data-view="completed"><span class="ico">✓</span>Concluídas</button>
+ <button data-view="notes"><span class="ico">▤</span>Notas</button>
+ <button data-view="settings"><span class="ico">⚙</span>Ajustes</button>
 </nav>
 <div class="modalback" id="modalback"><div class="modal" role="dialog" aria-modal="true">
  <h2 id="modaltitle">Nova tarefa</h2>
@@ -371,10 +362,7 @@ $("taskrepeat").addEventListener("change",updateCustomRepeat);["repeatinterval",
 $("cancelmodal").onclick=()=>$("modalback").classList.remove("show");
 $("taskform").onsubmit=e=>{e.preventDefault();const session=sessions.find(x=>x.id===$("tasksession").value),routine=session?.routines.find(x=>x.id===$("taskroutine").value);if(!session||!routine){alert("Selecione uma sessão e uma rotina.");return}tasks.push({id:Date.now(),name:$("tasktitle").value,sessionId:session.id,routineId:routine.id,routine:routine.name,date:$("taskdate").value||"2026-11-22",time:$("tasktime").value,priority:$("taskpriority").value,notification:$("tasknotify").value,advance:$("taskadvance").value,done:false,repeat:getRepeatValue()});$("modalback").classList.remove("show");setView(current)};
 const themeToggle=$("themeToggle"),themeIcon=$("themeIcon");function applyTheme(dark){document.body.classList.toggle("dark",dark);themeToggle?.setAttribute("aria-label",dark?"Ativar tema claro":"Ativar tema escuro");themeToggle?.setAttribute("title",dark?"Tema claro":"Tema escuro");if(themeIcon)themeIcon.textContent=dark?"☀":"☾";const label=themeToggle?.querySelector(".theme-label");if(label)label.textContent=dark?"Claro":"Escuro";const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?"#11131b":"#f7f8fc"}applyTheme(localStorage.getItem("rotina-certa-theme")==="dark");themeToggle?.addEventListener("click",()=>{const dark=!document.body.classList.contains("dark");localStorage.setItem("rotina-certa-theme",dark?"dark":"light");applyTheme(dark)});
-const closeMobileMenu=()=>document.body.classList.remove("mobile-menu-open");
-$("mobileMenuToggle").onclick=()=>document.body.classList.toggle("mobile-menu-open");
-$("mobileMenuBackdrop").onclick=closeMobileMenu;
-document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{setView(b.dataset.view);closeMobileMenu()}));
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
 window.addEventListener("error",event=>{const target=$("view");if(target)target.innerHTML='<div class="card"><h3>Falha ao carregar esta tela</h3><p style="white-space:pre-wrap;overflow-wrap:anywhere;color:#b42318;font-size:12px">'+esc(event.message||"Erro JavaScript")+'</p><p class="muted" style="font-size:11px">Linha: '+(event.lineno||"?")+'</p></div>'});
 try{render()}catch(error){console.error(error);$("view").innerHTML='<div class="card"><h3>Falha ao carregar esta tela</h3><p style="white-space:pre-wrap;overflow-wrap:anywhere;color:#b42318;font-size:12px">'+esc(error?.stack||error?.message||String(error))+'</p></div>'}
 </script>
