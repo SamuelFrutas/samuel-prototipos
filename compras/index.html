@@ -588,6 +588,20 @@ body.drawer-open{overflow:hidden}body.drawer-open .drawer-backdrop{opacity:1;vis
 .products-table thead th{background:#eaf2ec!important;color:#254b35!important}
 .products-table tbody tr:nth-child(even){background:#f7faf7!important}
 .products-table tbody td{border-bottom:1px solid #edf1ee!important}
+
+/* Apenas contraste visual na montagem do pedido; preserva dimensões e espaçamentos */
+.order-list .product-order{background:#f7faf7!important;border-color:#d2e2d6!important;border-left-color:#6eaa80!important}
+.order-list .product-order:has(.qty-input:not(.fixed-qty-input):not([value=""])){background:#f1f8f2!important;border-left-color:#168047!important}
+.order-list .product-name-chip{background:#e5f2e8!important;border-color:#c5dfcc!important}
+.order-list .product-name-chip strong{color:#174b30!important}
+.order-list .product-name-chip.has-quantity{background:#d7eddd!important;border-color:#a9d1b5!important}
+.order-list .product-name-chip.has-quantity strong{color:#0d6034!important}
+.order-list .unit-select{background:#e5edff!important;border-color:#a9c2ee!important;color:#173d79!important}
+.order-list .qty-input{background:#fff!important;border-color:#b9cbbd!important;color:#153e29!important}
+.order-list .qty-btn{background:#168047!important;border-color:#116b3b!important;color:#fff!important}
+.order-list .qty-btn:first-child{background:#df2929!important;border-color:#c51e1e!important;color:#fff!important}
+.order-list .fixed-order-product{background:#eaf5ed!important;border-left-color:#08783d!important}
+.order-list .fixed-order-product .product-name-chip{background:#d5ecdc!important;border-color:#a9d2b5!important}
 </style><!-- Ajuste mobile: unidade, quantidade e fornecedor alinhados na mesma linha -->
 </head>
 <body><main class="app">
