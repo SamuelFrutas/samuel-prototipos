@@ -280,24 +280,8 @@ function saveNotes(){localStorage.setItem("rotina-certa-notes",JSON.stringify(no
 function noteDate(v){return new Date(v).toLocaleString("pt-BR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}
 
 function formatSpeechText(value,addFinalPunctuation=true){
- let text=String(value||"").replace(/\s+/g," ").trim();if(!text)return "";
- const spokenMarks=[
-  [/\bponto e vírgula\b/gi,";"],
-  [/\bponto de interrogação\b|\binterrogação\b/gi,"?"],
-  [/\bponto de exclamação\b|\bexclamação\b/gi,"!"],
-  [/\bdois pontos\b/gi,":"],
-  [/\bponto final\b|\bponto\b/gi,"."],
-  [/\bvírgula\b/gi,","]
- ];
- for(const [pattern,mark] of spokenMarks)text=text.replace(pattern,mark);
- text=text.replace(/\bnova linha\b/gi,"\n").replace(/\bnovo parágrafo\b/gi,"\n\n");
- text=text.replace(/\s+([,.;:!?])/g,"$1").replace(/([,;:])(?=\S)/g,"$1 ").replace(/([.!?])(?=\S)/g,"$1 ");
- text=text.replace(/\s*\n\s*/g,"\n").replace(/\n{3,}/g,"\n\n");
- text=text.split("\n").map(line=>line.replace(/\s{2,}/g," ").trim()).join("\n").trim();
- text=text.replace(/,\s*,+/g,",").replace(/([.!?])\s*([a-záàâãéêíóôõúç])/giu,(_,mark,letter)=>mark+" "+letter.toLocaleUpperCase("pt-BR"));
- text=text.replace(/(^|\n\s*)([a-záàâãéêíóôõúç])/giu,(_,prefix,letter)=>prefix+letter.toLocaleUpperCase("pt-BR"));
- if(addFinalPunctuation&&!/[.!?]$/.test(text))text+=".";
- return text;
+ // Mantém exatamente as palavras reconhecidas. Apenas organiza espaços.
+ return String(value||"").replace(/\\s+/g," ").trim();
 }
 function setupVoiceEditor(buttonId,editor,getSavedRange){
  const button=$(buttonId);if(!button||!editor)return;let recognition=null,listening=false,finalTranscript="";const idleIcon=button.innerHTML;
