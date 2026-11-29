@@ -77,6 +77,21 @@ body.drawer-open{overflow:hidden}body.drawer-open .drawer-backdrop{opacity:1;vis
   }
   .product-order .qty-control{width:100%;justify-content:flex-start}
 }
+
+/* Destaque visual do nome do produto na montagem */
+@media(max-width:640px){
+  .product-order>div:first-child{
+    background:#edf6ef;
+    border:1px solid #d6e9da;
+    border-radius:10px;
+    padding:10px 12px !important;
+    margin-bottom:2px;
+  }
+  .product-order>div:first-child strong{
+    color:#174b30;
+    display:block;
+  }
+}
 </style><!-- Ajuste mobile: unidade, quantidade e fornecedor alinhados na mesma linha -->
 </head>
 <body><main class="app">
