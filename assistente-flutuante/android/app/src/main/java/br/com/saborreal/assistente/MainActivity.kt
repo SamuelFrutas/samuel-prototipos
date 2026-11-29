@@ -137,8 +137,13 @@ class MainActivity : Activity() {
     private fun showOrganizer() {
         val root = baseLayout()
         root.addView(title("Organizar pedido"))
+        val organizedReplyReady = getSharedPreferences("sabor_real_assistente", Context.MODE_PRIVATE)
+            .getBoolean("organized_reply_ready", false)
         root.addView(TextView(this).apply {
-            text = "Cole abaixo as mensagens que você copiou no WhatsApp. O organizador funciona sem IA."
+            text = if (organizedReplyReady)
+                "Pedido organizado importado da área de transferência. Confira o conteúdo e toque em Enviar para o Cliente."
+            else
+                "Importe as mensagens copiadas do cliente e envie ao ChatGPT para organizar o pedido."
             textSize = 14f
             setTextColor(Color.DKGRAY)
         })
@@ -150,9 +155,13 @@ class MainActivity : Activity() {
             setBackgroundColor(Color.WHITE)
         }
         root.addView(source, LinearLayout.LayoutParams(-1, dp(150)))
-        root.addView(button("Importar texto copiado") { pasteClipboard() })
-        root.addView(button("Organizar mensagens") { organize() })
-        root.addView(button("Enviar pedido ao ChatGPT") { openChatGPT() })
+        root.addView(button("Importar Pedido da área de transferência") { pasteClipboard() })
+        if (organizedReplyReady) {
+            root.addView(button("Enviar para o Cliente") { sendToCustomer() })
+        } else {
+            root.addView(button("Organizar mensagens") { organize() })
+            root.addView(button("Enviar pedido ao ChatGPT") { openChatGPT() })
+        }
         root.addView(title("Pedido editável", 18f))
         result = EditText(this).apply {
             hint = "O pedido organizado aparecerá aqui..."
@@ -282,8 +291,11 @@ class MainActivity : Activity() {
                     Toast.makeText(this, "Ainda não encontrei a resposta. Aguarde o ChatGPT terminar e tente novamente.", Toast.LENGTH_LONG).show()
                 } else {
                     val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                    clipboard.setPrimaryClip(ClipData.newPlainText("Resposta do ChatGPT", answer))
-                    getSharedPreferences("sabor_real_assistente", Context.MODE_PRIVATE).edit().putBoolean("pending_whatsapp_reply", true).apply()
+                    clipboard.setPrimaryClip(ClipData.newPlainText("Pedido organizado", answer))
+                    getSharedPreferences("sabor_real_assistente", Context.MODE_PRIVATE).edit()
+                        .putBoolean("organized_reply_ready", true)
+                        .putBoolean("pending_whatsapp_reply", false)
+                        .apply()
                     val whatsappPackage = listOf("com.whatsapp", "com.whatsapp.w4b").firstOrNull { packageManager.getLaunchIntentForPackage(it) != null }
                     val launch = whatsappPackage?.let { packageManager.getLaunchIntentForPackage(it) }
                     if (launch == null) {
@@ -299,6 +311,36 @@ class MainActivity : Activity() {
         })
         root.addView(button("Voltar ao pedido") { showOrganizer() })
         setContentView(root)
+    }
+
+    private fun sendToCustomer() {
+        val text = source.text.toString().trim()
+        if (text.isBlank()) {
+            Toast.makeText(this, "Importe o pedido organizado primeiro.", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        clipboard.setPrimaryClip(ClipData.newPlainText("Pedido organizado para o cliente", text))
+        getSharedPreferences("sabor_real_assistente", Context.MODE_PRIVATE).edit()
+            .putBoolean("organized_reply_ready", false)
+            .putBoolean("pending_whatsapp_reply", true)
+            .apply()
+
+        val whatsappPackage = listOf("com.whatsapp", "com.whatsapp.w4b")
+            .firstOrNull { packageManager.getLaunchIntentForPackage(it) != null }
+        val launch = whatsappPackage?.let { packageManager.getLaunchIntentForPackage(it) }
+        if (launch == null) {
+            getSharedPreferences("sabor_real_assistente", Context.MODE_PRIVATE).edit()
+                .putBoolean("organized_reply_ready", true)
+                .putBoolean("pending_whatsapp_reply", false)
+                .apply()
+            Toast.makeText(this, "Não encontrei o WhatsApp instalado.", Toast.LENGTH_LONG).show()
+            return
+        }
+        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        startActivity(launch)
+        Toast.makeText(this, "Abrindo o WhatsApp para preencher a mensagem. Confira e toque em Enviar.", Toast.LENGTH_LONG).show()
+        finish()
     }
 
     private fun copyResult() {
