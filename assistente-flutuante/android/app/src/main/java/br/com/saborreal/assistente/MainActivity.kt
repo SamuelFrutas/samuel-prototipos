@@ -23,7 +23,25 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (intent.getBooleanExtra("open_organizer", false)) showOrganizer() else showHome()
+        if (intent.action == Intent.ACTION_SEND && intent.type == "text/plain") {
+            showOrganizer()
+            source.setText(intent.getStringExtra(Intent.EXTRA_TEXT).orEmpty())
+        } else if (intent.getBooleanExtra("open_organizer", false)) {
+            showOrganizer()
+        } else {
+            showHome()
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.action == Intent.ACTION_SEND && intent.type == "text/plain") {
+            showOrganizer()
+            source.setText(intent.getStringExtra(Intent.EXTRA_TEXT).orEmpty())
+        } else if (intent.getBooleanExtra("open_organizer", false)) {
+            showOrganizer()
+        }
     }
 
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
