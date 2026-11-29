@@ -422,6 +422,13 @@ body.drawer-open{overflow:hidden}body.drawer-open .drawer-backdrop{opacity:1;vis
 .check-note-button{flex:0 0 auto;border:1px solid #c8e3d0!important;background:#e8f5eb!important;color:#24613b!important;border-radius:7px!important;padding:5px 9px!important;font-size:10px!important;font-weight:850!important;line-height:1.2!important;min-width:43px}
 .check-note-button.has-note{border-color:#f0c2bd!important;background:#fff0ee!important;color:#b83b32!important}
 .check-note-text{margin:2px 0 5px!important;color:#68766d!important;font-size:12px!important;line-height:1.45!important;overflow-wrap:anywhere}
+
+/* OBS compartilhada na organização e no checklist */
+.groupbody .send-product-name{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:7px!important;min-width:0!important;height:auto!important;min-height:60px!important}
+.groupbody .send-product-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.groupbody .send-product-title{display:block;min-width:0;overflow-wrap:anywhere}
+.groupbody .send-product-note{font-size:11px!important;line-height:1.35!important;color:#68766d!important;overflow-wrap:anywhere}
+.groupbody .send-note-button{flex:0 0 auto;align-self:center;min-width:43px}
 </style><!-- Ajuste mobile: unidade, quantidade e fornecedor alinhados na mesma linha -->
 </head>
 <body><main class="app">
@@ -470,7 +477,7 @@ let items=state.products.filter(p=>p.active!==false).map(p=>({p,q:state.quantiti
 let groups=state.suppliers.map(s=>({s,items:items.filter(x=>String(x.q.supplier)===String(s.id))})).filter(g=>g.items.length);
 let waiting=items.filter(x=>!state.suppliers.some(s=>String(s.id)===String(x.q.supplier)));
 let choose=x=>'<div class="field send-supplier-field"><label>Fornecedor</label><select data-send-supplier="'+x.p.id+'">'+suppliersOptions(x.q.supplier)+'</select></div>';
-let productLine=x=>'<div class="send-product-row"><div class="send-product-name"><b>'+esc(x.q.qty)+' '+esc(x.q.unit||((x.p.units||[x.p.unit||"Un"])[0]))+'</b> · '+esc(x.p.name)+(x.p.fixed===true?' <span class="status">FIXO</span>':'')+'</div>'+choose(x)+'</div>';
+let productLine=x=>'<div class="send-product-row"><div class="send-product-name"><div class="send-product-info"><div class="send-product-title"><b>'+esc(x.q.qty)+' '+esc(x.q.unit||((x.p.units||[x.p.unit||"Un"])[0]))+'</b> · '+esc(x.p.name)+(x.p.fixed===true?' <span class="status">FIXO</span>':'')+'</div>'+((state.notes||{})[x.p.id]?'<div class="send-product-note">'+esc((state.notes||{})[x.p.id])+'</div>':'')+'</div><button type="button" class="send-note-button check-note-button '+((state.notes||{})[x.p.id]?'has-note':'')+'" data-open-note="'+x.p.id+'">OBS</button></div>'+choose(x)+'</div>';
 let html='<section class="panel"><div class="panelhead"><div><h2>Organizar e enviar pedidos</h2><div class="sub">Confira os fornecedores, altere se precisar e depois envie cada lista pelo WhatsApp.</div></div></div>';
 groups.forEach(g=>{let sent=!!state.sent[g.s.id];html+='<article class="group"><div class="grouphead"><div><b>'+esc(supplierLabel(g.s.name))+'</b><div class="sub">'+g.items.length+' produtos vinculados</div></div><span class="status '+(sent?'':'off')+'">'+(sent?'Enviado':'Pendente')+'</span></div><div class="groupbody">'+g.items.map(productLine).join('')+'<div class="sendbar"><button class="btn" data-send="'+g.s.id+'">Enviar pelo WhatsApp</button><label class="checkrow"><input type="checkbox" data-sent="'+g.s.id+'" '+(sent?'checked':'')+'><span>Marcar como enviado</span></label></div>'+(g.s.phone?'':'<div class="hint">Cadastre o WhatsApp deste fornecedor na área Fornecedores.</div>')+'</div></article>'});
 if(waiting.length)html+='<article class="group"><div class="grouphead"><div><b>Aguardando fornecedor</b><div class="sub">'+waiting.length+' produto(s) precisam de fornecedor</div></div><span class="status off">Pendente</span></div><div class="groupbody">'+waiting.map(productLine).join('')+'</div></article>';
