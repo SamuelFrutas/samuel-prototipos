@@ -22,6 +22,7 @@ import android.webkit.WebViewClient
 import android.webkit.WebChromeClient
 import android.webkit.CookieManager
 import java.net.URLEncoder
+import org.json.JSONTokener
 import android.widget.Toast
 
 class MainActivity : Activity() {
@@ -256,14 +257,29 @@ class MainActivity : Activity() {
         val encoded = URLEncoder.encode(prompt, "UTF-8")
         web.loadUrl("https://chatgpt.com/?prompt=$encoded&autosubmit=false")
         root.addView(web, LinearLayout.LayoutParams(-1, 0, 1f))
-        root.addView(button("Enviar resposta ao cliente") {
-            val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            val copied = clipboard.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(this)
-            if (copied.isNullOrBlank()) {
-                Toast.makeText(this, "No ChatGPT, copie primeiro a resposta. Depois toque aqui.", Toast.LENGTH_LONG).show()
-            } else {
-                Toast.makeText(this, "Resposta copiada. Voltando ao WhatsApp para você colar e conferir.", Toast.LENGTH_LONG).show()
-                finish()
+        root.addView(button("Copiar resposta e voltar ao WhatsApp") {
+            val extractLatestAnswer = """
+                (function() {
+                    var messages = document.querySelectorAll('[data-message-author-role="assistant"]');
+                    if (!messages || messages.length === 0) return "";
+                    var last = messages[messages.length - 1];
+                    return (last.innerText || last.textContent || "").trim();
+                })();
+            """.trimIndent()
+            web.evaluateJavascript(extractLatestAnswer) { encodedAnswer ->
+                val answer = try {
+                    JSONTokener(encodedAnswer ?: "\"\"").nextValue() as? String
+                } catch (_: Exception) {
+                    null
+                }?.trim()
+                if (answer.isNullOrBlank()) {
+                    Toast.makeText(this, "Ainda não encontrei a resposta. Aguarde o ChatGPT terminar e tente novamente.", Toast.LENGTH_LONG).show()
+                } else {
+                    val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                    clipboard.setPrimaryClip(ClipData.newPlainText("Resposta do ChatGPT", answer))
+                    Toast.makeText(this, "Resposta copiada. Voltando ao WhatsApp para você conferir e colar.", Toast.LENGTH_LONG).show()
+                    finish()
+                }
             }
         })
         root.addView(button("Voltar ao pedido") { showOrganizer() })
