@@ -613,6 +613,14 @@ body.drawer-open{overflow:hidden}body.drawer-open .drawer-backdrop{opacity:1;vis
 .order-list .fixed-order-product{background:#eaf5ed!important;border-left-color:#08783d!important}
 .order-list .fixed-order-product .product-name-chip{background:#d5ecdc!important;border-color:#a9d2b5!important}
 .order-list .fixed-order-product .product-name-chip strong{color:#0d6034!important}
+
+/* Estado visual dos produtos na montagem: neutro sem quantidade, verde com quantidade */
+.order-list .product-order{background:#f1f2f1!important;border-color:#d9ddda!important;border-left-color:#b5beb8!important}
+.order-list .product-order .product-name-chip{background:#ecefed!important;border-color:#d8dfda!important}
+.order-list .product-order .product-name-chip strong{color:#46534b!important}
+.order-list .product-order:has(.product-name-chip.has-quantity){background:#f1f8f2!important;border-color:#c5dfcc!important;border-left-color:#168047!important}
+.order-list .product-order:has(.product-name-chip.has-quantity) .product-name-chip{background:#d7eddd!important;border-color:#a9d1b5!important}
+.order-list .product-order:has(.product-name-chip.has-quantity) .product-name-chip strong{color:#0d6034!important}
 </style><!-- Ajuste mobile: unidade, quantidade e fornecedor alinhados na mesma linha -->
 </head>
 <body><main class="app">
