@@ -81,6 +81,42 @@ body.dark #view .calendar .day.selected{background-color:#484174!important;borde
 body.dark #view .calendar .dayname{color:#c4cada!important}
 body.dark #view .calendar .day .dot{background-color:#b1a8ff!important}
 body.dark #view .calendar .day .done-dot{background-color:#55d6a5!important}
+
+/* Ferramentas: notas, alarmes e backup */
+.tools-nav-title{font-size:10px;color:#a1a6b8;font-weight:800;letter-spacing:1.2px;padding:22px 12px 7px}
+.notes-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;min-height:620px}
+.notes-sidebar,.notes-editor-card,.settings-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.notes-sidebar{padding:15px;display:flex;flex-direction:column;gap:12px}
+.notes-sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.notes-sidebar-head b{font-size:14px}
+.notes-search{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafaff;color:var(--ink)}
+.notes-list{display:grid;gap:7px;overflow:auto;max-height:490px}
+.note-item{border:1px solid transparent;background:#fafaff;border-radius:12px;padding:11px;text-align:left;color:var(--ink);display:block;width:100%}
+.note-item.active{border-color:#c9c3ff;background:#f1efff}.note-item b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note-item small{display:block;color:var(--muted);font-size:10px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notes-editor-card{padding:20px;min-width:0}.notes-editor-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.notes-editor-top small{color:var(--muted);font-size:11px}.notes-title-input{width:100%;border:0;border-bottom:1px solid var(--line);padding:8px 2px 13px;font-size:24px;font-weight:800;letter-spacing:-.6px;outline:0;background:transparent;color:var(--ink);margin-bottom:13px}
+.notes-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px;background:#f7f7fc;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+.notes-toolbar button,.notes-toolbar select{height:34px;min-width:34px;border:1px solid #e6e7ef;background:#fff;color:#41465d;border-radius:8px;padding:0 9px;font-weight:700}
+.notes-toolbar button:hover{background:#efedff;color:var(--primary)}.notes-toolbar input[type=color]{width:34px;height:34px;padding:3px;border:1px solid #e6e7ef;background:#fff;border-radius:8px}
+.notes-content{min-height:350px;outline:0;padding:13px 4px;color:var(--ink);font-size:15px;line-height:1.75;overflow-wrap:anywhere}
+.notes-content:empty:before{content:attr(data-placeholder);color:#a3a7b6}.notes-content h2{font-size:21px}.notes-content blockquote{border-left:3px solid var(--primary);padding-left:13px;color:#777}
+.notes-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:10px}
+.settings-hero{padding:22px;border-radius:19px;background:linear-gradient(125deg,#29234f,#5145a7 60%,#7065df);color:#fff;margin-bottom:16px}
+.settings-hero h2{margin:0 0 5px;font-size:21px;color:#fff}.settings-hero p{margin:0;color:#e0ddf7;font-size:12px}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.settings-card{padding:18px;min-width:0}.settings-card.full{grid-column:1/-1}
+.settings-card-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}.settings-icon{width:38px;height:38px;border-radius:12px;background:#efedff;color:#6257d9;display:grid;place-items:center;font-size:19px}
+.settings-card-head b{display:block;font-size:14px}.settings-card-head small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #f0f1f5}.setting-row b{display:block;font-size:12px}.setting-row small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.permission-state{font-size:10px;font-weight:800;padding:6px 9px;border-radius:20px;background:#fff4df;color:#a66b15;white-space:nowrap}.permission-state.granted{background:#eaf8f1;color:#218b68}
+.backup-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.backup-action{border:1px solid var(--line);border-radius:13px;padding:15px;text-align:left;background:#fafaff;color:var(--ink)}
+.backup-action strong{display:block;font-size:12px;margin:8px 0 4px}.backup-action small{display:block;color:var(--muted);font-size:10px;line-height:1.4}
+.drive-note{background:#f7f6ff;border:1px solid #e5e1ff;border-radius:11px;padding:11px;color:#66618f;font-size:10px;line-height:1.5;margin-top:12px}
+@media(max-width:760px){.notes-layout{grid-template-columns:1fr;min-height:0}.notes-sidebar{padding:12px}.notes-list{display:flex;max-height:none;overflow-x:auto;padding-bottom:3px}.note-item{min-width:150px;width:150px}.notes-editor-card{padding:14px}.notes-title-input{font-size:21px}.notes-content{min-height:300px}.settings-grid{grid-template-columns:1fr}.settings-card.full{grid-column:auto}.backup-actions{grid-template-columns:1fr 1fr}.tools-nav-title{display:none}}
+body.dark .notes-sidebar,body.dark .notes-editor-card,body.dark .settings-card{background:#202434;border-color:#343b50}
+body.dark .note-item{background:#282e40;color:#f2f3fa}body.dark .note-item.active{background:#38345e;border-color:#7770d6}
+body.dark .notes-search,body.dark .notes-toolbar,body.dark .notes-toolbar button,body.dark .notes-toolbar select,body.dark .backup-action{background:#292f42;color:#f2f3fa;border-color:#414960}
+body.dark .notes-title-input,body.dark .notes-content{color:#f2f3fa}body.dark .drive-note{background:#302d4e;color:#d7d2ff;border-color:#49436f}
+
 </style>
 </head>
 <body>
@@ -93,6 +129,11 @@ body.dark #view .calendar .day .done-dot{background-color:#55d6a5!important}
   <button data-view="sessions"><span class="ico">▦</span>Sessões</button>
   <button data-view="calendar"><span class="ico">▣</span>Calendário</button>
   <button data-view="completed"><span class="ico">✓</span>Concluídas</button>
+ </nav>
+ <div class="tools-nav-title">FERRAMENTAS</div>
+ <nav class="nav">
+  <button data-view="notes"><span class="ico">▤</span>Bloco de notas</button>
+  <button data-view="settings"><span class="ico">⚙</span>Alarmes e backup</button>
  </nav>
  <div class="navlabel" style="margin-top:22px">MINHA ORGANIZAÇÃO</div>
  <div class="side-session"><small>SESSÃO ATIVA</small><strong>Espírito Santo</strong><small>2 rotinas · 5 tarefas</small></div>
@@ -108,6 +149,8 @@ body.dark #view .calendar .day .done-dot{background-color:#55d6a5!important}
  <button data-view="sessions"><span class="ico">▦</span>Sessões</button>
  <button data-view="calendar"><span class="ico">▣</span>Calendário</button>
  <button data-view="completed"><span class="ico">✓</span>Concluídas</button>
+ <button data-view="notes"><span class="ico">▤</span>Notas</button>
+ <button data-view="settings"><span class="ico">⚙</span>Ajustes</button>
 </nav>
 <div class="modalback" id="modalback"><div class="modal" role="dialog" aria-modal="true">
  <h2 id="modaltitle">Nova tarefa</h2>
@@ -163,11 +206,46 @@ const $=id=>document.getElementById(id);
 const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{day:"2-digit",month:"long",weekday:"long"});
 function setView(v){current=v;document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===v));render()}
 function openSession(id){selectedSessionId=id;current="sessionDetail";render()}
+
+let notes=JSON.parse(localStorage.getItem("rotina-certa-notes")||"null")||[{id:1,title:"Minha primeira nota",body:"<h2>Bem-vindo ao seu espaço de ideias</h2><p>Use este editor para escrever, organizar pensamentos e destacar informações importantes.</p><ul><li>Formate seus textos</li><li>Escolha cores</li><li>Salve suas anotações</li></ul>",updatedAt:new Date().toISOString(),color:"#6257d9"}];
+let activeNoteId=notes[0]?.id||null;
+let alarmPrefs=JSON.parse(localStorage.getItem("rotina-certa-alarm-prefs")||"{}");
+function saveNotes(){localStorage.setItem("rotina-certa-notes",JSON.stringify(notes))}
+function noteDate(v){return new Date(v).toLocaleString("pt-BR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}
+function renderNotes(){
+ if(!notes.some(n=>n.id===activeNoteId))activeNoteId=notes[0]?.id||null;
+ const active=notes.find(n=>n.id===activeNoteId),list=notes.slice().sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt));
+ $("view").innerHTML='<div class="welcome"><div><h2>Seu espaço de ideias</h2><p>Um bloco de notas completo para escrever, destacar e organizar suas anotações.</p></div><button class="btn" id="newNote">＋ Nova nota</button></div><div class="notes-layout"><aside class="notes-sidebar"><div class="notes-sidebar-head"><b>Minhas notas</b><span class="muted" style="font-size:10px">'+notes.length+' notas</span></div><input class="notes-search" id="noteSearch" placeholder="Buscar nas notas..."><div class="notes-list" id="notesList">'+list.map(n=>'<button class="note-item '+(n.id===activeNoteId?'active':'')+'" data-note="'+n.id+'"><b>'+esc(n.title||"Sem título")+'</b><small>'+esc((n.body||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").slice(0,70)||"Nota vazia")+'</small><small>'+noteDate(n.updatedAt)+'</small></button>').join("")+'</div></aside><section class="notes-editor-card">'+(active?'<div class="notes-editor-top"><small>EDITOR DE NOTAS · SALVAMENTO AUTOMÁTICO</small><button class="link" id="deleteNote">Excluir nota</button></div><input class="notes-title-input" id="noteTitle" value="'+esc(active.title)+'" placeholder="Título da nota"><div class="notes-toolbar" role="toolbar" aria-label="Formatação de texto"><button type="button" data-cmd="bold" title="Negrito"><b>B</b></button><button type="button" data-cmd="italic" title="Itálico"><i>I</i></button><button type="button" data-cmd="underline" title="Sublinhado"><u>U</u></button><button type="button" data-cmd="strikeThrough" title="Tachado"><s>S</s></button><select id="noteFormat" title="Estilo do texto"><option value="p">Texto normal</option><option value="h2">Título</option><option value="h3">Subtítulo</option><option value="blockquote">Citação</option></select><button type="button" data-cmd="insertUnorderedList" title="Lista">☷</button><button type="button" data-cmd="insertOrderedList" title="Lista numerada">1.</button><button type="button" data-cmd="justifyLeft" title="Alinhar à esquerda">☰</button><button type="button" data-cmd="justifyCenter" title="Centralizar">≡</button><label title="Cor do texto" style="display:flex;align-items:center;gap:4px;font-size:10px;color:#697087">A <input type="color" id="noteTextColor" value="#34384d"></label><label title="Realce do texto" style="display:flex;align-items:center;gap:4px;font-size:10px;color:#697087">▰ <input type="color" id="noteHighlight" value="#fff19a"></label></div><div id="noteBody" class="notes-content" contenteditable="true" spellcheck="true" data-placeholder="Comece a escrever sua nota aqui...">'+active.body+'</div><div class="notes-meta"><span id="noteSaved">Salvo automaticamente neste protótipo</span><span>'+noteDate(active.updatedAt)+'</span></div>':'<div class="empty">Selecione uma nota ou crie uma nova para começar.</div>')+'</section></div>';
+ $("newNote").onclick=()=>{const n={id:Date.now(),title:"Nova nota",body:"",updatedAt:new Date().toISOString(),color:"#6257d9"};notes.unshift(n);activeNoteId=n.id;saveNotes();renderNotes();$("noteTitle").focus()};
+ document.querySelectorAll("[data-note]").forEach(b=>b.onclick=()=>{activeNoteId=Number(b.dataset.note);renderNotes()});
+ $("noteSearch").oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll("[data-note]").forEach(b=>b.hidden=!b.innerText.toLowerCase().includes(q))};
+ if(!active)return;
+ const persist=()=>{const n=notes.find(x=>x.id===activeNoteId);if(!n)return;n.title=$("noteTitle").value;n.body=$("noteBody").innerHTML;n.updatedAt=new Date().toISOString();saveNotes();$("noteSaved").textContent="Todas as alterações salvas";};
+ $("noteTitle").oninput=persist;$("noteBody").oninput=persist;
+ document.querySelectorAll("[data-cmd]").forEach(b=>b.onclick=()=>{$("noteBody").focus();document.execCommand(b.dataset.cmd,false,null);persist()});
+ $("noteFormat").onchange=e=>{$("noteBody").focus();document.execCommand("formatBlock",false,e.target.value);persist()};
+ $("noteTextColor").oninput=e=>{$("noteBody").focus();document.execCommand("foreColor",false,e.target.value);persist()};
+ $("noteHighlight").oninput=e=>{$("noteBody").focus();document.execCommand("hiliteColor",false,e.target.value);persist()};
+ $("deleteNote").onclick=()=>{if(!confirm("Excluir esta nota?"))return;notes=notes.filter(n=>n.id!==activeNoteId);activeNoteId=notes[0]?.id||null;saveNotes();renderNotes()};
+}
+function renderSettings(){
+ const p=alarmPrefs;
+ $("view").innerHTML='<div class="settings-hero"><h2>Alarmes, notificações e segurança</h2><p>Configure os sons, veja as permissões necessárias e gerencie seus backups.</p></div><div class="settings-grid"><section class="settings-card"><div class="settings-card-head"><div class="settings-icon">◷</div><div><b>Alarme das tarefas</b><small>Som e comportamento dos alarmes</small></div></div><div class="field"><label for="alarmSound">Toque do alarme</label><select class="setting-select" id="alarmSound"><option>Som padrão do sistema</option><option>Alarme suave</option><option>Despertador clássico</option><option>Toque digital</option><option>Selecionar arquivo de áudio...</option></select></div><div class="setting-row"><div><b>Permissão para alarmes exatos</b><small>Necessária para disparar no horário programado</small></div><span class="permission-state '+(p.exact?'granted':'')+'" id="exactState">'+(p.exact?'ATIVADA':'PENDENTE')+'</span></div><button class="btn secondary" id="grantExact">Abrir configuração de alarmes</button></section><section class="settings-card"><div class="settings-card-head"><div class="settings-icon">♬</div><div><b>Notificações</b><small>Som e avisos das tarefas</small></div></div><div class="field"><label for="notificationSound">Toque da notificação</label><select class="setting-select" id="notificationSound"><option>Som padrão do sistema</option><option>Notificação suave</option><option>Toque curto</option><option>Selecionar arquivo de áudio...</option></select></div><div class="setting-row"><div><b>Permissão para notificações</b><small>Permite exibir avisos no dispositivo</small></div><span class="permission-state '+(p.notifications?'granted':'')+'" id="notificationState">'+(p.notifications?'ATIVADA':'PENDENTE')+'</span></div><button class="btn secondary" id="grantNotifications">Abrir permissão de notificações</button></section><section class="settings-card full"><div class="settings-card-head"><div class="settings-icon">☁</div><div><b>Backup e restauração</b><small>Crie um arquivo de segurança ou escolha um backup para restaurar</small></div></div><div class="backup-actions"><button class="backup-action" id="createBackup"><span style="font-size:23px">↑</span><strong>Criar backup</strong><small>Gera um arquivo com tarefas, sessões, notas e configurações para guardar no Google Drive.</small></button><button class="backup-action" id="restoreBackup"><span style="font-size:23px">↓</span><strong>Receber backup</strong><small>Escolha um arquivo de backup salvo no dispositivo ou no Google Drive.</small></button></div><div class="drive-note"><b>Como funcionará no aplicativo:</b> ao tocar em Criar backup, o Android abrirá o seletor de arquivos para você salvar no Google Drive. Em Receber backup, você poderá navegar pelo Drive e selecionar o arquivo desejado. O protótipo simula esse fluxo; a conexão real com o Drive será implementada no APK.</div><input type="file" id="backupFile" accept=".json,application/json" hidden></section></div>';
+ $("alarmSound").value=p.alarmSound||"Som padrão do sistema";$("notificationSound").value=p.notificationSound||"Som padrão do sistema";
+ $("alarmSound").onchange=e=>{p.alarmSound=e.target.value;localStorage.setItem("rotina-certa-alarm-prefs",JSON.stringify(p));if(e.target.value.includes("Selecionar"))alert("No aplicativo, esta opção abrirá o seletor de sons do Android.")};
+ $("notificationSound").onchange=e=>{p.notificationSound=e.target.value;localStorage.setItem("rotina-certa-alarm-prefs",JSON.stringify(p));if(e.target.value.includes("Selecionar"))alert("No aplicativo, esta opção abrirá o seletor de sons do Android.")};
+ $("grantExact").onclick=()=>{p.exact=!p.exact;localStorage.setItem("rotina-certa-alarm-prefs",JSON.stringify(p));renderSettings();alert("Demonstração: no Android, este botão abrirá a tela do sistema para permitir alarmes e lembretes exatos.")};
+ $("grantNotifications").onclick=()=>{p.notifications=!p.notifications;localStorage.setItem("rotina-certa-alarm-prefs",JSON.stringify(p));renderSettings();alert("Demonstração: no Android, este botão solicitará a permissão de notificações.")};
+ $("createBackup").onclick=()=>{const data={app:"Rotina Certa",formatVersion:1,createdAt:new Date().toISOString(),sessions,tasks,notes,alarmPrefs};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="rotina-certa-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url);alert("Backup criado. Agora você pode escolher o Google Drive como destino no seletor de arquivos do dispositivo.")};
+ $("restoreBackup").onclick=()=>$("backupFile").click();
+ $("backupFile").onchange=e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(data.app!=="Rotina Certa"||!Array.isArray(data.tasks)||!Array.isArray(data.sessions))throw new Error("Arquivo não reconhecido");if(!confirm("Restaurar este backup? Os dados atuais de demonstração serão substituídos."))return;sessions.splice(0,sessions.length,...data.sessions);tasks.splice(0,tasks.length,...data.tasks);notes=Array.isArray(data.notes)?data.notes:[];activeNoteId=notes[0]?.id||null;alarmPrefs=data.alarmPrefs||{};saveNotes();localStorage.setItem("rotina-certa-alarm-prefs",JSON.stringify(alarmPrefs));alert("Backup restaurado no protótipo.");renderSettings()}catch(err){alert("Não foi possível restaurar: "+err.message)}e.target.value=""};reader.readAsText(file)};
+}
+
 function taskRow(t){const session=sessions.find(x=>x.id===t.sessionId),hasAlarm=String(t.notification||"").toLowerCase().includes("alarme"),dark=document.body.classList.contains("dark"),titleColor=dark?(t.done?"#b8bfd0":"#f4f5ff"):"#292b40",metaColor=dark?"#c4cada":"#858ba3";return '<div class="task task-modern '+(t.done?'completed':'')+'"><button class="check '+(t.done?'done':'')+'" data-check="'+t.id+'" aria-label="Concluir tarefa">'+(t.done?'✓':'')+'</button><div class="taskname"><b style="color:'+titleColor+'!important;opacity:1!important">'+esc(t.name)+'</b><small style="color:'+metaColor+'!important;opacity:1!important"><span>'+esc(session?.name||"Sem sessão")+'</span><i>›</i><span>'+esc(t.routine)+'</span><i>·</i><span>'+t.time+'</span>'+(hasAlarm?'<span class="task-alarm" title="Alarme ativado" aria-label="Alarme ativado">⏰</span>':'')+(t.repeat!=="Não repetir"?'<i>·</i><span>'+esc(t.repeat)+'</span>':'')+'</small></div><span class="priority '+(t.priority==="Alta"?'high':t.priority==="Baixa"?'low':'normal')+'">'+t.priority+'</span></div>'}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function bindChecks(){document.querySelectorAll("[data-check]").forEach(b=>b.onclick=()=>{let t=tasks.find(x=>x.id==b.dataset.check);t.done=!t.done;render()})}
 function render(){
-const v=$("view"),selectedSession=sessions.find(x=>x.id===selectedSessionId);$("fabAddTask").hidden=!(current==="sessions"||current==="sessionDetail");$("title").textContent=current==="sessionDetail"?(selectedSession?.name||"Sessão"):{today:"Hoje",sessions:"Sessões",calendar:"Calendário",completed:"Concluídas"}[current];$("crumb").textContent=$("title").textContent.toUpperCase();
+const v=$("view"),selectedSession=sessions.find(x=>x.id===selectedSessionId);$("fabAddTask").hidden=!(current==="sessions"||current==="sessionDetail");$("title").textContent=current==="sessionDetail"?(selectedSession?.name||"Sessão"):{today:"Hoje",sessions:"Sessões",calendar:"Calendário",completed:"Concluídas",notes:"Bloco de notas",settings:"Alarmes e backup"}[current];$("crumb").textContent=$("title").textContent.toUpperCase();
 if(current==="today"){
 const todaysTasks=tasks.filter(t=>t.date==="2026-11-22"&&!t.done&&!sessions.find(x=>x.id===t.sessionId)?.vacation),done=tasks.filter(t=>t.done);
 v.innerHTML='<div class="welcome today-welcome"><div class="today-greeting"><span class="today-eyebrow">SEU DIA, NO SEU RITMO</span><h2>Bom dia! 👋</h2><p>Domingo, 22 de novembro<br>Vamos organizar seu dia?</p></div><button class="btn today-add" id="addtask"><span class="today-add-icon">＋</span><span>Nova tarefa</span></button></div><div class="stats today-stats"><div class="stat"><b>'+todaysTasks.length+'</b><span>Pendentes hoje</span></div><div class="stat"><b>'+done.length+'</b><span>Concluídas</span></div><div class="stat"><b>'+Math.round(done.length/tasks.length*100)+'%</b><span>Progresso geral</span><div class="progress"><i style="width:'+Math.round(done.length/tasks.length*100)+'%"></i></div></div></div><div class="grid today-grid"><div class="card today-task-card"><div class="sectionhead today-task-heading"><h3>Agenda de hoje</h3><span class="today-date-chip">22 NOV</span></div><div class="task-list today-task-list">'+(todaysTasks.map(taskRow).join("")||'<div class="empty">Nenhuma tarefa pendente para hoje.</div>')+'</div></div><div class="card today-sessions-card"><div class="today-sessions-heading"><div><span class="today-section-kicker">ORGANIZAÇÃO</span><h3>Suas sessões</h3></div><button class="today-view-all" data-goto="sessions">Ver todas <span>→</span></button></div>'+sessions.map((session,index)=>'<div class="today-session-item session-open" role="button" tabindex="0" data-open-session="'+session.id+'"><div class="today-session-symbol">'+(index===0?'✦':'◈')+'</div><div class="today-session-content"><div class="today-session-top"><b>'+esc(session.name)+'</b><span class="pill '+(session.vacation?'paused':'')+'">'+(session.vacation?'Em férias':'Ativa')+'</span></div><div class="today-session-meta"><span>'+session.routines.length+' rotinas</span><i>·</i><span>'+tasks.filter(t=>t.sessionId===session.id).length+' tarefas</span></div><div class="today-routine-tags">'+session.routines.map(r=>'<span>'+esc(r.name)+'</span>').join("")+'</div></div><span class="today-session-arrow">›</span></div>').join("")+'</div></div>';
@@ -181,6 +259,8 @@ v.innerHTML='<div class="sessions-hero"><div class="sessions-hero-copy"><span cl
 }else if(current==="completed"){
 const done=tasks.filter(t=>t.done);
 v.innerHTML='<div class="welcome"><div><h2>Histórico de conclusão</h2><p>Tarefas concluídas permanecem disponíveis para consulta e para desfazer.</p></div></div><div class="card"><div class="sectionhead"><h3>Concluídas recentemente</h3><span class="muted" style="font-size:11px">'+done.length+' tarefas</span></div><div class="task-list">'+(done.map(taskRow).join("")||'<div class="empty">Nenhuma tarefa concluída ainda.</div>')+'</div><div class="note">No aplicativo final, a conclusão será registrada com data e hora. A tarefa ficará visível por pelo menos 24 horas e poderá ser restaurada para pendentes.</div></div>';
+}else if(current==="notes"){renderNotes();
+}else if(current==="settings"){renderSettings();
 }else{
 const y=month.getFullYear(),m=month.getMonth(),first=new Date(y,m,1),start=first.getDay(),days=new Date(y,m+1,0).getDate();let cells="";
 for(let i=0;i<start;i++)cells+='<div></div>';
