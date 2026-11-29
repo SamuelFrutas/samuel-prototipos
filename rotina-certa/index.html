@@ -233,13 +233,22 @@ function openNewNoteModal(noteId=null){
  backdrop.innerHTML='<section class="new-note-modal" role="dialog" aria-modal="true" aria-labelledby="newNoteHeading"><div class="new-note-modal-head"><div><h2 id="newNoteHeading">'+(existing?'Editar nota':'Criar nova nota')+'</h2><p class="new-note-hint">Escreva e formate sua anotação.</p></div><button class="new-note-close" id="closeNewNote" aria-label="Fechar">×</button></div><input class="notes-title-input" id="draftNoteTitle" placeholder="Título da nota" maxlength="120"><div class="notes-toolbar" role="toolbar" aria-label="Formatação da nota"><button type="button" data-draft-cmd="bold" title="Negrito"><b>B</b></button><button type="button" data-draft-cmd="italic" title="Itálico"><i>I</i></button><button type="button" data-draft-cmd="underline" title="Sublinhado"><u>U</u></button><button type="button" data-draft-cmd="strikeThrough" title="Tachado"><s>S</s></button><select id="draftFormat" title="Estilo do texto"><option value="p">Texto normal</option><option value="h2">Título</option><option value="h3">Subtítulo</option><option value="blockquote">Citação</option></select><button type="button" data-draft-cmd="insertUnorderedList" title="Lista">☷</button><button type="button" data-draft-cmd="insertOrderedList" title="Lista numerada">1.</button><button type="button" data-draft-cmd="justifyLeft" title="Alinhar à esquerda">☰</button><button type="button" data-draft-cmd="justifyCenter" title="Centralizar">≡</button><label title="Cor do texto" style="display:flex;align-items:center;gap:4px;font-size:10px">A <input type="color" id="draftTextColor" value="#34384d"></label><label title="Realce do texto" style="display:flex;align-items:center;gap:4px;font-size:10px">▰ <input type="color" id="draftHighlight" value="#fff19a"></label></div><div id="draftNoteBody" class="notes-content" contenteditable="true" spellcheck="true" data-placeholder="Comece a escrever sua nota aqui..."></div><div class="new-note-modal-actions"><button class="btn ghost" type="button" id="cancelDraftNote">Cancelar</button><button class="btn" type="button" id="saveDraftNote">'+(existing?'Salvar alterações':'Salvar nota')+'</button></div></section>';
  document.body.appendChild(backdrop);document.body.classList.add("note-modal-open");
  $("draftNoteTitle").value=initialTitle;$("draftNoteBody").innerHTML=initialBody;
- const close=()=>{backdrop.remove();document.body.classList.remove("note-modal-open")};
+ const close=()=>{document.removeEventListener("selectionchange",saveSelection);backdrop.remove();document.body.classList.remove("note-modal-open")};
  $("closeNewNote").onclick=close;$("cancelDraftNote").onclick=close;
  backdrop.addEventListener("click",e=>{if(e.target===backdrop)close()});
- backdrop.querySelectorAll("[data-draft-cmd]").forEach(b=>b.onclick=()=>{$("draftNoteBody").focus();document.execCommand(b.dataset.draftCmd,false,null)});
- $("draftFormat").onchange=e=>{$("draftNoteBody").focus();document.execCommand("formatBlock",false,e.target.value)};
- $("draftTextColor").oninput=e=>{$("draftNoteBody").focus();document.execCommand("foreColor",false,e.target.value)};
- $("draftHighlight").oninput=e=>{$("draftNoteBody").focus();document.execCommand("hiliteColor",false,e.target.value)};
+ const editor=$("draftNoteBody");let savedRange=null;
+ const saveSelection=()=>{const sel=window.getSelection();if(sel&&sel.rangeCount&&editor.contains(sel.anchorNode)&&editor.contains(sel.focusNode))savedRange=sel.getRangeAt(0).cloneRange()};
+ const restoreSelection=()=>{if(!savedRange)return false;const sel=window.getSelection();try{editor.focus({preventScroll:true})}catch(_){editor.focus()}sel.removeAllRanges();sel.addRange(savedRange);return true};
+ editor.addEventListener("keyup",saveSelection);editor.addEventListener("mouseup",saveSelection);editor.addEventListener("touchend",()=>setTimeout(saveSelection,0));editor.addEventListener("input",saveSelection);
+ document.addEventListener("selectionchange",saveSelection);
+ const runFormat=(command,value=null)=>{restoreSelection();document.execCommand(command,false,value);saveSelection()};
+ backdrop.querySelectorAll("[data-draft-cmd]").forEach(b=>{b.addEventListener("pointerdown",e=>{saveSelection();e.preventDefault()});b.onclick=()=>runFormat(b.dataset.draftCmd)});
+ $("draftFormat").addEventListener("pointerdown",saveSelection);$("draftFormat").onchange=e=>runFormat("formatBlock",e.target.value);
+ ["draftTextColor","draftHighlight"].forEach(id=>$(id).addEventListener("pointerdown",saveSelection));
+ $("draftTextColor").oninput=e=>runFormat("foreColor",e.target.value);
+ $("draftHighlight").oninput=e=>runFormat("hiliteColor",e.target.value);
+ const cleanupSelection=()=>document.removeEventListener("selectionchange",saveSelection);
+ 
  $("saveDraftNote").onclick=()=>{const title=$("draftNoteTitle").value.trim()||"Sem título";const body=$("draftNoteBody").innerHTML.trim();if(!body){$("draftNoteBody").focus();alert("Escreva alguma coisa na nota antes de salvar.");return}if(existing){existing.title=title;existing.body=body;existing.updatedAt=new Date().toISOString();activeNoteId=existing.id}else{const n={id:Date.now(),title,body,updatedAt:new Date().toISOString(),color:"#6257d9"};notes.unshift(n);activeNoteId=n.id}saveNotes();close();renderNotes()};
  $("draftNoteTitle").focus();
 }
