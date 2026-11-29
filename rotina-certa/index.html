@@ -281,7 +281,7 @@ function noteDate(v){return new Date(v).toLocaleString("pt-BR",{day:"2-digit",mo
 
 function formatSpeechText(value,addFinalPunctuation=true){
  let text=String(value||"").replace(/\\s+/g," ").trim();if(!text)return "";
- const spokenMarks=[[/\\b(ponto final|ponto)\\b/gi,"."],[/\\b(vírgula)\\b/gi,","],[/\\b(ponto e vírgula)\\b/gi,";"],[/\\b(interrogação|ponto de interrogação)\\b/gi,"?"],[/\\b(exclamação|ponto de exclamação)\\b/gi,"!"]];
+ const spokenMarks=[[/\\b(ponto e vírgula)\\b/gi,";"],[/\\b(ponto de interrogação|interrogação)\\b/gi,"?"],[/\\b(ponto de exclamação|exclamação)\\b/gi,"!"],[/\\b(ponto final|ponto)\\b/gi,"."],[/\\b(vírgula)\\b/gi,","]];
  for(const [pattern,replacement] of spokenMarks)text=text.replace(pattern,replacement);
  text=text.replace(/\\s+([,.;!?])/g,"$1").replace(/([,;])(?=\\S)/g,"$1 ").replace(/([.!?])(?=\\S)/g,"$1 ");
  text=text.replace(/\\b(mas|porém|contudo|entretanto|todavia)\\b/gi,", $1");
