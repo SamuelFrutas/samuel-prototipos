@@ -300,6 +300,51 @@ body.drawer-open{overflow:hidden}body.drawer-open .drawer-backdrop{opacity:1;vis
  .send-supplier-field label{font-size:10px!important}
  .send-supplier-field select{min-height:44px!important;padding:8px 22px 8px 8px!important;font-size:12px!important}
 }
+
+/* Ajuste final da organização de envio: duas colunas equilibradas */
+.groupbody .send-product-row{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ gap:9px!important;
+ align-items:center!important;
+ padding:9px 0!important;
+ border-bottom:1px solid #e5ece7!important;
+}
+.groupbody .send-product-name{
+ display:flex!important;
+ align-items:center!important;
+ flex-wrap:wrap!important;
+ gap:3px 5px!important;
+ min-height:44px!important;
+ padding:8px 9px!important;
+ margin:0!important;
+ background:#f1f5f2!important;
+ border:1px solid #dce6de!important;
+ border-radius:9px!important;
+ font-size:12px!important;
+ line-height:1.3!important;
+}
+.groupbody .send-product-name b{font-size:12px!important;font-weight:800!important}
+.groupbody .send-product-name .status{margin:0!important;font-size:9px!important;padding:3px 6px!important}
+.groupbody .send-supplier-field{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:3px!important}
+.groupbody .send-supplier-field label{font-size:9px!important;line-height:1.2!important;margin:0 0 0 2px!important}
+.groupbody .send-supplier-field select{
+ min-height:44px!important;
+ height:44px!important;
+ padding:7px 25px 7px 9px!important;
+ border:1px solid #cbd9ce!important;
+ border-radius:9px!important;
+ font-size:12px!important;
+ line-height:1.2!important;
+ font-weight:650!important;
+}
+@media(max-width:640px){
+ .groupbody .send-product-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:7px!important;padding:8px 0!important}
+ .groupbody .send-product-name{min-height:46px!important;padding:7px 7px!important;font-size:11px!important}
+ .groupbody .send-product-name b{font-size:11px!important}
+ .groupbody .send-supplier-field label{font-size:9px!important}
+ .groupbody .send-supplier-field select{height:46px!important;min-height:46px!important;padding:6px 20px 6px 7px!important;font-size:11px!important}
+}
 </style><!-- Ajuste mobile: unidade, quantidade e fornecedor alinhados na mesma linha -->
 </head>
 <body><main class="app">
