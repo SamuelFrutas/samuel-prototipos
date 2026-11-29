@@ -602,6 +602,17 @@ body.drawer-open{overflow:hidden}body.drawer-open .drawer-backdrop{opacity:1;vis
 .order-list .qty-btn:first-child{background:#df2929!important;border-color:#c51e1e!important;color:#fff!important}
 .order-list .fixed-order-product{background:#eaf5ed!important;border-left-color:#08783d!important}
 .order-list .fixed-order-product .product-name-chip{background:#d5ecdc!important;border-color:#a9d2b5!important}
+
+/* Produtos sem quantidade ficam neutros; verde indica quantidade preenchida */
+.order-list .product-order{background:#f1f2f1!important;border-color:#d9ddda!important;border-left-color:#b8c0ba!important}
+.order-list .product-name-chip{background:#ecefed!important;border-color:#d7ddda!important}
+.order-list .product-name-chip strong{color:#59645d!important}
+.order-list .product-order:has(.qty-input:not(.fixed-qty-input):not([value=""])){background:#f1f8f2!important;border-left-color:#168047!important}
+.order-list .product-order:has(.qty-input:not(.fixed-qty-input):not([value=""])) .product-name-chip{background:#d7eddd!important;border-color:#a9d1b5!important}
+.order-list .product-order:has(.qty-input:not(.fixed-qty-input):not([value=""])) .product-name-chip strong{color:#0d6034!important}
+.order-list .fixed-order-product{background:#eaf5ed!important;border-left-color:#08783d!important}
+.order-list .fixed-order-product .product-name-chip{background:#d5ecdc!important;border-color:#a9d2b5!important}
+.order-list .fixed-order-product .product-name-chip strong{color:#0d6034!important}
 </style><!-- Ajuste mobile: unidade, quantidade e fornecedor alinhados na mesma linha -->
 </head>
 <body><main class="app">
