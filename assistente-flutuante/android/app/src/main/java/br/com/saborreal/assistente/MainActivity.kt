@@ -11,6 +11,7 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.view.Gravity
+import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -57,7 +58,7 @@ class MainActivity : Activity() {
     private fun setScreen(content: LinearLayout) {
         val scroll = ScrollView(this).apply {
             isFillViewport = true
-            addView(content, ScrollView.LayoutParams(-1, -2))
+            addView(content, ViewGroup.LayoutParams(-1, -2))
         }
         setContentView(scroll)
     }
