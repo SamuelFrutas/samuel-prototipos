@@ -24,14 +24,20 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (!handleIncomingIntent(intent)) {
-            if (intent.getBooleanExtra("open_organizer", false)) showOrganizer() else showHome()
+            if (intent.getBooleanExtra("open_organizer", false)) {
+                showOrganizer()
+                if (intent.getBooleanExtra("import_clipboard", false)) pasteClipboard(showMessage = false)
+            } else showHome()
         }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        if (!handleIncomingIntent(intent) && intent.getBooleanExtra("open_organizer", false)) showOrganizer()
+        if (!handleIncomingIntent(intent) && intent.getBooleanExtra("open_organizer", false)) {
+            showOrganizer()
+            if (intent.getBooleanExtra("import_clipboard", false)) pasteClipboard(showMessage = false)
+        }
     }
 
     private fun handleIncomingIntent(incoming: Intent): Boolean {
@@ -138,13 +144,14 @@ class MainActivity : Activity() {
         setContentView(root)
     }
 
-    private fun pasteClipboard() {
+    private fun pasteClipboard(showMessage: Boolean = true) {
         val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         val text = clipboard.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(this)
         if (text.isNullOrBlank()) {
-            Toast.makeText(this, "Não há texto copiado.", Toast.LENGTH_SHORT).show()
+            if (showMessage) Toast.makeText(this, "Não há texto copiado.", Toast.LENGTH_SHORT).show()
         } else {
             source.setText(text)
+            source.setSelection(source.text.length)
         }
     }
 
