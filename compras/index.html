@@ -756,7 +756,7 @@ body.drawer-open{overflow:hidden}body.drawer-open .drawer-backdrop{opacity:1;vis
 </style><!-- Ajuste mobile: unidade, quantidade e fornecedor alinhados na mesma linha -->
 </head>
 <body><main class="app">
-<header class="top"><button class="menu-trigger" id="menuOpen" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button><div class="brand"><div class="logo">SR</div><div><b>Hortifruti Sabor Real</b><small>Central de compras</small></div></div><span class="demo">PROTÓTIPO · TESTE</span></header>
+<header class="top"><button class="menu-trigger" id="menuOpen" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button><div class="brand"><div class="logo">SR</div><div><b>Hortifruti Sabor Real</b><small>Central de compras</small></div></div><button class="demo" id="exportLegacyData" type="button">EXPORTAR DADOS</button></header>
 <section class="intro"><h1>Organizar compras</h1><p>Cadastre produtos e fornecedores, monte o pedido e confira cada lista separadamente.</p></section>
 <div class="drawer-backdrop" id="drawerBackdrop"></div><aside class="side-drawer" id="sideDrawer" aria-hidden="true"><div class="drawer-head"><div class="brand"><div class="logo">SR</div><div><b>Hortifruti Sabor Real</b><small>Menu principal</small></div></div><button type="button" class="drawer-close" id="menuClose" aria-label="Fechar menu">×</button></div><div class="drawer-section">PEDIDOS</div><button class="drawer-link" data-goto="2"> <span>▤</span> Montar pedido</button><button class="drawer-link" data-goto="4"><span>☑</span> Checklist</button><div class="drawer-section">DADOS E SEGURANÇA</div><button class="drawer-link" data-goto="6"><span>◷</span> Alarme de compras</button><button class="drawer-link" data-goto="5"><span>☁</span> Sincronização</button><div class="drawer-section">CADASTROS</div><button class="drawer-link" data-goto="0"><span>＋</span> Produtos</button><button class="drawer-link" data-goto="1"><span>♙</span> Fornecedores</button></aside>
 <section id="view"></section>
@@ -776,6 +776,15 @@ quantities:{'1':{qty:'',unit:'Cx',supplier:'1'},'2':{qty:'',unit:'Cx',supplier:'
 checks:{},notes:{},sent:{},deliveryDate:''
 };
 let state=load(),step=2,openSupplier='',editingProductId=null;
+document.getElementById('exportLegacyData')?.addEventListener('click',()=>{
+ const payload={format:'sabor-real-legacy-v1',exportedAt:new Date().toISOString(),data:state};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement('a');
+ link.href=url;link.download='sabor-real-dados-antigos.json';
+ document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+ toast('Arquivo de dados exportado.');
+});
 function load(){try{let x=JSON.parse(localStorage.getItem(KEY));if(!x||!Array.isArray(x.products)||!Array.isArray(x.suppliers))return structuredClone(sample);x.products=x.products.map(p=>({...p,active:p.active!==false,fixed:p.fixed===true||p.fixed==='true'||p.fixed===1||p.fixed==='1',units:Array.isArray(p.units)?p.units:(String(p.unit||'Un').split(',').map(v=>v.trim()).filter(Boolean))}));x.quantities=x.quantities||{};x.products.forEach(p=>{let q=x.quantities[p.id]||(x.quantities[p.id]={qty:'',supplier:''});q.unit=q.unit||p.units[0]||'Un';if(p.fixed)q.qty='1'});x.checks=x.checks||{};x.notes=x.notes||{};x.sent=x.sent||{};return x}catch(e){return structuredClone(sample)}}
 function save(){localStorage.setItem(KEY,JSON.stringify(state))}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function supplierLabel(name){return String(name??'').replace(/^pedido\s+/i,'').trim()}
