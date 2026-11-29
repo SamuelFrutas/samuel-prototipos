@@ -26,25 +26,32 @@ import org.json.JSONTokener
 import android.widget.Toast
 
 class MainActivity : Activity() {
+    companion object {
+        private const val DEFAULT_PROMPT = "Organize este pedido do cliente do Hortifruti Sabor Real.\\n\\nSepare frutas, verduras, legumes e outros; mantenha quantidades; não invente itens; preserve observações; use • nas listas e UN para unidades.\\n\\nMENSAGENS DO CLIENTE:\\n{PEDIDO}"
+    }
     private lateinit var source: EditText
     private lateinit var result: EditText
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (!handleIncomingIntent(intent)) {
-            if (intent.getBooleanExtra("open_organizer", false)) {
-                showOrganizer()
-                if (intent.getBooleanExtra("import_clipboard", false)) pasteClipboard(showMessage = false)
-            } else showHome()
-        }
+        if (!handleIncomingIntent(intent)) routeIntent(intent)
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        if (!handleIncomingIntent(intent) && intent.getBooleanExtra("open_organizer", false)) {
-            showOrganizer()
-            if (intent.getBooleanExtra("import_clipboard", false)) pasteClipboard(showMessage = false)
+        if (!handleIncomingIntent(intent)) routeIntent(intent)
+    }
+
+    private fun routeIntent(incoming: Intent) {
+        when {
+            incoming.getBooleanExtra("open_quick_replies", false) -> showQuickReplies()
+            incoming.getBooleanExtra("open_settings", false) -> showSettings()
+            incoming.getBooleanExtra("open_organizer", false) -> {
+                showOrganizer()
+                if (incoming.getBooleanExtra("import_clipboard", false)) pasteClipboard(showMessage = false)
+            }
+            else -> showHome()
         }
     }
 
@@ -105,6 +112,7 @@ class MainActivity : Activity() {
             Toast.makeText(this, "Botão flutuante desativado.", Toast.LENGTH_SHORT).show()
         })
         root.addView(button("Abrir organizador de pedido") { showOrganizer() })
+        root.addView(button("Configurações e respostas rápidas") { showSettings() })
         root.addView(button("Como usar") {
             Toast.makeText(this, "No WhatsApp, copie as mensagens desejadas. Depois toque no botão flutuante e importe o texto.", Toast.LENGTH_LONG).show()
         })
@@ -155,6 +163,20 @@ class MainActivity : Activity() {
             setBackgroundColor(Color.WHITE)
         }
         root.addView(source, LinearLayout.LayoutParams(-1, dp(150)))
+        root.addView(title("Prompt editável para o ChatGPT", 17f))
+        val promptEditor = EditText(this).apply {
+            hint = "Instruções para organizar o pedido..."
+            minLines = 5
+            gravity = Gravity.TOP
+            setTextColor(Color.BLACK)
+            setBackgroundColor(Color.WHITE)
+            setText(getSharedPreferences("sabor_real_assistente", Context.MODE_PRIVATE).getString("custom_prompt", DEFAULT_PROMPT))
+        }
+        root.addView(promptEditor, LinearLayout.LayoutParams(-1, dp(130)))
+        root.addView(button("Salvar prompt") {
+            getSharedPreferences("sabor_real_assistente", Context.MODE_PRIVATE).edit().putString("custom_prompt", promptEditor.text.toString().trim()).apply()
+            Toast.makeText(this, "Prompt salvo.", Toast.LENGTH_SHORT).show()
+        })
         root.addView(button("Importar Pedido da área de transferência") { pasteClipboard() })
         if (organizedReplyReady) {
             root.addView(button("Enviar para o Cliente") { sendToCustomer() })
@@ -237,8 +259,8 @@ class MainActivity : Activity() {
             Toast.makeText(this, "Importe as mensagens primeiro.", Toast.LENGTH_SHORT).show()
             return
         }
-        val prompt = "Organize este pedido do cliente do Hortifruti Sabor Real.\n\nSiga estas orientações: identifique frutas, verduras, legumes e outros; mantenha as quantidades; não invente itens; preserve observações; use • nas listas e UN para unidades. Entregue uma lista clara e pronta para conferência.\n\nMENSAGENS DO CLIENTE:\n$raw"
-        showChatGPTScreen(prompt)
+        val template = getSharedPreferences("sabor_real_assistente", Context.MODE_PRIVATE).getString("custom_prompt", DEFAULT_PROMPT).orEmpty().ifBlank { DEFAULT_PROMPT }
+        showChatGPTScreen(template.replace("{PEDIDO}", raw))
     }
 
     private fun showChatGPTScreen(prompt: String) {
@@ -341,6 +363,48 @@ class MainActivity : Activity() {
         startActivity(launch)
         Toast.makeText(this, "Abrindo o WhatsApp para preencher a mensagem. Confira e toque em Enviar.", Toast.LENGTH_LONG).show()
         finish()
+    }
+
+    private fun showSettings() {
+        val prefs = getSharedPreferences("sabor_real_assistente", Context.MODE_PRIVATE)
+        val root = baseLayout()
+        root.addView(title("Configurações do assistente"))
+        root.addView(title("Prompt do ChatGPT", 17f))
+        val prompt = EditText(this).apply { minLines=6; gravity=Gravity.TOP; setTextColor(Color.BLACK); setBackgroundColor(Color.WHITE); setText(prefs.getString("custom_prompt", DEFAULT_PROMPT)) }
+        root.addView(prompt, LinearLayout.LayoutParams(-1, dp(150)))
+        root.addView(TextView(this).apply { text="Use {PEDIDO} onde deve entrar a mensagem copiada do WhatsApp."; textSize=12f; setTextColor(Color.GRAY) })
+        root.addView(title("Respostas rápidas (uma por linha)", 17f))
+        val replies = EditText(this).apply { minLines=7; gravity=Gravity.TOP; setTextColor(Color.BLACK); setBackgroundColor(Color.WHITE); setText(prefs.getString("quick_replies", "Olá! Como posso ajudar?\nObrigado pelo pedido!")) }
+        root.addView(replies, LinearLayout.LayoutParams(-1, dp(170)))
+        root.addView(button("Salvar configurações") {
+            prefs.edit().putString("custom_prompt", prompt.text.toString()).putString("quick_replies", replies.text.toString()).apply()
+            Toast.makeText(this, "Configurações salvas neste celular.", Toast.LENGTH_SHORT).show()
+        })
+        root.addView(button("Abrir respostas rápidas") { showQuickReplies() })
+        root.addView(button("Voltar") { showHome() })
+        setScreen(root)
+    }
+
+    private fun showQuickReplies() {
+        val prefs = getSharedPreferences("sabor_real_assistente", Context.MODE_PRIVATE)
+        val entries = prefs.getString("quick_replies", "Olá! Como posso ajudar?\nObrigado pelo pedido!").orEmpty().lines().map { it.trim() }.filter { it.isNotBlank() }
+        val root = baseLayout()
+        root.addView(title("Respostas rápidas"))
+        root.addView(TextView(this).apply { text="Toque em uma resposta para copiá-la e abrir o WhatsApp."; textSize=13f; setTextColor(Color.DKGRAY) })
+        entries.forEach { reply ->
+            root.addView(button(reply) {
+                val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                clipboard.setPrimaryClip(ClipData.newPlainText("Resposta rápida", reply))
+                prefs.edit().putBoolean("pending_whatsapp_reply", true).apply()
+                val pkg = listOf("com.whatsapp", "com.whatsapp.w4b").firstOrNull { packageManager.getLaunchIntentForPackage(it) != null }
+                val launch = pkg?.let { packageManager.getLaunchIntentForPackage(it) }
+                if (launch != null) { launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP); startActivity(launch); finish() }
+                else Toast.makeText(this, "WhatsApp não encontrado.", Toast.LENGTH_SHORT).show()
+            })
+        }
+        root.addView(button("Editar respostas rápidas") { showSettings() })
+        root.addView(button("Voltar") { showHome() })
+        setScreen(root)
     }
 
     private fun copyResult() {
