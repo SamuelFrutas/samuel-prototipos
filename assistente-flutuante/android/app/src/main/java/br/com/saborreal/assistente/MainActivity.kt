@@ -14,6 +14,7 @@ import android.view.Gravity
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 
@@ -51,6 +52,14 @@ class MainActivity : Activity() {
         source.setText(sharedText)
         source.setSelection(source.text.length)
         return true
+    }
+
+    private fun setScreen(content: LinearLayout) {
+        val scroll = ScrollView(this).apply {
+            isFillViewport = true
+            addView(content, ScrollView.LayoutParams(-1, -2))
+        }
+        setContentView(scroll)
     }
 
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
@@ -97,7 +106,7 @@ class MainActivity : Activity() {
             setTextColor(Color.GRAY)
             setPadding(0, dp(22), 0, 0)
         })
-        setContentView(root)
+        setScreen(root)
     }
 
     private fun enableOverlay() {
