@@ -61,14 +61,17 @@ class FloatingService : Service() {
             }
             elevation = 12f
         }
+        val density = resources.displayMetrics.density
+        val bubbleSize = (58 * density).toInt()
+        val margin = (18 * density).toInt()
         val type = if (Build.VERSION.SDK_INT >= 26) WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY else WindowManager.LayoutParams.TYPE_PHONE
         val layout = WindowManager.LayoutParams(
-            58, 58, type,
+            bubbleSize, bubbleSize, type,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.END or Gravity.CENTER_VERTICAL
-            x = 18
+            x = margin
             y = 0
         }
         var startX = 0
@@ -90,8 +93,10 @@ class FloatingService : Service() {
                     val dx = (event.rawX - touchX).toInt()
                     val dy = (event.rawY - touchY).toInt()
                     if (abs(dx) > 6 || abs(dy) > 6) moved = true
-                    layout.x = (startX - dx).coerceAtLeast(0)
-                    layout.y = startY + dy
+                    val screenWidth = resources.displayMetrics.widthPixels
+                    val screenHeight = resources.displayMetrics.heightPixels
+                    layout.x = (startX - dx).coerceIn(0, (screenWidth - bubbleSize).coerceAtLeast(0))
+                    layout.y = (startY + dy).coerceIn(0, (screenHeight - bubbleSize).coerceAtLeast(0))
                     windowManager.updateViewLayout(view, layout)
                     true
                 }
