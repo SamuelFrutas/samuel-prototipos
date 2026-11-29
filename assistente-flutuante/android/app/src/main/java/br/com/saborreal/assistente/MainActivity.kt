@@ -158,12 +158,24 @@ class MainActivity : Activity() {
         val items = mutableListOf<String>()
         val notes = mutableListOf<String>()
         val ignored = listOf("bom dia", "boa tarde", "boa noite", "obrigado", "obrigada", "por favor", "quero fazer um pedido")
-        val quantity = Regex("""(?i)^\s*(\d+\s*(?:x|un|unidade|unidades|dz|dúzia|dúzias|kg|g|cx|caixa|caixas|bandeja|bandejas|litro|litros|ml|l)?\s+.+)$""")
+        val productNames = listOf(
+            "banana", "mamão", "mamao", "papaya", "abacaxi", "manga", "maçã", "maca",
+            "morango", "melancia", "melão", "melao", "uva", "kiwi", "caju", "mel",
+            "laranja", "abacate", "ovo", "goiaba", "pera", "limão", "limao", "ameixa",
+            "pêssego", "pessego", "coco", "água de coco", "agua de coco", "tomate",
+            "cebola", "batata", "cenoura", "alface", "coentro", "couve", "milho"
+        )
+        val observationWords = listOf("entregar", "entrega", "retirar", "retirada", "pagamento", "pix", "endereço", "endereco", "troco", "horário", "horario", "observação", "observacao", "obs:")
+        val quantity = Regex("""(?i).*\\b(\\d+|uma|um|duas|dois|três|tres|quatro|cinco|meia|meio)\\b.*""")
         for (line in lines) {
-            val clean = line.replace(Regex("""^[-•*\s]+"""), "").trim()
+            val clean = line.replace(Regex("""^[-•*\\s]+"""), "").trim()
             if (clean.isBlank()) continue
-            if (ignored.any { clean.lowercase().startsWith(it) }) continue
-            if (quantity.matches(clean) || Regex("""(?i).*\b(\d+|uma|um|duas|dois|três|tres|quatro|meia|meio)\b.*""").matches(clean)) {
+            val lower = clean.lowercase()
+            if (ignored.any { lower.startsWith(it) }) continue
+            if (Regex("""^\\[?\\d{1,2}:\\d{2}.*\\]?$""").matches(clean)) continue
+            if (observationWords.any { lower.contains(it) }) {
+                notes.add(clean)
+            } else if (quantity.matches(clean) || productNames.any { lower.contains(it) }) {
                 items.add("• $clean")
             } else {
                 notes.add(clean)
