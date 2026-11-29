@@ -166,13 +166,13 @@ class MainActivity : Activity() {
             "cebola", "batata", "cenoura", "alface", "coentro", "couve", "milho"
         )
         val observationWords = listOf("entregar", "entrega", "retirar", "retirada", "pagamento", "pix", "endereço", "endereco", "troco", "horário", "horario", "observação", "observacao", "obs:")
-        val quantity = Regex("""(?i).*\\b(\\d+|uma|um|duas|dois|três|tres|quatro|cinco|meia|meio)\\b.*""")
+        val quantity = Regex("""(?i).*\b(\d+|uma|um|duas|dois|três|tres|quatro|cinco|meia|meio)\b.*""")
         for (line in lines) {
-            val clean = line.replace(Regex("""^[-•*\\s]+"""), "").trim()
+            val clean = line.replace(Regex("""^[-•*\s]+"""), "").trim()
             if (clean.isBlank()) continue
             val lower = clean.lowercase()
             if (ignored.any { lower.startsWith(it) }) continue
-            if (Regex("""^\\[?\\d{1,2}:\\d{2}.*\\]?$""").matches(clean)) continue
+            if (Regex("""^\[?\d{1,2}:\d{2}.*\]?$""").matches(clean)) continue
             if (observationWords.any { lower.contains(it) }) {
                 notes.add(clean)
             } else if (quantity.matches(clean) || productNames.any { lower.contains(it) }) {
