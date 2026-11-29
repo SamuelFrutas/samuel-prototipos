@@ -99,6 +99,7 @@ class MainActivity : Activity() {
             setTextColor(Color.DKGRAY)
         })
         root.addView(button("Ativar botão flutuante") { enableOverlay() })
+        root.addView(button("Configurar preenchimento automático no WhatsApp") { enableAccessibility() })
         root.addView(button("Desativar botão flutuante") {
             stopService(Intent(this@MainActivity, FloatingService::class.java))
             Toast.makeText(this, "Botão flutuante desativado.", Toast.LENGTH_SHORT).show()
@@ -114,6 +115,11 @@ class MainActivity : Activity() {
             setPadding(0, dp(22), 0, 0)
         })
         setScreen(root)
+    }
+
+    private fun enableAccessibility() {
+        startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+        Toast.makeText(this, "Ative Sabor Real Assistente na lista de serviços. Isso permite preencher a mensagem no WhatsApp, sem enviá-la.", Toast.LENGTH_LONG).show()
     }
 
     private fun enableOverlay() {
@@ -277,8 +283,17 @@ class MainActivity : Activity() {
                 } else {
                     val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                     clipboard.setPrimaryClip(ClipData.newPlainText("Resposta do ChatGPT", answer))
-                    Toast.makeText(this, "Resposta copiada. Voltando ao WhatsApp para você conferir e colar.", Toast.LENGTH_LONG).show()
-                    finish()
+                    getSharedPreferences("sabor_real_assistente", Context.MODE_PRIVATE).edit().putBoolean("pending_whatsapp_reply", true).apply()
+                    val whatsappPackage = listOf("com.whatsapp", "com.whatsapp.w4b").firstOrNull { packageManager.getLaunchIntentForPackage(it) != null }
+                    val launch = whatsappPackage?.let { packageManager.getLaunchIntentForPackage(it) }
+                    if (launch == null) {
+                        Toast.makeText(this, "Resposta copiada, mas não encontrei o WhatsApp instalado.", Toast.LENGTH_LONG).show()
+                    } else {
+                        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                        startActivity(launch)
+                        Toast.makeText(this, "Voltando ao WhatsApp para preencher a mensagem. Confira antes de enviar.", Toast.LENGTH_LONG).show()
+                        finish()
+                    }
                 }
             }
         })
