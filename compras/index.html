@@ -529,7 +529,18 @@ body.drawer-open{overflow:hidden}body.drawer-open .drawer-backdrop{opacity:1;vis
   .send-group .send-product-row{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important}
   .send-group .sendbar{flex-wrap:nowrap!important}
 }
-.product-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;padding:5px;background:#f0f4f1;border:1px solid #e0e8e2;border-radius:12px}.product-tab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#607067;font-size:12px;font-weight:800}.product-tab span{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:20px;background:#e1e9e3;color:#315b40;font-size:10px}.product-tab.selected{background:#fff;border-color:#d6e3d9;color:#145b38;box-shadow:0 2px 7px rgba(20,55,35,.08)}.product-tab.selected span{background:#e5f3e9;color:#145b38}@media(max-width:420px){.product-tab{font-size:11px;gap:5px;padding:8px 5px}}</style><!-- Ajuste mobile: unidade, quantidade e fornecedor alinhados na mesma linha -->
+.product-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;padding:5px;background:#f0f4f1;border:1px solid #e0e8e2;border-radius:12px}.product-tab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#607067;font-size:12px;font-weight:800}.product-tab span{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:20px;background:#e1e9e3;color:#315b40;font-size:10px}.product-tab.selected{background:#fff;border-color:#d6e3d9;color:#145b38;box-shadow:0 2px 7px rgba(20,55,35,.08)}.product-tab.selected span{background:#e5f3e9;color:#145b38}@media(max-width:420px){.product-tab{font-size:11px;gap:5px;padding:8px 5px}}
+/* Proporção do cartão de produto e do campo fornecedor: ajuste da referência aprovada */
+@media(max-width:640px){
+  .send-columns{grid-template-columns:minmax(0,1.32fr) minmax(0,.88fr)!important;gap:9px!important}
+  .send-group .send-product-row{grid-template-columns:minmax(0,1.32fr) minmax(0,.88fr)!important;gap:9px!important}
+  .send-group .send-product-name{padding:9px 8px!important;gap:6px!important}
+  .send-group .send-product-info{min-width:0!important}
+  .send-group .send-product-title{font-size:13px!important;line-height:1.35!important;letter-spacing:-.01em}
+  .send-group .send-note-button{flex:0 0 54px!important;width:54px!important;min-width:54px!important;height:40px!important}
+  .send-group .send-supplier-field select{font-size:12px!important;padding-left:8px!important;padding-right:20px!important}
+}
+</style><!-- Ajuste mobile: unidade, quantidade e fornecedor alinhados na mesma linha -->
 </head>
 <body><main class="app">
 <header class="top"><button class="menu-trigger" id="menuOpen" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button><div class="brand"><div class="logo">SR</div><div><b>Hortifruti Sabor Real</b><small>Central de compras</small></div></div><span class="demo">PROTÓTIPO · TESTE</span></header>
