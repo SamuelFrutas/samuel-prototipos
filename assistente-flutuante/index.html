@@ -27,13 +27,13 @@
 <div class="toast" id="toast"></div></main>
 <script>
 const $=id=>document.getElementById(id);
-const DEFAULT_PROMPT="Organize este pedido do cliente do Hortifruti Sabor Real.\\n\\nSepare frutas, verduras, legumes e outros; mantenha quantidades; não invente itens; preserve observações; use • nas listas e UN para unidades.\\n\\nMENSAGENS DO CLIENTE:\\n{PEDIDO}";
+const DEFAULT_PROMPT="Organize este pedido do cliente do Hortifruti Sabor Real.\n\nSepare frutas, verduras, legumes e outros; mantenha quantidades; não invente itens; preserve observações; use • nas listas e UN para unidades.\n\nMENSAGENS DO CLIENTE:\n{PEDIDO}";
 function toast(t){let e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2600)}
 function openScreen(id){closeMenu();document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));$(id).classList.add("active");if(id==="organizer")loadPrompt();if(id==="settings")loadSettings()}
 function goHome(){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));closeMenu()}
 function loadPrompt(){$("prompt").value=localStorage.getItem("sr_prompt")||DEFAULT_PROMPT}
 function savePrompt(){localStorage.setItem("sr_prompt",$("prompt").value);toast("Prompt salvo neste celular.")}
-function loadSettings(){$("settingsPrompt").value=localStorage.getItem("sr_prompt")||DEFAULT_PROMPT;$("settingsReplies").value=localStorage.getItem("sr_replies")||"Olá! Como posso ajudar?\\nObrigado pelo pedido!"}
+function loadSettings(){$("settingsPrompt").value=localStorage.getItem("sr_prompt")||DEFAULT_PROMPT;$("settingsReplies").value=localStorage.getItem("sr_replies")||"Olá! Como posso ajudar?\nObrigado pelo pedido!"}
 function saveSettings(){localStorage.setItem("sr_prompt",$("settingsPrompt").value);localStorage.setItem("sr_replies",$("settingsReplies").value);toast("Configurações salvas neste protótipo.")}
 async function pasteClipboard(){try{let t=await navigator.clipboard.readText();if(!t)return toast("Não há texto copiado.");$("source").value=t}catch(e){toast("Permita acesso à área de transferência ou cole o texto manualmente.")}}
 function prepareChatGPT(){let raw=$("source").value.trim();if(!raw)return toast("Importe as mensagens primeiro.");let p=$("prompt").value||DEFAULT_PROMPT;$("chatPrompt").value=p.replace("{PEDIDO}",raw);openScreen("chatgpt")}
@@ -41,7 +41,7 @@ async function copyChatPrompt(){try{await navigator.clipboard.writeText($("chatP
 async function copyAnswerAndReturn(){let a=$("chatAnswer").value.trim();if(!a)return toast("Cole primeiro a resposta do ChatGPT.");$("result").value=a;try{await navigator.clipboard.writeText(a)}catch(e){}toast("Resposta copiada. No WhatsApp, confira e envie manualmente.");goHome()}
 async function copyResult(){let t=$("result").value.trim();if(!t)return toast("Não há pedido para copiar.");try{await navigator.clipboard.writeText(t);toast("Pedido copiado.")}catch(e){toast("Selecione o texto e copie.")}}
 function sendToCustomer(){let t=$("result").value.trim();if(!t)return toast("Importe o pedido organizado primeiro.");try{navigator.clipboard.writeText(t)}catch(e){}toast("Pedido copiado. Abra o WhatsApp, cole e confira antes de enviar.")}
-function openQuickReplies(){let raw=localStorage.getItem("sr_replies")||"Olá! Como posso ajudar?\\nObrigado pelo pedido!";let root=$("replyItems");root.innerHTML="";raw.split("\\n").map(x=>x.trim()).filter(Boolean).forEach(t=>{let b=document.createElement("button");b.className="btn white";b.style.width="100%";b.style.margin="6px 0";b.textContent=t;b.onclick=async()=>{try{await navigator.clipboard.writeText(t)}catch(e){}toast("Resposta copiada. Abra o WhatsApp e cole.")};root.append(b)});openScreen("replies")}
+function openQuickReplies(){let raw=localStorage.getItem("sr_replies")||"Olá! Como posso ajudar?\nObrigado pelo pedido!";let root=$("replyItems");root.innerHTML="";raw.split("\n").map(x=>x.trim()).filter(Boolean).forEach(t=>{let b=document.createElement("button");b.className="btn white";b.style.width="100%";b.style.margin="6px 0";b.textContent=t;b.onclick=async()=>{try{await navigator.clipboard.writeText(t)}catch(e){}toast("Resposta copiada. Abra o WhatsApp e cole.")};root.append(b)});openScreen("replies")}
 function openCalculator(){closeMenu();openScreen("calculator")}
 function calculate(op){let a=parseFloat($("num1").value.replace(",",".")),b=parseFloat($("num2").value.replace(",","."));if(!Number.isFinite(a)||!Number.isFinite(b))return $("calcResult").textContent="Informe os dois números";if(op==="/"&&b===0)return $("calcResult").textContent="Não divide por zero";let n=op==="+"?a+b:op==="-"?a-b:op==="*"?a*b:a/b;$("calcResult").textContent="Resultado: "+n}
 function openOrganizerFromMenu(){openScreen("organizer");pasteClipboard()}
