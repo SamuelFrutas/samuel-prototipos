@@ -7,7 +7,6 @@ import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
 import android.view.View
 import android.view.inputmethod.EditorInfo
-import android.view.KeyEvent
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -64,7 +63,9 @@ class SaborRealKeyboardService : InputMethodService() {
                             it.deleteSurroundingText(1, 0)
                         }
                         "✓" -> {
-                            val action = currentInputEditorInfo?.imeOptions?.and(EditorInfo.IME_MASK_ACTION)
+                            val action = currentInputEditorInfo?.imeOptions
+                                ?.and(EditorInfo.IME_MASK_ACTION)
+                                ?: EditorInfo.IME_ACTION_UNSPECIFIED
                             if (action == EditorInfo.IME_ACTION_DONE ||
                                 action == EditorInfo.IME_ACTION_GO ||
                                 action == EditorInfo.IME_ACTION_SEARCH ||
