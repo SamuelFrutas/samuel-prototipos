@@ -38,6 +38,18 @@
                 android:resource="@xml/sabor_real_accessibility_service" />
         </service>
         <service
+            android:name=".SaborRealKeyboardService"
+            android:label="Teclado Sabor Real"
+            android:permission="android.permission.BIND_INPUT_METHOD"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.view.InputMethod" />
+            </intent-filter>
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/sabor_real_input_method" />
+        </service>
+        <service
             android:name=".FloatingService"
             android:exported="false"
             android:foregroundServiceType="specialUse">
