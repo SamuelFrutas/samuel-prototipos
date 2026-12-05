@@ -6,6 +6,8 @@
     <application
         android:allowBackup="false"
         android:label="Sabor Real Assistente"
+        android:icon="@drawable/ic_sabor_real"
+        android:roundIcon="@drawable/ic_sabor_real"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:usesCleartextTraffic="false">
         <activity
