@@ -106,6 +106,7 @@ class MainActivity : Activity() {
             setTextColor(Color.DKGRAY)
         })
         root.addView(button("Ativar botão flutuante") { enableOverlay() })
+        root.addView(button("Ativar teclado Sabor Real") { enableCustomKeyboard() })
         root.addView(button("Configurar preenchimento automático no WhatsApp") { enableAccessibility() })
         root.addView(button("Desativar botão flutuante") {
             stopService(Intent(this@MainActivity, FloatingService::class.java))
@@ -128,6 +129,15 @@ class MainActivity : Activity() {
     private fun enableAccessibility() {
         startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         Toast.makeText(this, "Ative Sabor Real Assistente na lista de serviços. Isso permite preencher a mensagem no WhatsApp, sem enviá-la.", Toast.LENGTH_LONG).show()
+    }
+
+    private fun enableCustomKeyboard() {
+        try {
+            startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))
+            Toast.makeText(this, "Nas configurações, habilite Teclado Sabor Real. Depois selecione-o como teclado padrão.", Toast.LENGTH_LONG).show()
+        } catch (_: Exception) {
+            Toast.makeText(this, "Não foi possível abrir as configurações de teclado deste Android.", Toast.LENGTH_LONG).show()
+        }
     }
 
     private fun enableOverlay() {
