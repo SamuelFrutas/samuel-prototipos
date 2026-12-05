@@ -40,7 +40,7 @@ class FloatingService : Service() {
         val notification = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this, "floating_assistant") else {
             @Suppress("DEPRECATION") Notification.Builder(this)
         }.setContentTitle("Sabor Real Assistente").setContentText("Botão flutuante ativo")
-            .setSmallIcon(R.drawable.ic_sabor_real_notification).build()
+            .setSmallIcon(android.R.drawable.ic_dialog_info).build()
         startForeground(41, notification)
     }
 
