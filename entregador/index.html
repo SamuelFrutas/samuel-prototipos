@@ -105,6 +105,17 @@
 .delivery-card .status-dot{width:9px;height:9px;flex-basis:9px}
 .delivery-card .payment-method{font-size:12px}
 @media(max-width:390px){.delivery-card .value-status-bubble .purchase-value{font-size:14px}.delivery-card .payment-status{font-size:12px}}
+
+/* Status de pagamento em etiqueta colorida, sem quebrar para outra linha */
+.delivery-card .value-status-bubble{flex-wrap:nowrap;white-space:nowrap;gap:10px}
+.delivery-card .value-status-bubble .purchase-value{color:#fff;font-weight:800}
+.delivery-card .value-status-bubble .purchase-value b{color:#fff}
+.delivery-card .value-status-bubble .payment-status{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:8px;font-size:12px;line-height:1.1;font-weight:850;white-space:nowrap}
+.delivery-card .value-status-bubble .payment-status.is-paid{color:#176b42;background:#d8f5e4;border:1px solid #a4e4bd}
+.delivery-card .value-status-bubble .payment-status.is-unpaid{color:#a52e37;background:#ffe0e1;border:1px solid #f2b3b7}
+.delivery-card .value-status-bubble .payment-status.is-unknown{color:#8a560d;background:#fff0cc;border:1px solid #f2d58d}
+.delivery-card .value-status-bubble .status-dot{width:8px;height:8px;flex:0 0 8px;background:currentColor;box-shadow:none}
+@media(max-width:390px){.delivery-card .value-status-bubble{gap:7px;padding:6px 7px}.delivery-card .value-status-bubble .purchase-value{font-size:13px}.delivery-card .value-status-bubble .payment-status{font-size:11px;padding:5px 7px}}
 </style></head>
 <body><div class="wrap"><header class="top"><div class="truck" aria-label="Bicicleta">🚲</div><div class="brand"><strong>MODO ENTREGADOR</strong><small>ÁREA DE ENTREGAS</small></div><button class="iconbtn" id="menu" aria-label="Menu">☰</button></header><div id="connectionStatus" class="connection-status" role="status" aria-live="polite"></div><main id="app"></main><div class="footer">Protótipo local • dados salvos neste aparelho • sem conexão com produção</div></div>
 <div class="drawer" id="drawer"><div class="drawerbox"><div class="row"><b style="flex:1">MENU</b><button id="closeDrawer">✕</button></div><button data-page="home"><span class="menu-ico"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-7h6v7"/></svg></span>Início</button><button data-page="pending"><span class="menu-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Entregas Pendentes</button><button data-page="completed"><span class="menu-ico"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="10"/></svg></span>Entregas Realizadas</button><button data-page="day"><span class="menu-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4m8-4v4M3 9h18M8 13h3m-3 4h3m3-4h3m-3 4h3"/></svg></span>Meu Dia</button><button data-page="sync"><span class="menu-ico"><svg viewBox="0 0 24 24"><path d="M4 8h15l-3-3m4 11H5l3 3"/></svg></span>Sincronização</button><button data-page="settings"><span class="menu-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-.7-.7-1.3.5-2-2.6-1.5-1.4 1.4h-1.6L9.8 5 7.2 6.5l.5 2L7 9.8l-2 .7v3l2 .7.7 1.3-.5 2 2.6 1.5 1.4-1.4h1.6l1.4 1.4 2.6-1.5-.5-2 .7-1.3z"/></svg></span>Configurações</button></div></div><div id="toast" class="toast hidden"></div>
@@ -135,7 +146,7 @@ if(step===3){h+='<div class="section">REVISÃO</div><div class="panel"><b>Local 
 $("#app").innerHTML=h;
 if(step===1){$("#bloco").setAttribute("inputmode",draft.letras?"text":"numeric");const syncAddress=()=>{const no=$("#semEndereco").checked,sb=$("#semBloco").checked;$("#referencia").classList.toggle("hidden",!no);$("#predio").disabled=no;$("#bloco").disabled=no||sb;$("#apto").disabled=no;$("#semBloco").disabled=no;$("#letras").disabled=no||sb};syncAddress()}
 }
-function settings(){const phone=getPhone();$("#app").innerHTML=header("Configurações")+'<div class="panel"><div class="section">WHATSAPP DE CONTATO</div><label for="whatsNumber">Número com código do país e DDD</label><input class="field" id="whatsNumber" inputmode="numeric" placeholder="5521999999999" value="'+esc(phone)+'"><p class="hint">Informe 55 + DDD + número. O botão da tela inicial abrirá uma conversa com este contato.</p><button class="primary wide" data-action="savePhone">SALVAR NÚMERO</button></div>'}function labelInitial(s){return s==="PAGO_ADIANTADO"?"Pago adiantado":s==="NAO_PAGO"?"Não pago":"Não informado"}
+function settings(){const phone=getPhone();$("#app").innerHTML=header("Configurações")+'<div class="panel"><div class="section">WHATSAPP DE CONTATO</div><label for="whatsNumber">Número com código do país e DDD</label><input class="field" id="whatsNumber" inputmode="numeric" placeholder="5521999999999" value="'+esc(phone)+'"><p class="hint">Informe 55 + DDD + número. O botão da tela inicial abrirá uma conversa com este contato.</p><button class="primary wide" data-action="savePhone">SALVAR NÚMERO</button></div>'}function labelInitial(s){return s==="PAGO_ADIANTADO"?"Pago":s==="NAO_PAGO"?"Não pago":"Não informado"}
 function card(e){
  const place=loc(e)||"Endereço não informado",payment=e.formaPagamento==="CARTAO"?"Cartão":e.formaPagamento||"—";
  const seq=String(items.filter(x=>x.dia===e.dia).sort((a,b)=>a.id-b.id).findIndex(x=>x.id===e.id)+1).padStart(2,"0");
