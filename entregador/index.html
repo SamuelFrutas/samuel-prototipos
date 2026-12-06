@@ -47,6 +47,40 @@
 .address-reference{display:flex;flex-direction:column;gap:2px;min-width:0;padding:5px 9px;border:1px solid #287b62;border-radius:9px;background:#103e38;color:#fff;font-size:12px;line-height:1.25;overflow-wrap:anywhere}
 .address-reference strong{font-weight:800}
 @media(max-width:390px){.address-badge{padding:4px 5px}.address-part{padding:0 5px}.address-part b{font-size:13px}.address-part small,.address-caption{font-size:7px}}
+
+/* Mais destaque entre cartões e endereço maior para leitura rápida */
+.card.delivery-card{
+ background:linear-gradient(145deg,#183344 0%,#102735 100%);
+ border:1px solid #42677a;
+ border-left:4px solid #36b889;
+ box-shadow:0 5px 14px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.045);
+ margin:12px 0;
+ padding:13px 12px;
+ border-radius:15px;
+}
+.card.delivery-card.done{
+ background:linear-gradient(145deg,#1b3b37 0%,#122c30 100%);
+ border-color:#397c69;
+ border-left-color:#55c99a;
+}
+.delivery-card .delivery-id{color:#d0e4ee;font-size:11px;letter-spacing:.8px}
+.delivery-card .delivery-place{margin:8px 0 9px;gap:10px}
+.delivery-card .address-badge{padding:7px 10px;border-radius:11px;border-color:#42a985;background:linear-gradient(135deg,#125344,#16445a);box-shadow:0 2px 8px rgba(0,0,0,.18),inset 0 1px 0 #ffffff14}
+.delivery-card .address-part{padding:0 9px}
+.delivery-card .address-part:first-child{padding-left:3px}
+.delivery-card .address-part small,.delivery-card .address-caption{font-size:9px;letter-spacing:.8px}
+.delivery-card .address-part b{font-size:19px;line-height:1.25}
+.delivery-card .address-divider{background:#69b99a;margin:2px 0}
+.delivery-card .address-reference{padding:7px 10px;font-size:14px;border-color:#42a985;background:linear-gradient(135deg,#125344,#16445a)}
+.delivery-card .cardmeta{margin-top:3px}
+@media(max-width:390px){
+ .card.delivery-card{padding:11px 9px;margin:10px 0}
+ .delivery-card .address-badge{padding:6px 6px}
+ .delivery-card .address-part{padding:0 6px}
+ .delivery-card .address-part b{font-size:16px}
+ .delivery-card .address-part small,.delivery-card .address-caption{font-size:8px}
+ .delivery-card .address-reference{font-size:13px}
+}
 </style></head>
 <body><div class="wrap"><header class="top"><div class="truck" aria-label="Bicicleta">🚲</div><div class="brand"><strong>MODO ENTREGADOR</strong><small>ÁREA DE ENTREGAS</small></div><button class="iconbtn" id="menu" aria-label="Menu">☰</button></header><div id="connectionStatus" class="connection-status" role="status" aria-live="polite"></div><main id="app"></main><div class="footer">Protótipo local • dados salvos neste aparelho • sem conexão com produção</div></div>
 <div class="drawer" id="drawer"><div class="drawerbox"><div class="row"><b style="flex:1">MENU</b><button id="closeDrawer">✕</button></div><button data-page="home"><span class="menu-ico"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-7h6v7"/></svg></span>Início</button><button data-page="pending"><span class="menu-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Entregas Pendentes</button><button data-page="completed"><span class="menu-ico"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="10"/></svg></span>Entregas Realizadas</button><button data-page="day"><span class="menu-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4m8-4v4M3 9h18M8 13h3m-3 4h3m3-4h3m-3 4h3"/></svg></span>Meu Dia</button><button data-page="sync"><span class="menu-ico"><svg viewBox="0 0 24 24"><path d="M4 8h15l-3-3m4 11H5l3 3"/></svg></span>Sincronização</button><button data-page="settings"><span class="menu-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-.7-.7-1.3.5-2-2.6-1.5-1.4 1.4h-1.6L9.8 5 7.2 6.5l.5 2L7 9.8l-2 .7v3l2 .7.7 1.3-.5 2 2.6 1.5 1.4-1.4h1.6l1.4 1.4 2.6-1.5-.5-2 .7-1.3z"/></svg></span>Configurações</button></div></div><div id="toast" class="toast hidden"></div>
