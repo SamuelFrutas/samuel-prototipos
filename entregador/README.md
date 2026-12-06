@@ -1,30 +1,21 @@
 # Protótipo — Samuel Frutas • Modo Entregador
 
-Protótipo web de reconstrução do aplicativo Android original **Samuel Frutas — Modo Entregador**.
+Protótipo web de avaliação do aplicativo Android original **Samuel Frutas — Modo Entregador**.
 
-## Referência de comportamento e visual
-- APK original e código-fonte Android do repositório `sistema-entregas-samuel-frutas`.
-- Interface escura azul-marinho, painéis azul-escuros, contornos azul-petróleo e verde para ações principais.
-- Fluxo de cadastro original em três etapas: Local, Pagamento e Revisão.
+## Escopo desta pasta
+- Interface escura azul-marinho, painéis azul-escuros e ações verdes.
+- Fluxo de cadastro em três etapas: Local, Pagamento e Revisão.
+- Lista diária de entregas pendentes e realizadas, busca, edição e exclusão.
+- Finalização com resultado do pagamento, forma de pagamento, caixinha e observação.
+- Resumo Meu Dia e ferramentas locais de backup JSON.
 
-## Funcionalidades implementadas no protótipo
-- Tela inicial com status, resumo de hoje, pendentes, realizadas, Meu Dia, sincronização e modo offline.
-- Cadastro em três etapas, com validações de endereço e situação do pagamento.
-- Opções de prédio sem bloco, bloco com letras e entrega sem endereço.
-- Revisão e confirmação do cadastro.
-- Lista de pendentes com numeração, cores por situação de pagamento e busca.
-- Edição e exclusão com confirmação.
-- Finalização da entrega com resultado pago/não pago, forma de pagamento, caixinha e observação.
-- Entregas realizadas e busca.
-- Meu Dia, ganhos por entrega configuráveis localmente e caixinhas.
-- Tela de sincronização simulada e backup JSON para exportação/importação.
+## Dados e isolamento
+- Os dados ficam no armazenamento local do navegador (localStorage), sob a chave `samuel_entregador_prototipo`.
+- Nenhum dado demonstrativo é criado automaticamente. A tela inicial começa vazia até registrar entregas.
+- Não há conexão com Firebase, Firestore ou banco de produção.
+- Exportação e importação de backup são locais.
 
-## Armazenamento e segurança
-- HTML, CSS e JavaScript sem framework.
-- IndexedDB local, com banco separado chamado `samuel_entregador_prototipo`.
-- Não conecta ao Firebase, Firestore ou banco de produção.
-- Dados de demonstração são inseridos apenas quando o banco local está vazio.
-- Limpar os dados do navegador remove os dados locais do protótipo.
-
-## Limites desta etapa
-O protótipo reproduz a interface e os fluxos de trabalho do APK, mas não replica a infraestrutura Android/Firebase. A sincronização nesta versão é apenas demonstrativa. A instalação como PWA e a integração futura devem ser feitas em etapas separadas, mantendo o isolamento dos dados de produção.
+## Limites conhecidos
+- A sincronização é apenas uma demonstração visual; não envia nem recebe dados.
+- Este projeto é um protótipo web, não um APK Android.
+- O comportamento visual e os fluxos são aproximados do APK de referência; recursos nativos Android e sincronização real não estão implementados.
