@@ -123,7 +123,11 @@
 
 
 /* Ideia 10: faixa azul inclinada para destacar o valor da compra */
-.delivery-card .purchase-total-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px}
+.delivery-card .purchase-total-row{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0;margin-top:7px}
+.delivery-card .purchase-total-label{flex:0 0 auto}
+.delivery-card .purchase-total-amount{flex:0 1 auto;min-width:0}
+.delivery-card .purchase-total-row .payment-status{flex:0 0 auto;margin-left:auto}
+
 .delivery-card .purchase-total-label{font-size:14px;font-weight:800;color:#f1f7fb;white-space:nowrap}
 .delivery-card .purchase-total-amount{display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:5px 17px 5px 19px;background:linear-gradient(105deg,#0878d9 0%,#0787ed 100%);color:#fff;font-size:20px;line-height:1;font-weight:950;letter-spacing:.1px;font-variant-numeric:tabular-nums;white-space:nowrap;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);filter:drop-shadow(0 3px 5px #0005)}
 .delivery-card .purchase-total-row .payment-status{margin-left:2px;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 10px;border-radius:8px;font-size:12px;line-height:1.1;font-weight:850;white-space:nowrap;border:1px solid transparent}
@@ -132,8 +136,8 @@
 .delivery-card .purchase-total-row .payment-status.is-unknown{color:#8a560d;background:#fff0cc;border-color:#f2d58d}
 .delivery-card .purchase-total-row .status-dot{width:8px;height:8px;flex:0 0 8px;background:currentColor;box-shadow:none}
 .delivery-card .purchase-total-row .payment-method{font-size:11px;color:#d4e4ec;font-weight:750;white-space:nowrap}
-@media(max-width:390px){.delivery-card .purchase-total-row{gap:6px}.delivery-card .purchase-total-label{font-size:13px}.delivery-card .purchase-total-amount{min-height:35px;padding:5px 14px 5px 16px;font-size:18px}.delivery-card .purchase-total-row .payment-status{min-height:31px;padding:5px 8px;font-size:11px}}
-@media(max-width:340px){.delivery-card .purchase-total-row{gap:5px}.delivery-card .purchase-total-amount{font-size:16px;padding:5px 12px 5px 14px}.delivery-card .purchase-total-row .payment-status{font-size:10px;padding:5px 6px}}
+@media(max-width:390px){.delivery-card .purchase-total-row{gap:5px}.delivery-card .purchase-total-label{font-size:12px}.delivery-card .purchase-total-amount{min-height:34px;padding:5px 11px 5px 13px;font-size:17px}.delivery-card .purchase-total-row .payment-status{min-height:30px;padding:5px 7px;font-size:10px;gap:4px}}
+@media(max-width:340px){.delivery-card .purchase-total-row{gap:4px}.delivery-card .purchase-total-label{font-size:11px}.delivery-card .purchase-total-amount{font-size:15px;padding:5px 9px 5px 11px}.delivery-card .purchase-total-row .payment-status{font-size:9px;padding:5px 5px;gap:3px}.delivery-card .purchase-total-row .status-dot{width:6px;height:6px;flex-basis:6px}}
 </style></head>
 <body><div class="wrap"><header class="top"><div class="truck" aria-label="Bicicleta">🚲</div><div class="brand"><strong>MODO ENTREGADOR</strong><small>ÁREA DE ENTREGAS</small></div><button class="iconbtn" id="menu" aria-label="Menu">☰</button></header><div id="connectionStatus" class="connection-status" role="status" aria-live="polite"></div><main id="app"></main><div class="footer">Protótipo local • dados salvos neste aparelho • sem conexão com produção</div></div>
 <div class="drawer" id="drawer"><div class="drawerbox"><div class="row"><b style="flex:1">MENU</b><button id="closeDrawer">✕</button></div><button data-page="home"><span class="menu-ico"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-7h6v7"/></svg></span>Início</button><button data-page="pending"><span class="menu-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Entregas Pendentes</button><button data-page="completed"><span class="menu-ico"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="10"/></svg></span>Entregas Realizadas</button><button data-page="day"><span class="menu-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4m8-4v4M3 9h18M8 13h3m-3 4h3m3-4h3m-3 4h3"/></svg></span>Meu Dia</button><button data-page="sync"><span class="menu-ico"><svg viewBox="0 0 24 24"><path d="M4 8h15l-3-3m4 11H5l3 3"/></svg></span>Sincronização</button><button data-page="settings"><span class="menu-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-.7-.7-1.3.5-2-2.6-1.5-1.4 1.4h-1.6L9.8 5 7.2 6.5l.5 2L7 9.8l-2 .7v3l2 .7.7 1.3-.5 2 2.6 1.5 1.4-1.4h1.6l1.4 1.4 2.6-1.5-.5-2 .7-1.3z"/></svg></span>Configurações</button></div></div><div id="toast" class="toast hidden"></div>
