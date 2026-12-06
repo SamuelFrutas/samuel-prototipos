@@ -23,6 +23,18 @@
 @media(max-width:360px){.card.delivery-card{gap:6px;padding:7px}.delivery-card .actions button{padding:5px 6px;font-size:9px}.delivery-card .delivery-place{font-size:13px}}
 
 .delivery-card .delivery-icon{display:block;object-fit:contain;width:38px;height:38px;flex:0 0 38px;padding:0;margin:0;border-radius:7px;background:#fff}
+/* Refinamento visual dos cartões de entrega, preservando o layout */
+.delivery-card .delivery-place{font-size:17px;line-height:1.25;font-weight:850;gap:8px;margin:6px 0}
+.delivery-card .delivery-icon{width:38px;height:38px;flex:0 0 38px}
+.delivery-card .cardmeta{align-items:center;gap:6px;font-size:12px;flex-wrap:wrap}
+.delivery-card .cardmeta .purchase-value{font-size:13px;font-weight:750;color:#eaf4fb}
+.delivery-card .payment-status{display:inline-flex;align-items:center;min-height:25px;padding:4px 9px;border-radius:8px;font-size:12px;font-weight:850;line-height:1.15;white-space:nowrap;border:1px solid transparent}
+.delivery-card .payment-status.is-unpaid{color:#ffd0d0;background:#57252b;border-color:#b84b55}
+.delivery-card .payment-status.is-unknown{color:#ffe5a3;background:#514018;border-color:#a9852d}
+.delivery-card .payment-status.is-paid{color:#c4f8d6;background:#164b36;border-color:#278c5c}
+.delivery-card .actions{margin:0;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:8px;width:96px;flex:0 0 96px}
+.delivery-card .actions button{display:block;width:100%;min-width:96px;min-height:42px;padding:9px 7px;font-size:11px;line-height:1.15;font-weight:850;white-space:nowrap;border-radius:9px}
+@media(max-width:360px){.card.delivery-card{gap:6px;padding:7px}.delivery-card .delivery-place{font-size:16px}.delivery-card .actions{width:86px;flex-basis:86px}.delivery-card .actions button{width:100%;min-width:86px;min-height:40px;padding:8px 5px;font-size:10px}.delivery-card .payment-status{font-size:11px;padding:4px 7px}}
 </style></head>
 <body><div class="wrap"><header class="top"><div class="truck" aria-label="Bicicleta">🚲</div><div class="brand"><strong>MODO ENTREGADOR</strong><small>ÁREA DE ENTREGAS</small></div><button class="iconbtn" id="menu" aria-label="Menu">☰</button></header><div id="connectionStatus" class="connection-status" role="status" aria-live="polite"></div><main id="app"></main><div class="footer">Protótipo local • dados salvos neste aparelho • sem conexão com produção</div></div>
 <div class="drawer" id="drawer"><div class="drawerbox"><div class="row"><b style="flex:1">MENU</b><button id="closeDrawer">✕</button></div><button data-page="home"><span class="menu-ico"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-7h6v7"/></svg></span>Início</button><button data-page="pending"><span class="menu-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Entregas Pendentes</button><button data-page="completed"><span class="menu-ico"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="10"/></svg></span>Entregas Realizadas</button><button data-page="day"><span class="menu-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4m8-4v4M3 9h18M8 13h3m-3 4h3m3-4h3m-3 4h3"/></svg></span>Meu Dia</button><button data-page="sync"><span class="menu-ico"><svg viewBox="0 0 24 24"><path d="M4 8h15l-3-3m4 11H5l3 3"/></svg></span>Sincronização</button><button data-page="settings"><span class="menu-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-.7-.7-1.3.5-2-2.6-1.5-1.4 1.4h-1.6L9.8 5 7.2 6.5l.5 2L7 9.8l-2 .7v3l2 .7.7 1.3-.5 2 2.6 1.5 1.4-1.4h1.6l1.4 1.4 2.6-1.5-.5-2 .7-1.3z"/></svg></span>Configurações</button></div></div><div id="toast" class="toast hidden"></div>
@@ -63,7 +75,7 @@ function card(e){
  '<div class="cardtop"><span class="delivery-id">ENTREGA #'+seq+'</span><span class="pill '+(e.realizada?'green':'amber')+'">'+(e.realizada?'REALIZADA':'PENDENTE')+'</span></div>'+
  '<div class="delivery-place">'+parcelIcon+esc(place)+'</div>'+
  '<div class="cardmeta"><span class="purchase-value">Compra: <b>'+money(e.valor)+'</b></span>'+
- (e.realizada?'<span>• '+esc(e.resultadoPagamento==='PAGO'?'Pago':'Não pago')+'</span>'+(e.formaPagamento?'<span>• '+esc(payment)+'</span>':''):'<span>• '+esc(labelInitial(e.pagamentoInicial))+'</span>')+'</div>'+
+ (e.realizada?'<span class="payment-status '+(e.resultadoPagamento==='PAGO'?'is-paid':'is-unpaid')+'">'+esc(e.resultadoPagamento==='PAGO'?'Pago':'Não pago')+'</span>'+(e.formaPagamento?'<span>• '+esc(payment)+'</span>':''):'<span class="payment-status '+(e.pagamentoInicial==='PAGO_ADIANTADO'?'is-paid':e.pagamentoInicial==='NAO_PAGO'?'is-unpaid':'is-unknown')+'">'+esc(labelInitial(e.pagamentoInicial))+'</span>')+'</div>'+
  (!e.realizada&&e.observacaoEntrega?'<div class="cardnote">'+noteIcon+'<b>Observação:</b> '+esc(e.observacaoEntrega)+'</div>':'')+
  (e.realizada&&e.observacaoFinal?'<div class="cardnote">'+noteIcon+'<b>Observação final:</b> '+esc(e.observacaoFinal)+'</div>':'')+
  '</div><div class="actions">'+(!e.realizada?'<button data-action="edit" data-id="'+e.id+'">EDITAR</button><button class="primary" data-action="finish" data-id="'+e.id+'">FINALIZAR</button>':'<button data-action="detail" data-id="'+e.id+'">DETALHES</button>')+'</div></article>';
