@@ -98,6 +98,13 @@
 .delivery-card .payment-status.is-unknown{color:#ffb15f;background:transparent;border:0}
 .delivery-card .payment-method{font-size:11px;color:#c4d7e2;font-weight:700}
 @media(max-width:390px){.delivery-card .value-status-bubble{gap:7px;padding:6px 8px}.delivery-card .value-status-bubble .purchase-value{font-size:12px}}
+
+/* Leitura mais confortável do valor e da situação do pagamento */
+.delivery-card .value-status-bubble .purchase-value{font-size:15px}
+.delivery-card .payment-status{font-size:13px}
+.delivery-card .status-dot{width:9px;height:9px;flex-basis:9px}
+.delivery-card .payment-method{font-size:12px}
+@media(max-width:390px){.delivery-card .value-status-bubble .purchase-value{font-size:14px}.delivery-card .payment-status{font-size:12px}}
 </style></head>
 <body><div class="wrap"><header class="top"><div class="truck" aria-label="Bicicleta">🚲</div><div class="brand"><strong>MODO ENTREGADOR</strong><small>ÁREA DE ENTREGAS</small></div><button class="iconbtn" id="menu" aria-label="Menu">☰</button></header><div id="connectionStatus" class="connection-status" role="status" aria-live="polite"></div><main id="app"></main><div class="footer">Protótipo local • dados salvos neste aparelho • sem conexão com produção</div></div>
 <div class="drawer" id="drawer"><div class="drawerbox"><div class="row"><b style="flex:1">MENU</b><button id="closeDrawer">✕</button></div><button data-page="home"><span class="menu-ico"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-7h6v7"/></svg></span>Início</button><button data-page="pending"><span class="menu-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Entregas Pendentes</button><button data-page="completed"><span class="menu-ico"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="10"/></svg></span>Entregas Realizadas</button><button data-page="day"><span class="menu-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4m8-4v4M3 9h18M8 13h3m-3 4h3m3-4h3m-3 4h3"/></svg></span>Meu Dia</button><button data-page="sync"><span class="menu-ico"><svg viewBox="0 0 24 24"><path d="M4 8h15l-3-3m4 11H5l3 3"/></svg></span>Sincronização</button><button data-page="settings"><span class="menu-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-.7-.7-1.3.5-2-2.6-1.5-1.4 1.4h-1.6L9.8 5 7.2 6.5l.5 2L7 9.8l-2 .7v3l2 .7.7 1.3-.5 2 2.6 1.5 1.4-1.4h1.6l1.4 1.4 2.6-1.5-.5-2 .7-1.3z"/></svg></span>Configurações</button></div></div><div id="toast" class="toast hidden"></div>
