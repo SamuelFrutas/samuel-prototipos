@@ -62,7 +62,7 @@ function card(e){
  (e.demonstracao?'<div class="hint">EXEMPLO PARA TESTE</div>':'')+
  '<div class="cardtop"><span class="delivery-id">ENTREGA #'+seq+'</span><span class="pill '+(e.realizada?'green':'amber')+'">'+(e.realizada?'REALIZADA':'PENDENTE')+'</span></div>'+
  '<div class="delivery-place">'+parcelIcon+esc(place)+'</div>'+
- '<div class="cardmeta"><span>Compra: <b>'+money(e.valor)+'</b></span>'+
+ '<div class="cardmeta"><span class="purchase-value">Compra: <b>'+money(e.valor)+'</b></span>'+
  (e.realizada?'<span>• '+esc(e.resultadoPagamento==='PAGO'?'Pago':'Não pago')+'</span>'+(e.formaPagamento?'<span>• '+esc(payment)+'</span>':''):'<span>• '+esc(labelInitial(e.pagamentoInicial))+'</span>')+'</div>'+
  (!e.realizada&&e.observacaoEntrega?'<div class="cardnote">'+noteIcon+'<b>Observação:</b> '+esc(e.observacaoEntrega)+'</div>':'')+
  (e.realizada&&e.observacaoFinal?'<div class="cardnote">'+noteIcon+'<b>Observação final:</b> '+esc(e.observacaoFinal)+'</div>':'')+
