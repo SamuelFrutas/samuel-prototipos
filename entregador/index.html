@@ -50,7 +50,7 @@ if(act==="confirm"){if(editing){let e=items.find(x=>x.id===editing);Object.assig
 if(act==="edit"||act==="delete"){toast("O entregador não pode editar nem excluir entregas registradas.");return}
 
 if(act==="finish")finish(id);
-if(act==="saveFinish"){let e=items.find(x=>x.id===editing);if(!e)return;let result=document.querySelector('[name=result]:checked').value;e.realizada=true;e.resultadoPagamento=result;e.formaPagamento=result==="PAGO"?(document.querySelector('[name=method]:checked')?.value||"DINHEIRO"):"";e.caixinha=cents($("#tip").value)||0;e.observacaoFinal=$("#obs").value.trim();e.sync="PENDENTE";save();editing=null;go("completed");toast("Entrega finalizada.")}
+if(act==="saveFinish"){let e=items.find(x=>x.id===editing);if(!e||e.realizada)return;let tipText=$("#tip").value.trim(),tip=tipText?cents(tipText):0;if(tip===null){toast("Confira o valor da caixinha.");return}let result=document.querySelector('[name=result]:checked').value;if(!confirm("Confirma a finalização desta entrega?"))return;e.realizada=true;e.resultadoPagamento=result;e.formaPagamento=result==="PAGO"?(document.querySelector('[name=method]:checked')?.value||"DINHEIRO"):"";e.caixinha=tip;e.observacaoFinal=$("#obs").value.trim();e.sync="PENDENTE";save();editing=null;go("completed");toast("Entrega finalizada.")}
 if(act==="clearSearch"){query="";render()}
 if(act==="export"){const blob=new Blob([JSON.stringify(items,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="backup-entregas-samuel.json";a.click();URL.revokeObjectURL(url)}
 if(act==="import")$("#file").click();
