@@ -3,137 +3,207 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Base de consulta para inteligência artificial: cadastro de produtos, categorias, unidades e regras de organização do Hortifruti Sabor Real.">
-<title>Base de Conhecimento IA | Hortifruti Sabor Real</title>
+<meta name="description" content="Base de regras e catálogo atualizado do Hortifruti Sabor Real para uso por inteligências artificiais.">
+<title>Organizador de Pedidos IA | Hortifruti Sabor Real</title>
 <style>
-:root{color-scheme:light;--ink:#183126;--muted:#627368;--line:#dce8df;--green:#176b45;--bg:#f5f8f5}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:900px;margin:0 auto;padding:28px 18px 60px}.top{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}.eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--green)}h1{font-size:27px;line-height:1.2;margin:6px 0}h2{font-size:18px;margin:0 0 10px}h3{font-size:14px;margin:18px 0 6px;color:var(--green)}p{margin:6px 0}.muted{color:var(--muted);font-size:13px}.status{display:inline-block;margin-top:10px;border-radius:20px;padding:4px 9px;background:#fff2d8;color:#795116;font-size:11px;font-weight:800}.section{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;margin:13px 0}.category{margin:12px 0 18px}.category-title{font-weight:850;color:var(--green);border-bottom:1px solid var(--line);padding-bottom:5px}.item{padding:7px 0;border-bottom:1px solid #eff3ef}.item:last-child{border:0}.item b{display:inline-block;min-width:180px}.unit{font-family:ui-monospace,monospace;font-size:12px;color:#44594c}.rule{padding:8px 0;border-bottom:1px solid #eff3ef}.rule:last-child{border:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f8f5;border:1px solid var(--line);border-radius:10px;padding:13px;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}.warning{border-left:4px solid #d29a32;background:#fff8e9;padding:11px 13px;border-radius:7px;font-size:13px}.footer{margin-top:24px;color:var(--muted);font-size:11px}
+:root{color-scheme:light;--ink:#183126;--muted:#627368;--line:#dce8df;--green:#176b45;--bg:#f5f8f5;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:960px;margin:0 auto;padding:26px 17px 54px}.top{padding:22px;background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:16px}.eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--green)}h1{font-size:27px;line-height:1.2;margin:7px 0}h2{font-size:18px;margin:0 0 10px}p{margin:6px 0}.muted{color:var(--muted);font-size:13px}.section{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;margin:13px 0}.links{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}.links a{color:var(--green);font-weight:700;overflow-wrap:anywhere}.status{display:inline-flex;align-items:center;gap:7px;border-radius:20px;padding:5px 10px;background:#edf7ef;color:#176b45;font-size:12px;font-weight:800}.status.error{background:#fff0ef;color:var(--red)}.status.loading{background:#fff7e5;color:#875a00}.stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.stat{background:#f5f8f5;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:12px}.category{margin:13px 0}.category-title{font-weight:850;color:var(--green);border-bottom:1px solid var(--line);padding-bottom:5px}.item{padding:8px 0;border-bottom:1px solid #eff3ef}.item:last-child{border:0}.item b{display:block}.unit{font-family:ui-monospace,monospace;font-size:12px;color:#526458}.empty,.warning{padding:12px;border-radius:9px;background:#fff7e5;color:#765200;font-size:13px}.errorbox{padding:12px;border-radius:9px;background:#fff0ef;color:#9c1b13;font-size:13px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f8f5;border:1px solid var(--line);border-radius:10px;padding:12px;font:12px/1.5 ui-monospace,monospace;max-height:420px;overflow:auto}.footer{color:var(--muted);font-size:11px;margin:20px 2px}
 </style>
 </head>
 <body>
 <main>
 <header class="top">
-<div class="eyebrow">Hortifruti Sabor Real · Interface de consulta para IA</div>
-<h1>Base de conhecimento de produtos e pedidos</h1>
-<p class="muted">Documento legível por máquinas e pessoas. Esta página existe para outra inteligência artificial consultar as regras e os dados antes de organizar pedidos de clientes.</p>
-<span class="status">PROTÓTIPO · DADOS DE EXEMPLO · AINDA NÃO CONECTADO AO FIREBASE</span>
+<div class="eyebrow">Hortifruti Sabor Real · Consulta para inteligência artificial</div>
+<h1>Organizador de pedidos</h1>
+<p>Esta página fornece à IA as regras oficiais de organização e o catálogo de produtos ativo do sistema. Ela é somente para consulta automática; não recebe, grava nem altera pedidos.</p>
+<div class="status loading" id="status">⏳ Conectando ao catálogo do Firebase…</div>
+<div class="links">
+<a href="./prompt-organizador.txt">Ler regras completas para a IA (TXT)</a>
+<a id="api-link" href="https://firestore.googleapis.com/v1/projects/samuel-frutas/databases/%28default%29/documents/produtos?pageSize=1000&key=AIzaSyBLU3UNXuPGUFrpmV6syI80ynUHppupeNA" target="_blank" rel="noopener">Abrir fonte JSON do Firebase</a>
+</div>
 </header>
 
-<section class="section" id="purpose">
-<h2>Finalidade desta página</h2>
-<p>Você é uma inteligência artificial que organiza mensagens de pedidos recebidas pelo Hortifruti Sabor Real. Consulte esta base antes de interpretar nomes de produtos, categorias e unidades. Não use esta página para registrar pedidos, alterar cadastros ou administrar o sistema.</p>
-<p><b>Fonte de verdade:</b> o cadastro oficial de produtos do sistema. Quando a integração estiver ativa, os dados desta página serão carregados do Firebase em modo somente leitura. Se houver conflito entre uma suposição sua e o cadastro, prevalece o cadastro.</p>
+<section class="section" id="catalogo">
+<h2>1. Catálogo oficial de produtos</h2>
+<p class="muted">Dados consultados diretamente da coleção <code>produtos</code> do Firestore. Somente produtos ativos são apresentados. Categorias e unidades são lidas do cadastro, sem lista manual duplicada.</p>
+<div class="stats" id="stats"></div>
+<div id="catalog-content"><div class="empty">Carregando produtos…</div></div>
 </section>
 
-<section class="section" id="catalog">
-<h2>1. Catálogo de referência</h2>
-<p class="muted">Amostra demonstrativa para validar a estrutura. Não representa ainda o cadastro completo nem a classificação real de todos os produtos.</p>
-<div class="category"><div class="category-title">🍎 FRUTAS</div>
-<div class="item"><b>Banana</b><span class="unit">Unidades cadastradas: DZ, UN, KG (exemplo)</span></div>
-<div class="item"><b>Mamão Papaya</b><span class="unit">Unidades cadastradas: UN, KG (exemplo)</span></div>
-<div class="item"><b>Abacaxi</b><span class="unit">Unidades cadastradas: UN (exemplo)</span></div>
-<div class="item"><b>Manga Palmer</b><span class="unit">Unidades cadastradas: UN, KG (exemplo)</span></div>
-<div class="item"><b>Maçã</b><span class="unit">Unidades cadastradas: KG, UN (exemplo)</span></div>
-<div class="item"><b>Melancia</b><span class="unit">Unidades cadastradas: UN (exemplo)</span></div>
-</div>
-<div class="category"><div class="category-title">🥦 VERDURAS</div>
-<div class="item"><b>Alface lisa</b><span class="unit">Unidades cadastradas: UN (exemplo)</span></div>
-<div class="item"><b>Couve</b><span class="unit">Unidades cadastradas: MAÇO (exemplo)</span></div>
-<div class="item"><b>Cheiro-verde</b><span class="unit">Unidades cadastradas: MAÇO (exemplo)</span></div>
-</div>
-<div class="category"><div class="category-title">🥕 LEGUMES</div>
-<div class="item"><b>Cenoura</b><span class="unit">Unidades cadastradas: KG (exemplo)</span></div>
-<div class="item"><b>Batata</b><span class="unit">Unidades cadastradas: KG (exemplo)</span></div>
-<div class="item"><b>Beterraba</b><span class="unit">Unidades cadastradas: KG (exemplo)</span></div>
-</div>
-<div class="category"><div class="category-title">🥚 OUTROS</div>
-<div class="item"><b>Ovos caipira</b><span class="unit">Unidades cadastradas: DZ (exemplo)</span></div>
-<div class="item"><b>Água de coco</b><span class="unit">Unidades cadastradas: GF (exemplo)</span></div>
-</div>
-</section>
-
-<section class="section" id="rules">
-<h2>2. Regras obrigatórias para interpretar pedidos</h2>
-<div class="rule"><b>Consultar primeiro:</b> antes de classificar um produto, procure o nome no catálogo. Use a categoria oficial indicada no cadastro.</div>
-<div class="rule"><b>Não inventar:</b> não crie produtos, categorias, unidades ou equivalências que não estejam confirmados. Se não encontrar correspondência segura, marque como “PRECISA DE CONFIRMAÇÃO”.</div>
-<div class="rule"><b>Preservar a quantidade:</b> mantenha exatamente a quantidade informada pelo cliente. Não arredonde nem converta sem equivalência explícita e segura.</div>
-<div class="rule"><b>Respeitar as unidades:</b> escolha somente uma unidade permitida para aquele produto. Se o cliente usar uma unidade incompatível ou ambígua, sinalize para revisão; não troque silenciosamente.</div>
-<div class="rule"><b>Correspondência de nomes:</b> aceite variações simples de acentuação, maiúsculas/minúsculas e erros de digitação apenas quando a correspondência for inequívoca. Não confunda produtos diferentes.</div>
-<div class="rule"><b>Observações:</b> preserve observações do cliente junto ao item correspondente, na mesma linha entre parênteses quando gerar o pedido.</div>
-<div class="rule"><b>Não acrescentar:</b> não invente itens, preços, totais, quantidades, clientes ou observações.</div>
-</section>
-
-<section class="section" id="output">
-<h2>3. Formato de saída dos pedidos</h2>
-<p>Organize por cliente e pelas categorias abaixo, mantendo somente as categorias que tenham produtos:</p>
-<pre>👉 Nome do cliente
-
-🍎 FRUTAS
-• 2 DZ Banana
-• 1 UN Mamão Papaya
-
-🥦 VERDURAS
-• 1 UN Alface lisa
-
-🥕 LEGUMES
-• 3 KG Cenoura
-
-🥚 OUTROS
-• 1 DZ Ovos caipira</pre>
-<h3>Padrões de escrita</h3>
+<section class="section" id="instrucoes-ia">
+<h2>2. Instruções para a IA</h2>
+<p><b>Leia também o arquivo <a href="./prompt-organizador.txt">prompt-organizador.txt</a></b>, que contém as regras completas de saída, cabeçalho, molduras, quantidades automáticas, observações e conferência final.</p>
+<p>Use este catálogo como fonte oficial para confirmar o nome do produto, a categoria e as unidades de venda cadastradas. O prompt é a fonte das regras de formatação e interpretação. Não substitua as regras do prompt por um formato antigo.</p>
 <ul>
-<li>Identificar cada cliente com o emoji 👉 seguido do nome.</li>
-<li>Usar títulos de categoria com os emojis 🍎, 🥦, 🥕 e 🥚.</li>
-<li>Usar marcador • em cada item.</li>
-<li>Usar a abreviação UN para unidade; respeitar as demais unidades do cadastro.</li>
-<li>Não pluralizar o nome do produto depois da quantidade.</li>
-<li>Não mostrar preços, subtotais ou somas.</li>
-<li>Não misturar produtos de clientes diferentes.</li>
+<li>Não invente produtos, categorias ou unidades. Se um item não tiver correspondência segura no catálogo, sinalize a dúvida nas observações do pedido.</li>
+<li>Não mostre produtos inativos.</li>
+<li>Preserve integralmente quantidades, frações, unidades e observações informadas pelo cliente.</li>
+<li>As unidades exibidas aqui representam as formas de venda permitidas no cadastro. Abrevie DÚZIA como DZ na resposta final.</li>
+<li>Não consulte nem tente acessar pedidos, clientes, endereços, usuários ou qualquer outra coleção do banco.</li>
+<li>Se o catálogo não carregar ou a fonte JSON retornar erro, não trate os dados como disponíveis: sinalize a indisponibilidade para revisão.</li>
+<li>Retorne somente o pedido organizado, sem introdução ou explicação fora do pedido.</li>
 </ul>
 </section>
 
-<section class="section" id="workflow">
-<h2>4. Procedimento que a IA deve seguir</h2>
-<ol>
-<li>Ler integralmente a mensagem original do cliente.</li>
-<li>Separar cada item, quantidade, unidade e observação.</li>
-<li>Consultar este catálogo para confirmar nome, categoria e unidades permitidas.</li>
-<li>Associar cada item somente quando a correspondência for confiável.</li>
-<li>Separar os itens por categoria e manter o vínculo com o cliente.</li>
-<li>Gerar a saída no formato definido acima.</li>
-<li>Apresentar separadamente qualquer item ambíguo ou não encontrado. Não escondê-lo nem descartá-lo.</li>
-<li>Fazer uma conferência final: todos os itens originais foram preservados? Quantidades e observações foram mantidas? Categorias e unidades correspondem ao cadastro?</li>
-</ol>
+<section class="section" id="json">
+<h2>3. Dados estruturados</h2>
+<p class="muted">Representação resumida do mesmo catálogo carregado acima. Contém apenas nome, categoria e unidades permitidas; nenhum dado de cliente ou pedido.</p>
+<pre id="json-output">Aguardando leitura do Firebase…</pre>
 </section>
 
-<section class="section" id="machine-data">
-<h2>5. Dados estruturados para leitura automática</h2>
-<p class="muted">A versão integrada deverá disponibilizar o catálogo em JSON, além desta página. Este bloco é uma amostra de formato, não o cadastro oficial.</p>
-<pre id="json-sample">{
-  "status": "prototype",
-  "source": "sample_only",
-  "connected_to_firebase": false,
-  "categories": [
-    {"name": "FRUTAS", "products": [
-      {"name": "Banana", "units": ["DZ", "UN", "KG"]}
-    ]},
-    {"name": "VERDURAS", "products": [
-      {"name": "Alface lisa", "units": ["UN"]}
-    ]},
-    {"name": "LEGUMES", "products": [
-      {"name": "Cenoura", "units": ["KG"]}
-    ]},
-    {"name": "OUTROS", "products": [
-      {"name": "Ovos caipira", "units": ["DZ"]}
-    ]}
-  ]
-}</pre>
-</section>
-
-<div class="warning"><b>Atenção para a IA:</b> este protótipo ainda contém dados ilustrativos. Não trate os exemplos como cadastro real do Hortifruti Sabor Real. Até a conexão com o Firebase ser implementada e validada, informe que a fonte oficial não está disponível e peça confirmação quando necessário.</div>
-<footer class="footer">Página de consulta somente leitura · Não recebe nem armazena pedidos · Não altera o painel administrativo.</footer>
+<footer class="footer">Consulta somente leitura · Firebase: coleção produtos · Nenhuma gravação é realizada por esta página · Hortifruti Sabor Real</footer>
 </main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBLU3UNXuPGUFrpmV6syI80ynUHppupeNA",
+  authDomain: "samuel-frutas.firebaseapp.com",
+  projectId: "samuel-frutas",
+  storageBucket: "samuel-frutas.firebasestorage.app",
+  messagingSenderId: "475005081261",
+  appId: "1:475005081261:web:314ac91f8b0578b995824"
+};
+
+const app = initializeApp(firebaseConfig, "organizador-pedidos-ia");
+const db = getFirestore(app);
+const statusEl = document.getElementById("status");
+const catalogEl = document.getElementById("catalog-content");
+const jsonEl = document.getElementById("json-output");
+const statsEl = document.getElementById("stats");
+
+function norm(v) {
+  return String(v ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+}
+function categoryOf(value) {
+  const v = norm(value);
+  if (["fruta","frutas"].includes(v)) return "FRUTAS";
+  if (["legume","legumes"].includes(v)) return "LEGUMES";
+  if (["verdura","verduras"].includes(v)) return "VERDURAS";
+  if (["aguaovos","agua e ovos","outros","outro"].includes(v)) return "OUTROS";
+  return "NÃO CLASSIFICADA";
+}
+function addUnit(out, value, quantity) {
+  const raw = String(value ?? "").trim();
+  if (!raw) return;
+  const v = norm(raw);
+  let unit = "";
+  if (v === "un" || v.includes("unidade")) unit = "UN";
+  else if (v === "kg" || v.includes("quilo")) unit = "KG";
+  else if (v.includes("maco")) unit = "MAÇO";
+  else if (v.includes("duzia")) unit = "DZ";
+  else if (v.includes("bdj") || v.includes("bandeja")) unit = "BDJ";
+  else if (v.includes("1/4") || v.includes("um quarto")) unit = "1/4";
+  else if (v.includes("1/8") || v.includes("um oitavo")) unit = "1/8";
+  else if (v.includes("metade") || v === "1/2") unit = "METADE";
+  else if (v.includes("lote")) {
+    const match = raw.match(/c\s*\/\s*(\d+)/i);
+    unit = "LOTE" + (match ? " C/" + match[1] : (quantity ? " C/" + quantity : ""));
+  } else unit = raw.toUpperCase();
+  if (unit && !out.includes(unit)) out.push(unit);
+}
+function unitsOf(data) {
+  const out = [];
+  const u = data.unidadesMedida && typeof data.unidadesMedida === "object" ? data.unidadesMedida : {};
+  if (u.unidade === true || data.unidade === true || data.un === true) addUnit(out, "UN");
+  if (u.quilo === true || data.quilo === true || data.kg === true) addUnit(out, "KG");
+  if (u.maco === true || data.maco === true || data.maço === true) addUnit(out, "MAÇO");
+  if (u.duzia === true || data.duzia === true || data.dúzia === true) addUnit(out, "DZ");
+  if (u.bdj === true) addUnit(out, "BDJ");
+  if (u.umQuarto === true) addUnit(out, "1/4");
+  if (u.umOitavo === true) addUnit(out, "1/8");
+  if (u.metade === true) addUnit(out, "METADE");
+  const loteQty = u.quantidadePorLote || data.quantidadeLote || data.loteQuantity || data.lote_quantidade;
+  if (u.lote === true || data.lote === true) addUnit(out, "LOTE", loteQty);
+  const forms = data.formasVenda || data.formasDeVenda;
+  if (Array.isArray(forms)) {
+    for (const form of forms) {
+      if (typeof form === "string") addUnit(out, form, loteQty);
+      else if (form && typeof form === "object") addUnit(out, form.tipo || form.rotulo, form.quantidade || loteQty);
+    }
+  }
+  const legacy = data.unidades || data.units;
+  if (Array.isArray(legacy)) legacy.forEach(v => addUnit(out, v, loteQty));
+  else if (legacy && typeof legacy === "object') {
+    for (const [key,value] of Object.entries(legacy)) if (value === true || value === "true" || (typeof value === "number" && value > 0)) addUnit(out, key, loteQty);
+  }
+  return out;
+}
+function render(products) {
+  const order = ["FRUTAS","VERDURAS","LEGUMES","OUTROS","NÃO CLASSIFICADA"];
+  const grouped = Object.fromEntries(order.map(k => [k, products.filter(p => p.categoria === k)]));
+  catalogEl.innerHTML = "";
+  let count = 0;
+  for (const category of order) {
+    const items = grouped[category];
+    if (!items.length) continue;
+    count += items.length;
+    const section = document.createElement("div");
+    section.className = "category";
+    const heading = document.createElement("div");
+    heading.className = "category-title";
+    heading.textContent = category;
+    section.appendChild(heading);
+    for (const p of items) {
+      const row = document.createElement("div");
+      row.className = "item";
+      const name = document.createElement("b");
+      name.textContent = p.nome;
+      const units = document.createElement("span");
+      units.className = "unit";
+      units.textContent = p.unidades.length ? "Unidades permitidas: " + p.unidades.join(", ") : "Unidades não informadas no cadastro — confirmar antes de converter";
+      row.append(name, units);
+      section.appendChild(row);
+    }
+    catalogEl.appendChild(section);
+  }
+  statsEl.innerHTML = "";
+  const labels = [count + " produtos ativos", products.filter(p=>p.categoria==="NÃO CLASSIFICADA").length + " sem categoria reconhecida"];
+  for (const label of labels) {
+    const span = document.createElement("span");
+    span.className = "stat";
+    span.textContent = label;
+    statsEl.appendChild(span);
+  }
+  jsonEl.textContent = JSON.stringify({
+    fonte: "Firestore / samuel-frutas / produtos",
+    somenteLeitura: true,
+    totalProdutosAtivos: count,
+    produtos: products
+  }, null, 2);
+}
+async function load() {
+  try {
+    const snapshot = await getDocs(collection(db, "produtos"));
+    const products = [];
+    snapshot.forEach(docSnap => {
+      const data = docSnap.data() || {};
+      const active = data.ativo !== undefined ? data.ativo : (data.active !== undefined ? data.active : true);
+      if (active === false) return;
+      const name = String(data.nome || data.name || "").trim();
+      if (!name) return;
+      products.push({
+        nome: name,
+        categoria: categoryOf(data.categoria || data.category || ""),
+        unidades: unitsOf(data)
+      });
+    });
+    products.sort((a,b) => a.categoria.localeCompare(b.categoria,"pt-BR") || a.nome.localeCompare(b.nome,"pt-BR"));
+    render(products);
+    statusEl.className = "status";
+    statusEl.textContent = "✓ Catálogo conectado · " + products.length + " produtos ativos";
+  } catch (error) {
+    console.error("Falha ao consultar catálogo de produtos:", error);
+    statusEl.className = "status error";
+    statusEl.textContent = "⚠ Não foi possível acessar o catálogo";
+    catalogEl.innerHTML = '<div class="errorbox">O Firebase recusou ou não concluiu a leitura da coleção produtos. Verifique as regras de leitura do Firestore. Nenhum outro dado foi consultado.</div>';
+    jsonEl.textContent = JSON.stringify({erro:"catalogo_indisponivel",mensagem:"A IA não deve presumir que o catálogo está carregado."},null,2);
+  }
+}
+load();
+</script>
 </body>
 </html>
