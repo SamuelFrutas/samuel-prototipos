@@ -12,14 +12,14 @@
 <header class="hero"><div class="wrap">
 <div class="top"><div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M7 20a17 17 0 0 1 34 0H7ZM6 25h36M8 30h32l-3 9H11l-3-9Z"/></svg></div><div><h1>Camila's Lanchonete</h1><small>Delivery • Feito com carinho pra você!</small></div></div><button class="secondary" id="adminOpen">Área da loja</button></div>
 <h2>Seu pedido,<br><span style="color:var(--yellow)">do seu jeito!</span></h2><p>Pizzas, hambúrgueres e açaí preparados com muito amor.</p>
-<div id="promo" class="promo"><strong id="promoTitle"></strong><span id="promoText"></span></div><div id="storeStatus" class="promo" style="display:block;margin-top:10px"><strong id="storeStatusTitle">🟢 Recebendo pedidos</strong><span id="storeStatusText">Consulte nosso cardápio e faça seu pedido.</span></div>
+<div id="promo" class="promo"><strong id="promoTitle"></strong><span id="promoText"></span></div><div id="storeStatus" class="promo" style="display:block;margin-top:10px"><strong id="storeStatusTitle">Recebendo pedidos</strong><span id="storeStatusText">Consulte nosso cardápio e faça seu pedido.</span></div>
 </div></header>
 <main class="wrap" id="store">
 <div class="toolbar"><input id="search" placeholder="Buscar no cardápio..."><button class="secondary" id="clearSearch">Limpar</button></div>
 <div class="cats" id="categories"></div>
 <div class="section-title"><h2 id="sectionName">Cardápio</h2><span id="itemCount" class="pill"></span></div>
 <div class="grid" id="products"></div>
-<div class="foot">📲 Pedidos pelo WhatsApp • (28) 99972-5457<br><small>Camila's Lanchonete Delivery</small></div>
+<div class="foot">Pedidos pelo WhatsApp • (28) 99972-5457<br><small>Camila's Lanchonete Delivery</small></div>
 </main>
 <div id="cartbar" class="cartbar"><div><span class="cart-icon" aria-hidden="true"></span> <span class="cart-label" id="cartCount">0 itens</span><br><span class="cart-sub" id="cartTotal">R$ 0,00</span></div><button id="checkout">Meu carrinho →</button></div>
 <div id="modal" class="modal hidden"><div class="dialog" id="dialog"></div></div>
@@ -34,34 +34,34 @@ const defaultData={
  promo:{active:false,title:'',text:''},
  products:[
  {id:'acai300',name:'Açaí 300ml',category:'Açaí',price:17,description:'Monte seu açaí com até 5 complementos.',kind:'acai',active:true},
- {id:'acai500',name:'Açaí 500ml',category:'Açaí',price:24,description:'Monte seu açaí com até 5 complementos.',emoji:'🍧',kind:'acai',active:true},
- {id:'acai1l',name:'Açaí 1 litro',category:'Açaí',price:39,description:'Monte seu açaí com até 5 complementos.',emoji:'🍧',kind:'acai',active:true},
+ {id:'acai500',name:'Açaí 500ml',category:'Açaí',price:24,description:'Monte seu açaí com até 5 complementos.',kind:'acai',active:true},
+ {id:'acai1l',name:'Açaí 1 litro',category:'Açaí',price:39,description:'Monte seu açaí com até 5 complementos.',kind:'acai',active:true},
  {id:'calabresaM',name:'Pizza Calabresa Média',category:'Pizzas',price:55,description:'Molho especial, calabresa, mussarela, azeitona, tomate, cebola e orégano.',kind:'pizza',active:true},
- {id:'calabresaG',name:'Pizza Calabresa Grande',category:'Pizzas',price:65,description:'Molho especial, calabresa, mussarela, azeitona, tomate, cebola e orégano.',emoji:'🍕',kind:'pizza',active:true},
- {id:'casaM',name:'Pizza Moda da Casa Média',category:'Pizzas',price:58,description:'Calabresa, mussarela, presunto, bacon, azeitona, palmito, tomate, cebola e pimentão.',emoji:'🍕',kind:'pizza',active:true},
- {id:'casaG',name:'Pizza Moda da Casa Grande',category:'Pizzas',price:68,description:'Calabresa, mussarela, presunto, bacon, azeitona, palmito, tomate, cebola e pimentão.',emoji:'🍕',kind:'pizza',active:true},
- {id:'frangoM',name:'Pizza Frango com Requeijão Média',category:'Pizzas',price:55,description:'Frango desfiado, requeijão, azeitona, tomate, cebola e orégano.',emoji:'🍕',kind:'pizza',active:true},
- {id:'frangoG',name:'Pizza Frango com Requeijão Grande',category:'Pizzas',price:65,description:'Frango desfiado, requeijão, azeitona, tomate, cebola e orégano.',emoji:'🍕',kind:'pizza',active:true},
- {id:'baconM',name:'Pizza Bacon Média',category:'Pizzas',price:55,description:'Molho especial, mussarela, bacon, azeitona, tomate, cebola e orégano.',emoji:'🍕',kind:'pizza',active:true},
- {id:'baconG',name:'Pizza Bacon Grande',category:'Pizzas',price:65,description:'Molho especial, mussarela, bacon, azeitona, tomate, cebola e orégano.',emoji:'🍕',kind:'pizza',active:true},
- {id:'mussM',name:'Pizza Mussarela Média',category:'Pizzas',price:55,description:'Molho especial, mussarela, azeitona, tomate, cebola, pimentão e orégano.',emoji:'🍕',kind:'pizza',active:true},
- {id:'mussG',name:'Pizza Mussarela Grande',category:'Pizzas',price:65,description:'Molho especial, mussarela, azeitona, tomate, cebola, pimentão e orégano.',emoji:'🍕',kind:'pizza',active:true},
- {id:'lomboM',name:'Pizza Lombo Canadense Média',category:'Pizzas',price:55,description:'Molho especial, mussarela, lombo canadense, requeijão, azeitona, tomate e orégano.',emoji:'🍕',kind:'pizza',active:true},
- {id:'lomboG',name:'Pizza Lombo Canadense Grande',category:'Pizzas',price:65,description:'Molho especial, mussarela, lombo canadense, requeijão, azeitona, tomate e orégano.',emoji:'🍕',kind:'pizza',active:true},
+ {id:'calabresaG',name:'Pizza Calabresa Grande',category:'Pizzas',price:65,description:'Molho especial, calabresa, mussarela, azeitona, tomate, cebola e orégano.',kind:'pizza',active:true},
+ {id:'casaM',name:'Pizza Moda da Casa Média',category:'Pizzas',price:58,description:'Calabresa, mussarela, presunto, bacon, azeitona, palmito, tomate, cebola e pimentão.',kind:'pizza',active:true},
+ {id:'casaG',name:'Pizza Moda da Casa Grande',category:'Pizzas',price:68,description:'Calabresa, mussarela, presunto, bacon, azeitona, palmito, tomate, cebola e pimentão.',kind:'pizza',active:true},
+ {id:'frangoM',name:'Pizza Frango com Requeijão Média',category:'Pizzas',price:55,description:'Frango desfiado, requeijão, azeitona, tomate, cebola e orégano.',kind:'pizza',active:true},
+ {id:'frangoG',name:'Pizza Frango com Requeijão Grande',category:'Pizzas',price:65,description:'Frango desfiado, requeijão, azeitona, tomate, cebola e orégano.',kind:'pizza',active:true},
+ {id:'baconM',name:'Pizza Bacon Média',category:'Pizzas',price:55,description:'Molho especial, mussarela, bacon, azeitona, tomate, cebola e orégano.',kind:'pizza',active:true},
+ {id:'baconG',name:'Pizza Bacon Grande',category:'Pizzas',price:65,description:'Molho especial, mussarela, bacon, azeitona, tomate, cebola e orégano.',kind:'pizza',active:true},
+ {id:'mussM',name:'Pizza Mussarela Média',category:'Pizzas',price:55,description:'Molho especial, mussarela, azeitona, tomate, cebola, pimentão e orégano.',kind:'pizza',active:true},
+ {id:'mussG',name:'Pizza Mussarela Grande',category:'Pizzas',price:65,description:'Molho especial, mussarela, azeitona, tomate, cebola, pimentão e orégano.',kind:'pizza',active:true},
+ {id:'lomboM',name:'Pizza Lombo Canadense Média',category:'Pizzas',price:55,description:'Molho especial, mussarela, lombo canadense, requeijão, azeitona, tomate e orégano.',kind:'pizza',active:true},
+ {id:'lomboG',name:'Pizza Lombo Canadense Grande',category:'Pizzas',price:65,description:'Molho especial, mussarela, lombo canadense, requeijão, azeitona, tomate e orégano.',kind:'pizza',active:true},
  {id:'hamb',name:'Hambúrguer',category:'Hambúrgueres',price:13,description:'Pão brioche, carne, salada, batata e milho.',active:true},
- {id:'xegg',name:'X-Egg',category:'Hambúrgueres',price:17,description:'Pão brioche, carne, ovo, salada, batata e milho.',emoji:'🍔',active:true},
- {id:'xpres',name:'X-Presunto',category:'Hambúrgueres',price:19,description:'Pão brioche, carne, presunto, mussarela, salada, batata e milho.',emoji:'🍔',active:true},
- {id:'xbacon',name:'X-Bacon',category:'Hambúrgueres',price:20,description:'Pão brioche, carne, mussarela, bacon, salada, batata e milho.',emoji:'🍔',active:true},
- {id:'xtudo',name:'X-Tudo',category:'Hambúrgueres',price:24,description:'Pão brioche, carne, presunto, mussarela, ovo, bacon, passas, salada, batata, milho e queijo.',emoji:'🍔',active:true},
- {id:'xtudod',name:'X-Tudo Duplo',category:'Hambúrgueres',price:36,description:'Pão brioche, 2 carnes, 2x presunto, 2x mussarela, 2x ovos, 2x bacon, passas, salada, batata, milho e queijo.',emoji:'🍔',active:true},
- {id:'pic',name:'Picanha Burger',category:'Picanha Burger',price:18,description:'Pão brioche, carne de picanha, salada, batata e milho.',emoji:'🍔',active:true},
- {id:'pxegg',name:'Picanha X-Egg',category:'Picanha Burger',price:22,description:'Pão brioche, carne de picanha, ovo, salada, batata e milho.',emoji:'🍔',active:true},
- {id:'pxpres',name:'Picanha X-Presunto',category:'Picanha Burger',price:24,description:'Pão brioche, carne de picanha, presunto, mussarela, salada, batata e milho.',emoji:'🍔',active:true},
- {id:'pxbacon',name:'Picanha X-Bacon',category:'Picanha Burger',price:25,description:'Pão brioche, carne de picanha, mussarela, bacon, salada, batata e milho.',emoji:'🍔',active:true},
- {id:'pxtudo',name:'Picanha X-Tudo',category:'Picanha Burger',price:28,description:'Pão brioche, carne de picanha, presunto, mussarela, ovo, bacon, passas, salada, batata, milho e queijo.',emoji:'🍔',active:true},
- {id:'pxtudod',name:'Picanha X-Tudo Duplo',category:'Picanha Burger',price:40,description:'Pão brioche, 2 carnes de picanha, 2x presunto, 2x mussarela, 2x ovos, 2x bacon, passas, salada, batata, milho e queijo.',emoji:'🍔',active:true},
+ {id:'xegg',name:'X-Egg',category:'Hambúrgueres',price:17,description:'Pão brioche, carne, ovo, salada, batata e milho.',active:true},
+ {id:'xpres',name:'X-Presunto',category:'Hambúrgueres',price:19,description:'Pão brioche, carne, presunto, mussarela, salada, batata e milho.',active:true},
+ {id:'xbacon',name:'X-Bacon',category:'Hambúrgueres',price:20,description:'Pão brioche, carne, mussarela, bacon, salada, batata e milho.',active:true},
+ {id:'xtudo',name:'X-Tudo',category:'Hambúrgueres',price:24,description:'Pão brioche, carne, presunto, mussarela, ovo, bacon, passas, salada, batata, milho e queijo.',active:true},
+ {id:'xtudod',name:'X-Tudo Duplo',category:'Hambúrgueres',price:36,description:'Pão brioche, 2 carnes, 2x presunto, 2x mussarela, 2x ovos, 2x bacon, passas, salada, batata, milho e queijo.',active:true},
+ {id:'pic',name:'Picanha Burger',category:'Picanha Burger',price:18,description:'Pão brioche, carne de picanha, salada, batata e milho.',active:true},
+ {id:'pxegg',name:'Picanha X-Egg',category:'Picanha Burger',price:22,description:'Pão brioche, carne de picanha, ovo, salada, batata e milho.',active:true},
+ {id:'pxpres',name:'Picanha X-Presunto',category:'Picanha Burger',price:24,description:'Pão brioche, carne de picanha, presunto, mussarela, salada, batata e milho.',active:true},
+ {id:'pxbacon',name:'Picanha X-Bacon',category:'Picanha Burger',price:25,description:'Pão brioche, carne de picanha, mussarela, bacon, salada, batata e milho.',active:true},
+ {id:'pxtudo',name:'Picanha X-Tudo',category:'Picanha Burger',price:28,description:'Pão brioche, carne de picanha, presunto, mussarela, ovo, bacon, passas, salada, batata, milho e queijo.',active:true},
+ {id:'pxtudod',name:'Picanha X-Tudo Duplo',category:'Picanha Burger',price:40,description:'Pão brioche, 2 carnes de picanha, 2x presunto, 2x mussarela, 2x ovos, 2x bacon, passas, salada, batata, milho e queijo.',active:true},
  {id:'refri',name:'Refrigerante 1,5L',category:'Bebidas',price:13,description:'Consulte os sabores disponíveis.',active:true},
- {id:'lata',name:'Refrigerante lata',category:'Bebidas',price:7,description:'Consulte os sabores disponíveis.',emoji:'🥤',active:true}
+ {id:'lata',name:'Refrigerante lata',category:'Bebidas',price:7,description:'Consulte os sabores disponíveis.',active:true}
  ]};
 let data,cart=[],currentCat='Todos',adminTab='dash';
 const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
@@ -179,8 +179,10 @@ document.getElementById('checkout').onclick=()=>{
   if(!name||!reference){toast('Preencha seu nome e ponto de referência');return}
   const fee=Number(selectedArea.fee),total=subtotal+fee;
   const msg=['*PEDIDO — CAMILA’S LANCHONETE*','',...cart.map(x=>x.qty+'x '+x.name+(x.details?'\n   '+x.details:'')+' — '+money(x.price*x.qty)),'','Subtotal: '+money(subtotal),'Bairro: '+selectedArea.name,'Taxa de entrega: '+money(fee),'*TOTAL: '+money(total),'','Cliente: '+name,'Ponto de referência / como chegar: '+reference,'Pagamento: '+document.getElementById('payment').value,document.getElementById('change').value?'Troco para: '+document.getElementById('change').value:'',document.getElementById('orderNotes').value.trim()?'Observação geral: '+document.getElementById('orderNotes').value.trim():''].filter(Boolean).join('\n');
+  const order={id:'order-'+Date.now(),createdAt:Date.now(),customer:name,phone:data.phone,neighborhood:selectedArea.name,items:cart.map(x=>({...x})),subtotal,fee,total,payment:document.getElementById('payment').value,reference,notes:document.getElementById('orderNotes').value.trim(),status:'Preparado para envio'};
+  try{await saveOrder(order)}catch(err){toast('Não foi possível salvar o pedido neste dispositivo');return}
   window.open('https://wa.me/'+data.phone+'?text='+encodeURIComponent(msg),'_blank');
-  closeModal();
+  cart=[];updateCart();closeModal();toast('Pedido salvo no histórico deste dispositivo');
  };
  updateDelivery();
 };
