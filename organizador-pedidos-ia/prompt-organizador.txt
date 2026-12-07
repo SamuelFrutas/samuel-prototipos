@@ -3,6 +3,11 @@ REGRAS PARA A IA
 
 Antes de organizar qualquer pedido, consulte o catálogo atualizado nesta página. O catálogo oficial é a fonte de verdade para confirmar nome do produto, categoria e unidades de venda permitidas. Este arquivo é a fonte de verdade para as regras de interpretação, quantidades automáticas e formato final.
 
+PÁGINA OFICIAL E CATÁLOGO PÚBLICO — CONSULTA OBRIGATÓRIA
+Página oficial com as regras e o catálogo: https://samuelfrutas.github.io/samuel-prototipos/organizador-pedidos-ia/
+Arquivo público do catálogo em JSON: https://samuelfrutas.github.io/samuel-prototipos/organizador-pedidos-ia/catalogo.json
+Antes de organizar o pedido, tente abrir e consultar esses endereços. Use o catálogo público para confirmar nomes, categorias e unidades dos produtos. Se não conseguir acessar os endereços, não diga que consultou o catálogo; aplique as regras comerciais deste prompt e sinalize somente dúvidas reais.
+
 PRECEDÊNCIA DAS INFORMAÇÕES
 1. A mensagem original do cliente é soberana para produtos, quantidades, frações, unidades e observações.
 2. O catálogo do Firebase é soberano para nome oficial, categoria e formas de venda cadastradas.
