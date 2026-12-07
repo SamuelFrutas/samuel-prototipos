@@ -12,7 +12,7 @@
 <header class="hero"><div class="wrap">
 <div class="top"><div class="brand"><div class="logo">🍔</div><div><h1>Camila's Lanchonete</h1><small>Delivery • Feito com carinho pra você!</small></div></div><button class="secondary" id="adminOpen">Área da loja</button></div>
 <h2>Seu pedido,<br><span style="color:var(--yellow)">do seu jeito!</span></h2><p>Pizzas, hambúrgueres e açaí preparados com muito amor.</p>
-<div id="promo" class="promo"><strong id="promoTitle"></strong><span id="promoText"></span></div>
+<div id="promo" class="promo"><strong id="promoTitle"></strong><span id="promoText"></span></div><div id="storeStatus" class="promo" style="display:block;margin-top:10px"><strong id="storeStatusTitle">🟢 Recebendo pedidos</strong><span id="storeStatusText">Consulte nosso cardápio e faça seu pedido.</span></div>
 </div></header>
 <main class="wrap" id="store">
 <div class="toolbar"><input id="search" placeholder="🔎 Buscar no cardápio..."><button class="secondary" id="clearSearch">Limpar</button></div>
@@ -69,7 +69,7 @@ function openDB(){return new Promise((ok,no)=>{let r=indexedDB.open(DB,1);r.onup
 async function load(){let db=await openDB();let v=await new Promise(ok=>{let r=db.transaction(STORE).objectStore(STORE).get('data');r.onsuccess=()=>ok(r.result)});if(!v){v=structuredClone(defaultData);await save(v)}if(!Array.isArray(v.deliveryAreas))v.deliveryAreas=[];if(!v.businessHours)v.businessHours={open:'18:00',close:'23:00',notice:''};return v}
 async function save(v){let db=await openDB();return new Promise((ok,no)=>{let t=db.transaction(STORE,'readwrite');t.objectStore(STORE).put(v,'data');t.oncomplete=ok;t.onerror=()=>no(t.error)})}
 function toast(s){let e=document.createElement('div');e.className='toast';e.textContent=s;document.body.append(e);setTimeout(()=>e.remove(),2300)}
-function render(){document.getElementById('promo').style.display=data.promo.active?'block':'none';document.getElementById('promoTitle').textContent=data.promo.title;document.getElementById('promoText').textContent=data.promo.text;
+function render(){document.getElementById('promo').style.display=data.promo.active?'block':'none';document.getElementById('promoTitle').textContent=data.promo.title;document.getElementById('promoText').textContent=data.promo.text;const statusTitle=document.getElementById('storeStatusTitle'),statusText=document.getElementById('storeStatusText');statusTitle.textContent=data.open?'🟢 Recebendo pedidos':'🔴 Loja fechada no momento';statusText.textContent=(data.businessHours?.notice||'Atendimento: '+(data.businessHours?.open||'18:00')+' às '+(data.businessHours?.close||'23:00'))+(data.open?'':' • Você pode consultar o cardápio, mas não enviar pedidos agora');document.getElementById('storeStatus').style.borderColor=data.open?'#267d4c':'#a33b30';
 let cats=['Todos',...data.categories];document.getElementById('categories').innerHTML=cats.map(c=>'<button class="'+(currentCat===c?'active':'secondary')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join('');
 let q=document.getElementById('search').value.toLowerCase();let list=data.products.filter(p=>p.active!==false&&(currentCat==='Todos'||p.category===currentCat)&&(!q||(p.name+' '+p.description).toLowerCase().includes(q)));
 document.getElementById('sectionName').textContent=currentCat==='Todos'?'Cardápio':currentCat;document.getElementById('itemCount').textContent=list.length+' produtos';
@@ -127,10 +127,10 @@ document.getElementById('checkout').onclick=()=>{
  if(!cart.length){toast('Seu carrinho está vazio');return}
  const subtotal=cart.reduce((a,x)=>a+x.price*x.qty,0);
  const areaOptions=data.deliveryAreas.map((a,i)=>"<option value='"+i+"'>"+esc(a.name)+" — "+money(a.fee)+"</option>").join('');
- const itemsHtml=cart.map((x,i)=>"<div style='padding:9px 0;border-bottom:1px solid var(--line)'><b>"+x.qty+"x "+esc(x.name)+"</b><span style='float:right'>"+money(x.price*x.qty)+"</span><div class='desc'>"+esc(x.details)+"</div><button class='danger' data-remove='"+i+"' style='padding:5px 9px;margin-top:5px'>Remover</button></div>").join('');
+ const itemsHtml=cart.map((x,i)=>"<div style='padding:10px 0;border-bottom:1px solid var(--line)'><b>"+esc(x.name)+"</b><span style='float:right'>"+money(x.price*x.qty)+"</span><div class='desc'>"+esc(x.details)+"</div><div class='row' style='max-width:190px;margin-top:8px'><button class='secondary' data-minus='"+i+"'>−</button><b style='text-align:center'>"+x.qty+"</b><button class='secondary' data-plus='"+i+"'>+</button><button class='danger' data-remove='"+i+"'>Excluir</button></div></div>").join('');
  showModal("<h2>🛒 Seu pedido</h2><div>"+itemsHtml+"</div><label>Bairro de entrega</label><select id='custNeighborhood'><option value=''>Selecione seu bairro</option>"+areaOptions+"</select><p id='deliveryNotice' class='desc'>"+(data.deliveryAreas.length?'Selecione o bairro para calcular a taxa de entrega.':'A loja ainda não cadastrou os bairros e taxas de entrega.')+"</p><p>Subtotal: <b>"+money(subtotal)+"</b><br>Entrega: <b id='deliveryValue'>A calcular</b><br><strong style='color:var(--yellow);font-size:20px'>Total: <span id='orderTotal'>A calcular</span></strong></p><label>Seu nome</label><input id='custName' placeholder='Nome completo'><label>Ponto de referência ou explicação de como chegar</label><textarea id='custReference' rows='3' placeholder='Ex.: perto da praça, portão azul, casa ao lado da farmácia...'></textarea><label>Forma de pagamento</label><select id='payment'><option>Pix</option><option>Dinheiro</option><option>Cartão de crédito</option><option>Cartão de débito</option></select><label>Observação geral do pedido (opcional)</label><textarea id='orderNotes' rows='2' placeholder='Ex.: entregar na portaria, avisar quando estiver chegando...'></textarea><label>Troco para (se necessário)</label><input id='change' placeholder='Ex.: R$ 50,00'><div class='actions'><button class='secondary' id='cancel'>Continuar comprando</button><button id='sendOrder' "+(data.deliveryAreas.length?'':'disabled')+">Enviar pelo WhatsApp</button></div>");
  const areaSelect=document.getElementById('custNeighborhood');
- const sendButton=document.getElementById('sendOrder');
+ const sendButton=document.getElementById('sendOrder');if(!data.open){sendButton.disabled=true;document.getElementById('deliveryNotice').textContent='A loja está fechada e não está recebendo pedidos no momento.';}
  let selectedArea=null;
  function updateDelivery(){
   selectedArea=areaSelect.value===''?null:data.deliveryAreas[Number(areaSelect.value)];
@@ -138,18 +138,18 @@ document.getElementById('checkout').onclick=()=>{
   document.getElementById('deliveryValue').textContent=selectedArea?money(fee):'A calcular';
   document.getElementById('orderTotal').textContent=selectedArea?money(subtotal+fee):'A calcular';
   document.getElementById('deliveryNotice').textContent=selectedArea?'Taxa para '+selectedArea.name+': '+money(fee):(data.deliveryAreas.length?'Selecione seu bairro para calcular a entrega.':'A loja ainda não cadastrou os bairros e taxas de entrega.');
-  sendButton.disabled=!selectedArea;
+  sendButton.disabled=!selectedArea||!data.open;
  }
  areaSelect.onchange=updateDelivery;
  document.getElementById('cancel').onclick=closeModal;
- document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{
-  cart.splice(Number(b.dataset.remove),1);closeModal();updateCart();
-  if(cart.length)document.getElementById('checkout').click();
- });
+ const refreshCartModal=()=>{closeModal();updateCart();if(cart.length)document.getElementById('checkout').click()};
+ document.querySelectorAll('[data-plus]').forEach(b=>b.onclick=()=>{cart[Number(b.dataset.plus)].qty++;refreshCartModal()});
+ document.querySelectorAll('[data-minus]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.minus);cart[i].qty--;if(cart[i].qty<=0)cart.splice(i,1);refreshCartModal()});
+ document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{cart.splice(Number(b.dataset.remove),1);refreshCartModal()});
  sendButton.onclick=()=>{
   const name=document.getElementById('custName').value.trim();
   const reference=document.getElementById('custReference').value.trim();
-  if(!selectedArea){toast('Selecione seu bairro para calcular a entrega');return}
+  if(!data.open){toast('A loja está fechada no momento');return}if(!selectedArea){toast('Selecione seu bairro para calcular a entrega');return}
   if(!name||!reference){toast('Preencha seu nome e ponto de referência');return}
   const fee=Number(selectedArea.fee),total=subtotal+fee;
   const msg=['🍔 *PEDIDO — CAMILA’S LANCHONETE*','',...cart.map(x=>x.qty+'x '+x.name+(x.details?'\\n   '+x.details:'')+' — '+money(x.price*x.qty)),'','Subtotal: '+money(subtotal),'Bairro: '+selectedArea.name,'Taxa de entrega: '+money(fee),'*TOTAL: '+money(total),'','Cliente: '+name,'Ponto de referência / como chegar: '+reference,'Pagamento: '+document.getElementById('payment').value,document.getElementById('change').value?'Troco para: '+document.getElementById('change').value:'',document.getElementById('orderNotes').value.trim()?'Observação geral: '+document.getElementById('orderNotes').value.trim():''].filter(Boolean).join('\\n');
