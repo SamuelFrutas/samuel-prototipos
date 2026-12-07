@@ -127,7 +127,7 @@ function unitsOf(data) {
   }
   const legacy = data.unidades || data.units;
   if (Array.isArray(legacy)) legacy.forEach(v => addUnit(out, v, loteQty));
-  else if (legacy && typeof legacy === "object') {
+  else if (legacy && typeof legacy === "object") {
     for (const [key,value] of Object.entries(legacy)) if (value === true || value === "true" || (typeof value === "number" && value > 0)) addUnit(out, key, loteQty);
   }
   return out;
