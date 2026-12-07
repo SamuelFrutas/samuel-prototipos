@@ -8,7 +8,13 @@ import urllib.request
 from datetime import datetime, timezone
 
 PROJECT = "samuel-frutas"
-API_KEY = os.environ.get("FIREBASE_API_KEY", "").strip()
+# Reaproveita a chave pública já usada pela página principal, sem duplicá-la no workflow.
+HTML_PATH = "organizador-pedidos-ia/index.html"
+with open(HTML_PATH, encoding="utf-8") as page:
+    html = page.read()
+import re
+match = re.search(r'apiKey\s*:\s*["\']([^"\']+)["\']', html)
+API_KEY = match.group(1) if match else ""
 OUT = "organizador-pedidos-ia/catalogo.json"
 BASE = f"https://firestore.googleapis.com/v1/projects/{PROJECT}/databases/(default)/documents/produtos"
 
