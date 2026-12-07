@@ -31,12 +31,12 @@ jobs:
 
       - name: Publicar alterações do catálogo
         run: |
-          if git diff --quiet -- organizador-pedidos-ia/catalogo.json; then
+          git add organizador-pedidos-ia/catalogo.json
+          if git diff --cached --quiet; then
             echo "Catálogo sem alterações."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add organizador-pedidos-ia/catalogo.json
           git commit -m "Atualiza catálogo público de produtos"
           git push
