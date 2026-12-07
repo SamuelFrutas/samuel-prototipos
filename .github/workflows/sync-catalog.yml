@@ -26,7 +26,7 @@ jobs:
 
       - name: Gerar JSON público a partir do Firestore
         env:
-          FIREBASE_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
+          FIREBASE_API_KEY: "AIzaSyBLU3UNXuPGUFrpmV6syI80ynUHppupeNA"
         run: python .github/scripts/sync_catalog.py
 
       - name: Publicar alterações do catálogo
