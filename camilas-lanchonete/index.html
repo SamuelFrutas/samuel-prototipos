@@ -439,6 +439,96 @@ body{background:#f7f3ee!important}
 }
 @media(max-width:360px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
+
+/* ESTILO 2 — PREMIUM DARK: preservar estrutura e interações existentes */
+:root{
+ --bg:#100d0b;--panel:#1b1714;--panel2:#251d17;--orange:#f47b16;--yellow:#f6bd55;
+ --text:#fff6e9;--muted:#c2b3a3;--line:#49382b;--green:#35c77b;
+ color-scheme:dark
+}
+html{background:#100d0b!important}
+body{background:#100d0b!important;color:#fff6e9!important}
+#store{background:#100d0b!important;color:#fff6e9!important;padding-top:20px!important}
+.hero{
+ background-color:#120b07!important;
+ background-image:linear-gradient(90deg,rgba(12,7,5,.97) 0%,rgba(18,9,5,.86) 40%,rgba(18,9,5,.28) 100%),linear-gradient(0deg,rgba(12,7,5,.88),transparent 62%),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1800&q=88')!important;
+ background-size:cover!important;background-position:center 48%!important;
+ border-bottom:1px solid #704116!important;box-shadow:0 10px 32px #0007!important
+}
+.hero .brand-logo{filter:drop-shadow(0 4px 14px #000c) saturate(1.08)}
+.hero .hero-kicker{color:#f7bd62!important}
+.hero h2{color:#fff8ee!important;text-shadow:0 4px 22px #000!important}
+.hero h2 em{color:#ffb84f!important}
+.hero .hero-copy p{color:#f0dfcc!important}
+.hero-cta{background:linear-gradient(110deg,#ffb83e,#e85c0b)!important;color:#241205!important;border:1px solid #ffd27a!important;box-shadow:0 7px 22px #0008, inset 0 1px #fff5!important}
+.hero #storeStatus{background:rgba(13,37,25,.94)!important;border-color:#286c47!important;color:#e7ffef!important}
+.hero #storeStatus strong{color:#8fe5ad!important}
+.hero .delivery-note{color:#f7e8d7!important}
+.toolbar{margin:18px 0 15px!important}
+.search-box input,.toolbar input{
+ background:#1b1714!important;color:#fff5e8!important;border:1px solid #49382b!important;
+ border-radius:14px!important;box-shadow:inset 0 1px 4px #0005,0 4px 16px #0003!important
+}
+.search-box input::placeholder{color:#a99a8a!important}
+.search-box #clearSearch{background:#38291e!important;color:#ffd18a!important;border:1px solid #604326!important}
+.cats{background:transparent!important}
+.cats button{
+ background:linear-gradient(180deg,#29211b,#1b1714)!important;color:#e9d8c5!important;
+ border:1px solid #49382b!important;border-radius:13px!important;
+ box-shadow:0 4px 13px #0004!important
+}
+.cats button.active{
+ background:linear-gradient(130deg,#ffbd4d,#ed7515)!important;color:#261407!important;
+ border-color:#ffd17b!important;box-shadow:0 5px 16px #d76b1835!important
+}
+.section-title h2{color:#fff4e6!important}
+.section-title .pill,.pill{
+ background:#382619!important;color:#ffc36b!important;border:1px solid #70451f!important
+}
+.grid{background:transparent!important}
+.product{
+ background:linear-gradient(155deg,#26201b,#191512 78%)!important;
+ border:1px solid #49382b!important;border-radius:17px!important;
+ box-shadow:0 7px 22px #0005!important;overflow:hidden
+}
+.product .photo{background:linear-gradient(140deg,#3b281a,#17110d)!important}
+.product .pbody h3{color:#fff3e4!important}
+.product .desc{color:#bfae9d!important}
+.product .price{color:#ffc15b!important}
+.product .pill{background:#382619!important;color:#ffc779!important}
+.product .pbody button,.dialog .actions button:not(.secondary),#admin button:not(.secondary):not(.danger){
+ background:linear-gradient(110deg,#ffb63c,#ed6810)!important;color:#261407!important;
+ border:1px solid #ffc66c!important;box-shadow:0 3px 11px #0004!important
+}
+button.secondary{background:#30251d!important;color:#f6e5d1!important;border:1px solid #604936!important}
+.foot{border-color:#3c2d22!important;color:#aa9a89!important}
+.foot a{color:#ffc16a!important}
+.cart-fab{background:linear-gradient(145deg,#ffd16b,#f28a19)!important;color:#291707!important;border:3px solid #ffbd4d!important;box-shadow:0 8px 30px #000b!important}
+.cart-count{background:#2aa864!important;color:#fff!important}
+.dialog,.admin-panel,.side{
+ background:linear-gradient(155deg,#241d18,#181310)!important;color:#fff3e4!important;
+ border:1px solid #503c2b!important;box-shadow:0 20px 65px #000b!important
+}
+.dialog h2,.admin-panel h2,.admin-panel h3{color:#fff0dd!important}
+.dialog label,.admin label{color:#cbb9a5!important}
+.dialog input,.dialog select,.dialog textarea,.admin input,.admin select,.admin textarea{
+ background:#120e0b!important;color:#fff3e4!important;border:1px solid #594332!important
+}
+.checks label{background:#30251d!important;color:#f5e4d1!important}
+.admin-list{background:#1c1713!important;color:#f6e7d7!important}
+.admin-list th{background:#39291d!important;color:#ffcc79!important}
+.admin-list td,.admin-list th{border-color:#49382b!important}
+.side button{background:#30241b!important;color:#f4e3d0!important;border:1px solid #4a3829!important}
+.side button.active,.side button[aria-current="page"]{background:linear-gradient(110deg,#f8a52d,#e96a12)!important;color:#281607!important}
+.toast{background:#f3b54c!important;color:#241508!important}
+@media(max-width:650px){
+ #store{padding-top:15px!important}
+ .toolbar{margin:14px 0 12px!important}
+ .cats{gap:7px!important}
+ .cats button{min-height:42px!important;font-size:12px!important}
+ .product{box-shadow:0 5px 16px #0005!important}
+}
+
 </style></head>
 <body>
 <header class="hero"><div class="wrap">
