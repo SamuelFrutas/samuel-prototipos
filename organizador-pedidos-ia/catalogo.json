@@ -1,0 +1,719 @@
+{
+  "fonte": "Firestore / samuel-frutas / produtos",
+  "atualizadoEm": "2026-12-07T10:51:39.880264+00:00",
+  "totalProdutos": 84,
+  "totalAtivos": 80,
+  "produtos": [
+    {
+      "nome": "Abacate",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "UN"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Abacaxi",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "UN"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Ameixa",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "UN",
+        "LOTE C/10"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Banana d'água",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "UN",
+        "DZ"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Banana Prata",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "UN",
+        "DZ"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Caju",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "BDJ"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Cereja",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "BDJ"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Goiaba vermelha",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "UN",
+        "LOTE C/3"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Kiwi",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Laranja pera",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "UN",
+        "DZ"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Limão",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "UN",
+        "LOTE C/8"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Maçã",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "UN",
+        "LOTE C/5"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Mamão Papaya",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "UN",
+        "LOTE C/3"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Manga Palmer",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "UN",
+        "LOTE C/3"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Maracujá",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Melancia",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "1/4",
+        "1/8"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Melão",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "UN",
+        "METADE"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Mexeriquinha",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "UN",
+        "LOTE C/6"
+      ],
+      "ativo": false
+    },
+    {
+      "nome": "Mirtilo",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "BDJ"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Morango",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "BDJ"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Pera macia",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "UN",
+        "LOTE C/3"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Pêssego",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "UN",
+        "LOTE C/5"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Pêssego",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "UN",
+        "LOTE C/5"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Pytaya",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "UN"
+      ],
+      "ativo": false
+    },
+    {
+      "nome": "Tâmara",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "BDJ"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Tangerina Pokan",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "UN",
+        "LOTE C/5"
+      ],
+      "ativo": false
+    },
+    {
+      "nome": "Uva preta",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "BDJ"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Uva verde",
+      "categoria": "FRUTAS",
+      "unidades": [
+        "BDJ"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Abóbora japonesa",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Abobrinha",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Aipim",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Alho",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Batata baroa",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Batata doce",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Batata inglesa",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Berinjela",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Beterraba",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Cebola",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Cebola roxa",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Cenoura",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Chuchu",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Gengibre",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Inhame",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Jiló",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Pepino",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Pimentão amarelo",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Pimentão verde",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Pimentão vermelho",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Quiabo",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Repolho roxo",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Repolho Verde",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Tomate cereja",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "BDJ"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Tomate italiano",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Tomate salada",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Vagem macarrão",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "BDJ"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Vagem manteiga",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "BDJ"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Água de coco 500 ml",
+      "categoria": "OUTROS",
+      "unidades": [
+        "UN"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Mel",
+      "categoria": "OUTROS",
+      "unidades": [
+        "UN"
+      ],
+      "ativo": false
+    },
+    {
+      "nome": "Ovos caipira",
+      "categoria": "OUTROS",
+      "unidades": [
+        "DZ"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Acelga",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "UN"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Agrião",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "MAÇO"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Aipo",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "UN"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Alecrim",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "MAÇO"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Alface americana",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "UN"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Alface crespa",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "UN"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Alface lisa",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "UN"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Alface roxa",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "UN"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Alho-poró",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "UN"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Bertalha",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "MAÇO"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Brócolis americano",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "UN"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Brócolis comun",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "UN"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Cebolinha",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "MAÇO"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Cheiro Verde",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "MAÇO"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Chicória",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "UN"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Coentro",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "MAÇO"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Couve",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "MAÇO"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Couve-flor",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "UN"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Espinafre",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "MAÇO"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Hortelã",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "MAÇO"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Manjericão",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "MAÇO"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Rabanete",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "MAÇO"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Rúcula",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "MAÇO"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Salsa",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "MAÇO"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Tomilho",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "MAÇO"
+      ],
+      "ativo": true
+    }
+  ]
+}
