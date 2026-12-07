@@ -549,7 +549,11 @@ MENSAGENS DO CLIENTE:
             val remoteRules = downloadPublicText("https://samuelfrutas.github.io/samuel-prototipos/organizador-pedidos-ia/prompt-organizador.txt")
             val remoteCatalog = downloadPublicText("https://samuelfrutas.github.io/samuel-prototipos/organizador-pedidos-ia/catalogo.json")
             val rulesToUse = remoteRules?.takeIf { it.isNotBlank() } ?: template
-            val customAddition = if (template != DEFAULT_PROMPT && template.isNotBlank()) {
+            val isSavedCopyOfOfficialPrompt =
+                template.startsWith("ORGANIZADOR DE PEDIDOS — HORTIFRUTI SABOR REAL") &&
+                template.contains("PRECEDÊNCIA DAS INFORMAÇÕES") &&
+                template.contains("REGRA ABSOLUTA SOBRE QUANTIDADES")
+            val customAddition = if (template != DEFAULT_PROMPT && !isSavedCopyOfOfficialPrompt && template.isNotBlank()) {
                 "\n\nINSTRUÇÕES PERSONALIZADAS SALVAS NO APLICATIVO (aplicar sem contrariar as regras oficiais acima):\n$template"
             } else ""
             val catalogContext = if (!remoteCatalog.isNullOrBlank()) {
