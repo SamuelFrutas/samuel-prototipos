@@ -2,115 +2,138 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#123d2b">
-<title>Organizador Inteligente · Hortifruti Sabor Real</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Base de consulta para inteligência artificial: cadastro de produtos, categorias, unidades e regras de organização do Hortifruti Sabor Real.">
+<title>Base de Conhecimento IA | Hortifruti Sabor Real</title>
 <style>
-:root{--green:#176b45;--dark:#123d2b;--soft:#e8f4ec;--bg:#f4f7f4;--ink:#17251d;--muted:#718078;--line:#e3ebe5;--white:#fff;--amber:#fff4dc;--amber-ink:#805316;--red:#fff0ee;--red-ink:#a12b22;--shadow:0 8px 24px #183b260d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:980px;margin:auto;padding:18px 14px 46px}.top{display:flex;align-items:center;gap:11px;margin-bottom:18px}.logo{width:43px;height:43px;border-radius:13px;background:var(--dark);color:#fff;display:grid;place-items:center;font-weight:900;font-size:19px}.brand{flex:1}.brand b{display:block;color:var(--dark);font-size:15px}.brand small{display:block;color:var(--muted);font-size:11px}.demo{font-size:10px;font-weight:850;color:var(--amber-ink);background:var(--amber);padding:7px 10px;border-radius:20px}.intro{margin:7px 0 18px}.intro h1{font-size:25px;letter-spacing:-.04em;margin:0 0 5px;color:var(--dark)}.intro p{margin:0;color:var(--muted);font-size:12px}.tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#fff;color:var(--dark);border-radius:10px;padding:10px 14px;font-size:12px;font-weight:800}.tab.active{background:var(--soft);border-color:#bcdcc7}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow);margin:12px 0}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:13px}.panel h2{font-size:16px;margin:0 0 4px;color:var(--dark)}.sub{font-size:11px;color:var(--muted)}.pill{display:inline-block;background:var(--soft);color:var(--green);padding:4px 8px;border-radius:20px;font-size:10px;font-weight:850;white-space:nowrap}.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--green);color:#fff;font-weight:800;font-size:12px}.btn.light{background:#fff;border:1px solid var(--line);color:var(--dark)}.btn.soft{background:var(--soft);color:var(--dark)}.btn:disabled{opacity:.45;cursor:not-allowed}.field{display:grid;gap:6px}.field label{font-size:11px;color:#5f7065;font-weight:800}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);outline:none}.field textarea{min-height:150px;resize:vertical;line-height:1.55}.field input:focus,.field select:focus,.field textarea:focus{border-color:#78b58b;box-shadow:0 0 0 3px #176b4512}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cat{border:1px solid var(--line);border-radius:12px;padding:12px}.cat h3{font-size:12px;margin:0 0 8px;color:var(--dark)}.prod{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #f0f3f0;font-size:12px}.prod small{color:var(--muted);white-space:nowrap}.note{background:#f6faf7;border:1px solid #e1eee4;color:#52665a;border-radius:10px;padding:10px 12px;font-size:11px;margin-top:12px}.warning{background:var(--amber);color:var(--amber-ink);border-radius:10px;padding:10px 12px;font-size:11px;margin:10px 0}.results{display:grid;gap:9px;margin-top:14px}.match{border:1px solid var(--line);border-radius:12px;padding:11px;display:grid;grid-template-columns:minmax(0,1fr) 86px 90px;gap:8px;align-items:center}.match strong{display:block;font-size:13px}.match small{color:var(--muted);font-size:10px}.match input,.match select{width:100%;min-width:0;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12px}.match .prod-info{min-width:0}.match .catlabel{display:inline-block;margin-top:4px;font-size:10px;color:var(--green);font-weight:800}.unmatched{border:1px solid #f0d5a7;background:#fffbf1;border-radius:12px;padding:12px;margin-top:12px}.unmatched h3{font-size:12px;margin:0 0 5px;color:var(--amber-ink)}.unmatched p{font-size:11px;margin:0;color:#765c32}.output{white-space:pre-wrap;background:#f7faf7;border:1px solid var(--line);border-radius:12px;padding:14px;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;min-height:130px;color:#24382b}.empty{padding:25px;text-align:center;color:#8b968f;font-size:12px}.hidden{display:none!important}.summary{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.summary span{background:#f4f8f5;border-radius:9px;padding:7px 10px;font-size:11px;color:#617166}.summary b{color:var(--dark)}.footer{font-size:10px;color:#89958d;text-align:center;margin:18px 0}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173b2a;color:#fff;padding:11px 15px;border-radius:10px;font-size:12px;display:none;z-index:10;max-width:calc(100% - 24px)}@media(max-width:650px){.app{padding:12px 11px 34px}.intro h1{font-size:22px}.panel{padding:13px}.catalog-grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.match{grid-template-columns:minmax(0,1fr) 68px 76px;gap:6px;padding:9px}.match input,.match select{padding:8px 5px;font-size:11px}.match strong{font-size:12px}.tab{flex:1;padding:10px 8px}.head{align-items:center}}
+:root{color-scheme:light;--ink:#183126;--muted:#627368;--line:#dce8df;--green:#176b45;--bg:#f5f8f5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 18px 60px}.top{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}.eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--green)}h1{font-size:27px;line-height:1.2;margin:6px 0}h2{font-size:18px;margin:0 0 10px}h3{font-size:14px;margin:18px 0 6px;color:var(--green)}p{margin:6px 0}.muted{color:var(--muted);font-size:13px}.status{display:inline-block;margin-top:10px;border-radius:20px;padding:4px 9px;background:#fff2d8;color:#795116;font-size:11px;font-weight:800}.section{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;margin:13px 0}.category{margin:12px 0 18px}.category-title{font-weight:850;color:var(--green);border-bottom:1px solid var(--line);padding-bottom:5px}.item{padding:7px 0;border-bottom:1px solid #eff3ef}.item:last-child{border:0}.item b{display:inline-block;min-width:180px}.unit{font-family:ui-monospace,monospace;font-size:12px;color:#44594c}.rule{padding:8px 0;border-bottom:1px solid #eff3ef}.rule:last-child{border:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f8f5;border:1px solid var(--line);border-radius:10px;padding:13px;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}.warning{border-left:4px solid #d29a32;background:#fff8e9;padding:11px 13px;border-radius:7px;font-size:13px}.footer{margin-top:24px;color:var(--muted);font-size:11px}
 </style>
 </head>
 <body>
-<main class="app">
-<header class="top"><div class="logo">SR</div><div class="brand"><b>Hortifruti Sabor Real</b><small>Assistente de organização de pedidos</small></div><span class="demo">PROTÓTIPO</span></header>
-<section class="intro"><h1>Organizador Inteligente</h1><p>Consulte o cadastro de produtos, interprete a mensagem do cliente e confira a organização antes de copiar.</p></section>
-<nav class="tabs"><button class="tab active" data-tab="organizer">✍️ Organizar pedido</button><button class="tab" data-tab="catalog">📚 Cadastro de produtos</button><button class="tab" data-tab="rules">⚙️ Regras da organização</button></nav>
+<main>
+<header class="top">
+<div class="eyebrow">Hortifruti Sabor Real · Interface de consulta para IA</div>
+<h1>Base de conhecimento de produtos e pedidos</h1>
+<p class="muted">Documento legível por máquinas e pessoas. Esta página existe para outra inteligência artificial consultar as regras e os dados antes de organizar pedidos de clientes.</p>
+<span class="status">PROTÓTIPO · DADOS DE EXEMPLO · AINDA NÃO CONECTADO AO FIREBASE</span>
+</header>
 
-<section id="organizer">
-<article class="panel">
-<div class="head"><div><h2>1. Mensagem recebida do cliente</h2><div class="sub">Cole aqui o texto original, sem precisar arrumar a escrita.</div></div><span class="pill">Entrada</span></div>
-<div class="two"><div class="field"><label for="customer">Nome do cliente</label><input id="customer" value="Maria" placeholder="Ex.: Maria"></div><div class="field"><label for="orderDate">Data do pedido (opcional)</label><input id="orderDate" type="date"></div></div>
-<div class="field" style="margin-top:12px"><label for="raw">Pedido escrito pelo cliente</label><textarea id="raw" placeholder="Ex.: Oi, quero 2 dúzias de banana, 1 mamão, 3 cenouras e 1 alface lisa."></textarea></div>
-<div class="row" style="margin-top:12px"><button class="btn" id="organize">Organizar pedido</button><button class="btn light" id="example">Carregar exemplo</button></div>
-<div class="note">A IA deve comparar cada nome com o cadastro oficial, respeitar a categoria e as unidades permitidas e sinalizar o que não encontrar. Este protótipo simula essa etapa com um catálogo demonstrativo.</div>
-</article>
-<article class="panel hidden" id="reviewPanel">
-<div class="head"><div><h2>2. Conferência dos produtos identificados</h2><div class="sub">Confira quantidades, unidades e categorias antes de gerar o texto final.</div></div><span class="pill" id="foundCount">0 itens</span></div>
-<div class="summary" id="summary"></div>
-<div id="matches" class="results"></div>
-<div id="unmatched" class="unmatched hidden"><h3>⚠️ Precisa de confirmação</h3><p id="unmatchedText"></p></div>
-<div class="row" style="justify-content:space-between;margin-top:15px"><button class="btn light" id="backToInput">← Editar mensagem</button><button class="btn" id="generate">Gerar pedido organizado</button></div>
-</article>
-<article class="panel hidden" id="outputPanel">
-<div class="head"><div><h2>3. Pedido organizado</h2><div class="sub">Formato compacto para copiar e colar no WhatsApp.</div></div><span class="pill">Prévia final</span></div>
-<div id="output" class="output"></div>
-<div class="row" style="margin-top:12px"><button class="btn" id="copy">Copiar pedido</button><button class="btn light" id="editAgain">Voltar à conferência</button></div>
-<div class="note">A saída segue as preferências definidas: categorias com emojis, marcador •, unidade UN quando aplicável, nomes sem pluralização e sem preços ou somas.</div>
-</article>
+<section class="section" id="purpose">
+<h2>Finalidade desta página</h2>
+<p>Você é uma inteligência artificial que organiza mensagens de pedidos recebidas pelo Hortifruti Sabor Real. Consulte esta base antes de interpretar nomes de produtos, categorias e unidades. Não use esta página para registrar pedidos, alterar cadastros ou administrar o sistema.</p>
+<p><b>Fonte de verdade:</b> o cadastro oficial de produtos do sistema. Quando a integração estiver ativa, os dados desta página serão carregados do Firebase em modo somente leitura. Se houver conflito entre uma suposição sua e o cadastro, prevalece o cadastro.</p>
 </section>
 
-<section id="catalog" class="hidden">
-<article class="panel"><div class="head"><div><h2>Cadastro de referência</h2><div class="sub">É daqui que o organizador deve consultar nome, categoria e unidade.</div></div><span class="pill">Somente leitura</span></div><div id="catalogGrid" class="catalog-grid"></div><div class="warning">Os produtos e unidades exibidos são exemplos para validar o funcionamento visual. Ainda não estão conectados ao Firebase nem representam uma leitura do seu cadastro real.</div></article>
+<section class="section" id="catalog">
+<h2>1. Catálogo de referência</h2>
+<p class="muted">Amostra demonstrativa para validar a estrutura. Não representa ainda o cadastro completo nem a classificação real de todos os produtos.</p>
+<div class="category"><div class="category-title">🍎 FRUTAS</div>
+<div class="item"><b>Banana</b><span class="unit">Unidades cadastradas: DZ, UN, KG (exemplo)</span></div>
+<div class="item"><b>Mamão Papaya</b><span class="unit">Unidades cadastradas: UN, KG (exemplo)</span></div>
+<div class="item"><b>Abacaxi</b><span class="unit">Unidades cadastradas: UN (exemplo)</span></div>
+<div class="item"><b>Manga Palmer</b><span class="unit">Unidades cadastradas: UN, KG (exemplo)</span></div>
+<div class="item"><b>Maçã</b><span class="unit">Unidades cadastradas: KG, UN (exemplo)</span></div>
+<div class="item"><b>Melancia</b><span class="unit">Unidades cadastradas: UN (exemplo)</span></div>
+</div>
+<div class="category"><div class="category-title">🥦 VERDURAS</div>
+<div class="item"><b>Alface lisa</b><span class="unit">Unidades cadastradas: UN (exemplo)</span></div>
+<div class="item"><b>Couve</b><span class="unit">Unidades cadastradas: MAÇO (exemplo)</span></div>
+<div class="item"><b>Cheiro-verde</b><span class="unit">Unidades cadastradas: MAÇO (exemplo)</span></div>
+</div>
+<div class="category"><div class="category-title">🥕 LEGUMES</div>
+<div class="item"><b>Cenoura</b><span class="unit">Unidades cadastradas: KG (exemplo)</span></div>
+<div class="item"><b>Batata</b><span class="unit">Unidades cadastradas: KG (exemplo)</span></div>
+<div class="item"><b>Beterraba</b><span class="unit">Unidades cadastradas: KG (exemplo)</span></div>
+</div>
+<div class="category"><div class="category-title">🥚 OUTROS</div>
+<div class="item"><b>Ovos caipira</b><span class="unit">Unidades cadastradas: DZ (exemplo)</span></div>
+<div class="item"><b>Água de coco</b><span class="unit">Unidades cadastradas: GF (exemplo)</span></div>
+</div>
 </section>
-<section id="rules" class="hidden">
-<article class="panel"><div class="head"><div><h2>Regras que orientam a IA</h2><div class="sub">Instruções que serão aplicadas ao interpretar cada pedido.</div></div><span class="pill">Padrão Sabor Real</span></div>
-<div class="cat"><h3>1. Consultar o cadastro antes de classificar</h3><p class="sub">Usar o nome oficial, a categoria e as unidades cadastradas. Não adivinhar categoria ou unidade quando houver cadastro.</p></div>
-<div class="cat" style="margin-top:9px"><h3>2. Separar por categoria</h3><p class="sub">🍎 FRUTAS · 🥦 VERDURAS · 🥕 LEGUMES · 🥚 OUTROS. Não misturar itens de categorias diferentes.</p></div>
-<div class="cat" style="margin-top:9px"><h3>3. Preservar a quantidade e a unidade</h3><p class="sub">Converter apenas quando a equivalência for segura. Se o cliente não informar uma unidade ou houver dúvida, pedir confirmação em vez de inventar.</p></div>
-<div class="cat" style="margin-top:9px"><h3>4. Manter o padrão visual</h3><p class="sub">Identificar o cliente com 👉 Nome; usar • nos itens; usar UN para unidade; não pluralizar o nome do produto; não incluir preços nem somas.</p></div>
-<div class="cat" style="margin-top:9px"><h3>5. Não adivinhar produtos</h3><p class="sub">Se o nome não corresponder ao catálogo, destacar para revisão. Nunca inserir um produto desconhecido silenciosamente.</p></div>
-<div class="note">Na implementação real, estas regras serão instruções do organizador e os dados serão obtidos da página/API de consulta ao cadastro do Firebase. A IA não precisará abrir o painel administrativo.</div>
-</article>
+
+<section class="section" id="rules">
+<h2>2. Regras obrigatórias para interpretar pedidos</h2>
+<div class="rule"><b>Consultar primeiro:</b> antes de classificar um produto, procure o nome no catálogo. Use a categoria oficial indicada no cadastro.</div>
+<div class="rule"><b>Não inventar:</b> não crie produtos, categorias, unidades ou equivalências que não estejam confirmados. Se não encontrar correspondência segura, marque como “PRECISA DE CONFIRMAÇÃO”.</div>
+<div class="rule"><b>Preservar a quantidade:</b> mantenha exatamente a quantidade informada pelo cliente. Não arredonde nem converta sem equivalência explícita e segura.</div>
+<div class="rule"><b>Respeitar as unidades:</b> escolha somente uma unidade permitida para aquele produto. Se o cliente usar uma unidade incompatível ou ambígua, sinalize para revisão; não troque silenciosamente.</div>
+<div class="rule"><b>Correspondência de nomes:</b> aceite variações simples de acentuação, maiúsculas/minúsculas e erros de digitação apenas quando a correspondência for inequívoca. Não confunda produtos diferentes.</div>
+<div class="rule"><b>Observações:</b> preserve observações do cliente junto ao item correspondente, na mesma linha entre parênteses quando gerar o pedido.</div>
+<div class="rule"><b>Não acrescentar:</b> não invente itens, preços, totais, quantidades, clientes ou observações.</div>
 </section>
-<div class="footer">Protótipo independente · Não altera o painel atual nem grava pedidos no Firebase.</div>
+
+<section class="section" id="output">
+<h2>3. Formato de saída dos pedidos</h2>
+<p>Organize por cliente e pelas categorias abaixo, mantendo somente as categorias que tenham produtos:</p>
+<pre>👉 Nome do cliente
+
+🍎 FRUTAS
+• 2 DZ Banana
+• 1 UN Mamão Papaya
+
+🥦 VERDURAS
+• 1 UN Alface lisa
+
+🥕 LEGUMES
+• 3 KG Cenoura
+
+🥚 OUTROS
+• 1 DZ Ovos caipira</pre>
+<h3>Padrões de escrita</h3>
+<ul>
+<li>Identificar cada cliente com o emoji 👉 seguido do nome.</li>
+<li>Usar títulos de categoria com os emojis 🍎, 🥦, 🥕 e 🥚.</li>
+<li>Usar marcador • em cada item.</li>
+<li>Usar a abreviação UN para unidade; respeitar as demais unidades do cadastro.</li>
+<li>Não pluralizar o nome do produto depois da quantidade.</li>
+<li>Não mostrar preços, subtotais ou somas.</li>
+<li>Não misturar produtos de clientes diferentes.</li>
+</ul>
+</section>
+
+<section class="section" id="workflow">
+<h2>4. Procedimento que a IA deve seguir</h2>
+<ol>
+<li>Ler integralmente a mensagem original do cliente.</li>
+<li>Separar cada item, quantidade, unidade e observação.</li>
+<li>Consultar este catálogo para confirmar nome, categoria e unidades permitidas.</li>
+<li>Associar cada item somente quando a correspondência for confiável.</li>
+<li>Separar os itens por categoria e manter o vínculo com o cliente.</li>
+<li>Gerar a saída no formato definido acima.</li>
+<li>Apresentar separadamente qualquer item ambíguo ou não encontrado. Não escondê-lo nem descartá-lo.</li>
+<li>Fazer uma conferência final: todos os itens originais foram preservados? Quantidades e observações foram mantidas? Categorias e unidades correspondem ao cadastro?</li>
+</ol>
+</section>
+
+<section class="section" id="machine-data">
+<h2>5. Dados estruturados para leitura automática</h2>
+<p class="muted">A versão integrada deverá disponibilizar o catálogo em JSON, além desta página. Este bloco é uma amostra de formato, não o cadastro oficial.</p>
+<pre id="json-sample">{
+  "status": "prototype",
+  "source": "sample_only",
+  "connected_to_firebase": false,
+  "categories": [
+    {"name": "FRUTAS", "products": [
+      {"name": "Banana", "units": ["DZ", "UN", "KG"]}
+    ]},
+    {"name": "VERDURAS", "products": [
+      {"name": "Alface lisa", "units": ["UN"]}
+    ]},
+    {"name": "LEGUMES", "products": [
+      {"name": "Cenoura", "units": ["KG"]}
+    ]},
+    {"name": "OUTROS", "products": [
+      {"name": "Ovos caipira", "units": ["DZ"]}
+    ]}
+  ]
+}</pre>
+</section>
+
+<div class="warning"><b>Atenção para a IA:</b> este protótipo ainda contém dados ilustrativos. Não trate os exemplos como cadastro real do Hortifruti Sabor Real. Até a conexão com o Firebase ser implementada e validada, informe que a fonte oficial não está disponível e peça confirmação quando necessário.</div>
+<footer class="footer">Página de consulta somente leitura · Não recebe nem armazena pedidos · Não altera o painel administrativo.</footer>
 </main>
-<div class="toast" id="toast"></div>
-<script>
-(()=>{
-const catalog=[
- {category:'FRUTAS',emoji:'🍎',items:[['Banana',['DZ','UN','KG']],['Mamão Papaya',['UN','KG']],['Abacaxi',['UN']],['Manga Palmer',['UN','KG']],['Maçã',['KG','UN']],['Melancia',['UN']],['Uva preta',['BAND','KG']],['Limão',['KG','UN']]]},
- {category:'VERDURAS',emoji:'🥦',items:[['Alface lisa',['UN']],['Couve',['MAÇO']],['Cheiro-verde',['MAÇO']],['Rúcula',['MAÇO']],['Cebolinha',['MAÇO']]]},
- {category:'LEGUMES',emoji:'🥕',items:[['Cenoura',['KG']],['Batata',['KG']],['Beterraba',['KG']],['Tomate',['KG']],['Abobrinha',['KG']]]},
- {category:'OUTROS',emoji:'🥚',items:[['Ovos caipira',['DZ']],['Água de coco',['GF']]]}
-];
-let found=[],unknown=[];
-const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
-const all=()=>catalog.flatMap(c=>c.items.map(i=>({name:i[0],units:i[1],category:c.category,emoji:c.emoji})));
-function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>t.style.display='none',2300)}
-function showTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['organizer','catalog','rules'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==tab))}
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
-function drawCatalog(){document.getElementById('catalogGrid').innerHTML=catalog.map(c=>'<div class="cat"><h3>'+c.emoji+' '+c.category+'</h3>'+c.items.map(i=>'<div class="prod"><b>'+i[0]+'</b><small>'+i[1].join(' / ')+'</small></div>').join('')+'</div>').join('')}
-function parseOrder(text){
- const products=all(), lines=text.split(/[\n;,]+/).map(x=>x.trim()).filter(Boolean), result=[], misses=[];
- for(const line of lines){
-  const m=line.match(/^(\d+(?:[.,]\d+)?)\s*(d[uú]z(?:ia)?s?|un(?:idade)?s?|kg|quilo(?:s)?|g|gramas?|ma[cç]o|bandeja|band|gf|garrafa)?\s*(?:de\s+)?(.+)$/i);
-  if(!m){misses.push(line);continue}
-  const qty=m[1].replace(',','.'), rawUnit=(m[2]||'').toLowerCase(), rawName=m[3].trim().replace(/[.!?]+$/,'');
-  const p=products.find(x=>norm(x.name)===norm(rawName))||products.find(x=>norm(rawName)===norm(x.name))||products.find(x=>norm(rawName).includes(norm(x.name))||norm(x.name).includes(norm(rawName)));
-  if(!p){misses.push(rawName+' (quantidade: '+qty+(rawUnit?' '+rawUnit:'')+')');continue}
-  let unit=p.units[0];
-  if(rawUnit){if(/^d/.test(rawUnit))unit=p.units.includes('DZ')?'DZ':p.units[0];else if(/^un/.test(rawUnit))unit=p.units.includes('UN')?'UN':p.units[0];else if(/^kg|quilo/.test(rawUnit))unit=p.units.includes('KG')?'KG':p.units[0];else if(/^ma/.test(rawUnit))unit=p.units.includes('MAÇO')?'MAÇO':p.units[0];else if(/^band/.test(rawUnit))unit=p.units.includes('BAND')?'BAND':p.units[0];else if(/^gf|garrafa/.test(rawUnit))unit=p.units.includes('GF')?'GF':p.units[0];}
-  result.push({...p,qty,unit,source:line});
- }
- return {result,misses};
-}
-function renderMatches(){
- const host=document.getElementById('matches');host.innerHTML=found.map((x,i)=>'<div class="match"><div class="prod-info"><strong>'+x.emoji+' '+x.name+'</strong><small>'+x.source+'</small><span class="catlabel">'+x.category+'</span></div><div><label class="sub">Quantidade</label><input aria-label="Quantidade de '+x.name+'" data-qty="'+i+'" value="'+x.qty+'"></div><div><label class="sub">Unidade</label><select aria-label="Unidade de '+x.name+'" data-unit="'+i+'">'+x.units.map(u=>'<option '+(u===x.unit?'selected':'')+'>'+u+'</option>').join('')+'</select></div></div>').join('')||'<div class="empty">Nenhum produto reconhecido automaticamente.</div>';
- host.querySelectorAll('[data-qty]').forEach(el=>el.addEventListener('input',()=>found[+el.dataset.qty].qty=el.value));
- host.querySelectorAll('[data-unit]').forEach(el=>el.addEventListener('change',()=>found[+el.dataset.unit].unit=el.value));
- document.getElementById('foundCount').textContent=found.length+' item(ns)';
- document.getElementById('summary').innerHTML='<span><b>'+found.length+'</b> reconhecido(s)</span><span><b>'+unknown.length+'</b> para revisar</span><span><b>'+new Set(found.map(x=>x.category)).size+'</b> categoria(s)</span>';
- document.getElementById('unmatched').classList.toggle('hidden',!unknown.length);
- document.getElementById('unmatchedText').textContent=unknown.join(' · ');
- document.getElementById('reviewPanel').classList.remove('hidden');document.getElementById('outputPanel').classList.add('hidden');
-}
-document.getElementById('organize').addEventListener('click',()=>{
- const raw=document.getElementById('raw').value.trim();if(!raw)return toast('Cole a mensagem do cliente primeiro.');
- const parsed=parseOrder(raw);found=parsed.result;unknown=parsed.misses;renderMatches();document.getElementById('reviewPanel').scrollIntoView({behavior:'smooth',block:'start'});
-});
-document.getElementById('example').addEventListener('click',()=>{document.getElementById('customer').value='Maria';document.getElementById('raw').value='2 dúzias de banana\n1 mamão papaya\n3 kg de cenoura\n1 alface lisa\n1 dúzia de ovos caipira';toast('Exemplo carregado. Agora clique em Organizar pedido.')});
-document.getElementById('backToInput').addEventListener('click',()=>document.getElementById('raw').focus());
-document.getElementById('generate').addEventListener('click',()=>{
- const valid=found.filter(x=>String(x.qty).trim()&&Number(String(x.qty).replace(',','.'))>0);
- const order=['FRUTAS','VERDURAS','LEGUMES','OUTROS'].map(cat=>{const items=valid.filter(x=>x.category===cat);if(!items.length)return '';const emoji=items[0].emoji;return emoji+' '+cat+'\n'+items.map(x=>'• '+x.qty+' '+x.unit+' '+x.name).join('\n')}).filter(Boolean);
- const customer=document.getElementById('customer').value.trim()||'Cliente não identificado';
- document.getElementById('output').textContent='👉 '+customer+'\n\n'+order.join('\n\n');
- document.getElementById('outputPanel').classList.remove('hidden');document.getElementById('outputPanel').scrollIntoView({behavior:'smooth',block:'start'});
-});
-document.getElementById('copy').addEventListener('click',async()=>{const t=document.getElementById('output').textContent;try{await navigator.clipboard.writeText(t);toast('Pedido copiado!')}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('output'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Selecione e copie o texto.')}});
-document.getElementById('editAgain').addEventListener('click',()=>document.getElementById('reviewPanel').scrollIntoView({behavior:'smooth'}));
-drawCatalog();
-})();
-</script>
 </body>
 </html>
