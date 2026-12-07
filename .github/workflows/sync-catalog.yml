@@ -2,7 +2,7 @@ name: Atualizar catálogo público do Hortifruti
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "0 */12 * * *"
   workflow_dispatch:
   push:
     branches: ["main"]
@@ -25,8 +25,6 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Gerar JSON público a partir do Firestore
-        env:
-          FIREBASE_API_KEY: "AIzaSyBLU3UNXuPGUFrpmV6syI80ynUHppupeNA"
         run: python .github/scripts/sync_catalog.py
 
       - name: Publicar alterações do catálogo
