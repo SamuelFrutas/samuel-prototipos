@@ -70,6 +70,51 @@ body{background:radial-gradient(ellipse at 50% -15%,#382013 0,transparent 42%),v
  .hero{padding:17px 0 20px}.hero h2{font-size:35px;margin:23px 0 9px}.hero p{font-size:14px}.brand h1{font-size:16px}.toolbar{margin:17px 0 12px}.section-title h2{font-size:22px}
  .grid{grid-template-columns:minmax(0,1fr);gap:12px}.product{border-radius:16px;box-shadow:0 5px 15px #0003}.product:hover{transform:none}.photo{height:100%;min-height:138px}.photo:after{display:none}.pbody{padding:11px;gap:6px}.pbody h3{font-size:16px}.desc{font-size:12px;min-height:0}.price{font-size:18px}.pbody button{min-height:43px}
 }
+
+/* Cabeçalho em estilo de campanha — foto gastronômica + contraste para leitura */
+.hero{
+  min-height:410px;
+  padding:24px 0 34px;
+  background-color:#160b06;
+  background-image:
+    linear-gradient(90deg,rgba(12,7,4,.97) 0%,rgba(18,9,4,.88) 38%,rgba(18,9,4,.38) 72%,rgba(18,9,4,.2) 100%),
+    linear-gradient(0deg,rgba(12,7,4,.52),transparent 48%),
+    url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1800&q=85');
+  background-size:cover;
+  background-position:center 54%;
+  border-bottom:1px solid #8a4a20;
+  box-shadow:inset 0 -25px 45px rgba(0,0,0,.22);
+}
+.hero:after{content:none}
+.hero .wrap{min-height:350px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+.hero .top{width:100%}
+.hero .brand{padding:7px 12px 7px 7px;border-radius:18px;background:rgba(15,9,5,.62);backdrop-filter:blur(5px);border:1px solid rgba(255,190,105,.24)}
+.hero .logo{width:58px;height:58px;flex:0 0 58px}
+.hero .brand h1{font-size:clamp(20px,3vw,27px);color:#fff}
+.hero .brand small{color:#ffd59c}
+.hero #adminOpen{background:rgba(20,12,7,.72);border:1px solid rgba(255,209,155,.48);color:#fff}
+.hero h2{max-width:570px;margin:54px 0 12px;font-size:clamp(38px,6vw,64px);line-height:1.02;text-shadow:0 3px 18px #000}
+.hero> .wrap>p{max-width:430px;color:#fff0df;font-size:17px;text-shadow:0 2px 10px #000}
+.hero #storeStatus{margin-top:18px!important;background:rgba(12,34,20,.86)!important;backdrop-filter:blur(4px)}
+.hero .promo{max-width:430px;background:rgba(35,17,7,.86)}
+@media(max-width:650px){
+ .hero{min-height:440px;padding:14px 0 24px;background-image:
+  linear-gradient(180deg,rgba(10,6,4,.82) 0%,rgba(12,7,4,.54) 38%,rgba(12,7,4,.30) 63%,rgba(12,7,4,.88) 100%),
+  url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=82');
+  background-size:cover;background-position:58% center}
+ .hero .wrap{min-height:400px;justify-content:flex-start}
+ .hero .top{align-items:center}
+ .hero .brand{gap:8px;padding:5px 9px 5px 5px;max-width:calc(100% - 104px)}
+ .hero .logo{width:44px;height:44px;flex-basis:44px;border-radius:13px}
+ .hero .brand h1{font-size:15px;line-height:1.15}
+ .hero .brand small{font-size:10px;line-height:1.2}
+ .hero #adminOpen{font-size:11px;padding:9px 10px;min-height:40px}
+ .hero h2{font-size:clamp(35px,10vw,44px);margin:auto 0 8px;max-width:340px}
+ .hero> .wrap>p{font-size:14px;max-width:290px}
+ .hero #storeStatus{margin-top:13px!important;padding:10px 12px!important}
+}
+@media(min-width:900px){.hero{min-height:455px}.hero .wrap{min-height:390px}.hero h2{margin-top:58px}}
+
 </style></head>
 <body>
 <header class="hero"><div class="wrap">
