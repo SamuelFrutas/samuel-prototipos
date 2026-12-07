@@ -271,6 +271,68 @@ body{background:#f7f4f0;color:#241a13}
  .admin-panel .admin-grid{grid-template-columns:1fr}
 }
 
+
+/* Ajuste fino do hero: proporção menor e hierarquia mais limpa */
+.hero{min-height:0!important;padding:15px 0 17px!important;background-position:center 52%!important}
+.hero .wrap{min-height:0!important;max-width:1160px!important;display:flex;flex-direction:column}
+.hero .top{min-height:68px;display:flex;align-items:center;justify-content:space-between}
+.hero .brand{display:flex;align-items:center;gap:10px;padding:5px 11px 5px 5px;background:rgba(18,10,6,.76);border:1px solid rgba(255,195,105,.34);border-radius:15px;backdrop-filter:blur(8px)}
+.hero .logo{width:50px!important;height:50px!important;flex:0 0 50px!important;border:2px solid #ffc15b!important;border-radius:14px!important;display:grid;place-items:center;background:linear-gradient(145deg,#fff1cf,#f5a92f)!important;box-shadow:0 3px 12px #0006!important}
+.hero .logo svg{width:43px!important;height:43px!important}
+.hero .wordmark h1{font-family:Georgia,serif;font-size:26px!important;line-height:1!important;font-style:italic;letter-spacing:-.055em;color:#fff}
+.hero .wordmark small{display:inline-block;margin-top:3px;padding:2px 8px;border-radius:4px;background:#ef7417;color:#211006;font-size:9px!important;font-weight:900;letter-spacing:.16em}
+.hero #adminOpen{padding:9px 13px!important;font-size:12px;border-radius:10px}
+.hero-copy{margin:42px 0 24px!important;max-width:480px}
+.hero-kicker{font-size:10px;letter-spacing:.2em;font-weight:900;color:#ffd07b}
+.hero h2{font-size:clamp(39px,5.2vw,59px)!important;line-height:1.02!important;margin:9px 0 10px!important;max-width:470px}
+.hero .hero-copy p{font-size:15px!important;line-height:1.45;max-width:350px;margin:0 0 16px!important}
+.hero-cta{padding:11px 19px!important;font-size:14px!important;border-radius:11px}
+.hero-shortcuts{margin-top:0!important;padding:12px 0!important;gap:10px!important;max-width:490px}
+.hero-shortcut{min-width:65px!important;font-size:11px!important;gap:5px!important}
+.shortcut-icon{width:42px!important;height:42px!important;border-radius:13px!important}
+.shortcut-icon .icon-svg{width:23px!important;height:23px!important}
+.hero-bottom{gap:9px!important}
+.hero #storeStatus{max-width:235px!important;padding:8px 11px!important;font-size:11px}
+.hero .delivery-note{font-size:11px}
+#store{padding-top:18px}
+@media(min-width:761px){
+ .hero{min-height:0!important}
+ .hero .wrap{min-height:0!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.78fr);grid-template-rows:auto 1fr auto auto;column-gap:25px;align-items:center}
+ .hero .top{grid-column:1/-1;grid-row:1}
+ .hero-copy{grid-column:1;grid-row:2;margin:26px 0 23px!important;align-self:center}
+ .hero-shortcuts{grid-column:1;grid-row:3;margin:0!important;max-width:100%;justify-content:flex-start}
+ .hero-bottom{grid-column:1/-1;grid-row:4}
+ .hero{background-image:linear-gradient(90deg,rgba(10,6,4,.97) 0%,rgba(13,7,4,.9) 34%,rgba(13,7,4,.25) 70%,rgba(13,7,4,.12) 100%),linear-gradient(0deg,rgba(12,6,3,.75),transparent 45%),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1800&q=85')}
+}
+@media(max-width:760px){
+ .hero{padding:10px 0 13px!important;min-height:0!important;background-image:linear-gradient(180deg,rgba(9,5,3,.78) 0%,rgba(10,5,3,.24) 34%,rgba(10,5,3,.36) 56%,rgba(10,5,3,.96) 100%),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=82')!important;background-position:58% center!important}
+ .hero .wrap{min-height:0!important}
+ .hero .top{min-height:54px}
+ .hero .brand{gap:7px;padding:4px 8px 4px 4px;max-width:calc(100% - 104px)}
+ .hero .logo{width:42px!important;height:42px!important;flex-basis:42px!important;border-radius:12px!important}
+ .hero .logo svg{width:36px!important;height:36px!important}
+ .hero .wordmark h1{font-size:21px!important}
+ .hero .wordmark small{font-size:8px!important}
+ .hero #adminOpen{font-size:10px;padding:8px 9px!important;white-space:nowrap}
+ .hero-copy{margin:105px 0 16px!important;max-width:320px}
+ .hero h2{font-size:clamp(35px,9vw,43px)!important;max-width:320px}
+ .hero .hero-copy p{font-size:13px!important;max-width:275px}
+ .hero-cta{padding:10px 16px!important;font-size:13px!important}
+ .hero-shortcuts{width:100%;justify-content:space-between;gap:2px!important;padding:10px 0!important}
+ .hero-shortcut{min-width:0!important;flex:1;font-size:10px!important}
+ .shortcut-icon{width:38px!important;height:38px!important;border-radius:11px!important}
+ .shortcut-icon .icon-svg{width:21px!important;height:21px!important}
+ .hero-bottom{display:flex;align-items:stretch;flex-direction:column;gap:7px!important}
+ .hero #storeStatus{max-width:none!important;width:100%;padding:7px 10px!important}
+ .hero .delivery-note{font-size:10px;padding:2px 3px}
+ #store{padding-top:12px}
+}
+@media(max-width:380px){
+ .hero-copy{margin-top:82px!important}
+ .hero h2{font-size:34px!important}
+ .hero .wordmark h1{font-size:19px!important}
+}
+
 </style></head>
 <body>
 <header class="hero"><div class="wrap">
