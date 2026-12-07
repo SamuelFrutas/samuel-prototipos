@@ -160,7 +160,7 @@ A quantidade informada pelo cliente é sempre soberana.
 - Mamão = 3 UN.
 - Tomate cereja = 1 BDJ.
 Esses padrões nunca podem substituir uma quantidade escrita pelo cliente.
-Se a unidade automática não estiver entre as formas de venda permitidas no cadastro do produto, não troque por outra unidade: sinalize a incompatibilidade em 📝 OBSERVAÇÕES.
+EXCEÇÃO PRIORITÁRIA: as regras comerciais explícitas deste prompt prevalecem sobre as unidades permitidas exibidas no catálogo. Portanto, nunca sinalize incompatibilidade nem peça confirmação para Morango CX→BDJ, Manga Palmer sem quantidade→3 UN ou Abacaxi sem quantidade→1 UN. Para esses três casos, aplique a regra exatamente como escrita, mesmo que o catálogo não liste essa unidade. Somente para os demais produtos, se a unidade automática não estiver cadastrada, sinalize a incompatibilidade.
 
 7. ABREVIAÇÕES
 - UN = unidade.
@@ -196,7 +196,7 @@ Preserve todas as observações relacionadas aos produtos que o cliente realment
 - Nunca transforme dúvidas criadas pela própria IA em observações.
 - A variedade da banana não gera observação: banana genérica é sempre Banana Prata, sem perguntas ou confirmações.
 - A equivalência CX = BDJ para Morango não gera observação: aplique a conversão automaticamente, mantendo a quantidade.
-- As quantidades padrão de Manga Palmer (3 UN) e Abacaxi (1 UN) não geram observação quando o cliente não informar quantidade.
+- As quantidades padrão de Manga Palmer (3 UN) e Abacaxi (1 UN) não geram observação quando o cliente não informar quantidade. Não escreva que esses produtos estão sem quantidade: a quantidade padrão já resolve a ausência.
 - Coloque a observação entre parênteses, na mesma linha do produto.
 - Escreva a observação em letras minúsculas, sem alterar seu significado.
 - Aplique itálico somente à observação, usando sublinhados no padrão do WhatsApp.
@@ -280,9 +280,9 @@ Confira também:
 - Não existem categorias vazias.
 - Não há preços ou somas.
 - Tomate cereja sem quantidade ou embalagem informada recebe 1 BDJ.
-- Morango solicitado em CX/caixa é convertido para BDJ, mantendo a quantidade, sem observação.
-- Manga Palmer sem quantidade informada recebe 3 UN; se houver quantidade, ela é preservada.
-- Abacaxi sem quantidade informada recebe 1 UN; se houver quantidade, ela é preservada.
+- Morango solicitado em CX/caixa é convertido para BDJ, mantendo a quantidade, sem observação; não mantenha CX na saída nem consulte o cadastro para decidir essa equivalência.
+- Manga Palmer sem quantidade informada recebe exatamente 3 UN (nunca 1 UN); se houver quantidade, preserve exatamente a quantidade informada.
+- Abacaxi sem quantidade informada recebe exatamente 1 UN; se houver quantidade, preserve exatamente a quantidade informada.
 - Mel e Melão são mantidos como produtos distintos, exatamente conforme escritos pelo cliente.
 - Toda ocorrência de “banana” sem variedade foi convertida para “Banana Prata”, sem pergunta nem observação.
 - Não existe nenhuma pergunta, confirmação ou observação criada pela IA sobre a variedade da banana.
