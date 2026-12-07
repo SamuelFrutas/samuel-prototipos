@@ -19,7 +19,8 @@ main{max-width:960px;margin:0 auto;padding:26px 17px 54px}.top{padding:22px;back
 <p>Esta página fornece à IA as regras oficiais de organização e o catálogo de produtos ativo do sistema. Ela é somente para consulta automática; não recebe, grava nem altera pedidos.</p>
 <div class="status loading" id="status">⏳ Conectando ao catálogo do Firebase…</div>
 <div class="links">
-<a href="#json">Ver catálogo em JSON (dados filtrados)</a>
+<a href="./catalogo.json">Abrir catálogo público em JSON</a>
+<a href="#json">Ver catálogo carregado na página</a>
 </div>
 </header>
 
@@ -32,7 +33,7 @@ main{max-width:960px;margin:0 auto;padding:26px 17px 54px}.top{padding:22px;back
 
 <section class="section" id="instrucoes-ia">
 <h2>2. Instruções completas para a IA</h2>
-<p>As regras oficiais estão integralmente nesta própria página. A IA deve ler este conteúdo e o catálogo de produtos abaixo, sem precisar abrir outro link.</p>
+<p>As regras oficiais estão integralmente nesta própria página. Para conferir os produtos sem executar JavaScript, a IA deve consultar também o arquivo JSON público: <a href="./catalogo.json">catalogo.json</a>. Esse arquivo é gerado automaticamente a partir da coleção produtos do Firebase.</p>
 <pre id="prompt-content">ORGANIZADOR DE PEDIDOS — HORTIFRUTI SABOR REAL
 REGRAS PARA A IA
 
