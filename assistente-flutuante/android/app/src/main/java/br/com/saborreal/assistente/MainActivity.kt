@@ -453,6 +453,11 @@ MENSAGENS DO CLIENTE:
             getSharedPreferences("sabor_real_assistente", Context.MODE_PRIVATE).edit().putString("custom_prompt", promptEditor.text.toString().trim()).apply()
             Toast.makeText(this, "Prompt salvo.", Toast.LENGTH_SHORT).show()
         })
+        root.addView(button("Usar prompt oficial atualizado") {
+            promptEditor.setText(DEFAULT_PROMPT)
+            getSharedPreferences("sabor_real_assistente", Context.MODE_PRIVATE).edit().putString("custom_prompt", DEFAULT_PROMPT).apply()
+            Toast.makeText(this, "Prompt oficial atualizado e salvo neste celular.", Toast.LENGTH_SHORT).show()
+        })
         root.addView(button("Importar Pedido da área de transferência") { pasteClipboard() })
         if (organizedReplyReady) {
             root.addView(button("Enviar para o Cliente") { sendToCustomer() })
@@ -655,6 +660,11 @@ MENSAGENS DO CLIENTE:
         root.addView(button("Salvar configurações") {
             prefs.edit().putString("custom_prompt", prompt.text.toString()).putString("quick_replies", replies.text.toString()).apply()
             Toast.makeText(this, "Configurações salvas neste celular.", Toast.LENGTH_SHORT).show()
+        })
+        root.addView(button("Restaurar prompt oficial atualizado") {
+            prompt.setText(DEFAULT_PROMPT)
+            prefs.edit().putString("custom_prompt", DEFAULT_PROMPT).apply()
+            Toast.makeText(this, "Prompt oficial atualizado e salvo neste celular.", Toast.LENGTH_SHORT).show()
         })
         root.addView(button("Abrir respostas rápidas") { showQuickReplies() })
         root.addView(button("Voltar") { showHome() })
