@@ -69,25 +69,21 @@ Use exatamente este padrão para os títulos das categorias:
 ┌─── FRUTAS ───┐
 
 • 1 DZ Banana prata
-
 • 2 UN Mamão (maduro)
 
 ┌─── VERDURAS ───┐
 
 • 2 UN Alface
-
 • 1 UN Couve
 
 ┌─── LEGUMES ───┐
 
 • 2 KG Batata inglesa
-
 • 1 KG Cenoura
 
 ┌─── OUTROS ───┐
 
 • 1 DZ Ovos
-
 • 2 UN Água de coco
 
 REGRAS OBRIGATÓRIAS DOS TÍTULOS:
@@ -107,7 +103,7 @@ REGRAS OBRIGATÓRIAS DOS TÍTULOS:
 - Use o marcador • antes de cada produto.
 - Cada produto em sua própria linha.
 - Deixe uma linha em branco entre o cabeçalho da categoria e o primeiro produto.
-- Deixe uma linha em branco entre cada produto.
+- Não deixe linhas em branco entre os produtos. Cada produto deve ficar imediatamente abaixo do anterior, sempre em sua própria linha.
 - Mantenha uma linha em branco antes do próximo cabeçalho de categoria.
 - Não coloque dois produtos na mesma linha.
 - Não use emojis decorativos nos nomes dos produtos.
@@ -275,7 +271,7 @@ Confira também:
 - O cabeçalho aparece somente acima dos produtos, sem borda inferior ou moldura envolvendo os itens.
 - Existe uma linha em branco entre o cabeçalho e o primeiro produto.
 - Cada produto está em sua própria linha.
-- Existe uma linha em branco entre os produtos.
+- Não existe linha em branco entre os produtos; os produtos ficam em linhas consecutivas.
 - As observações estão entre parênteses, em minúsculas e em itálico usando sublinhados.
 - Não existem categorias vazias.
 - Não há preços ou somas.
@@ -545,8 +541,50 @@ MENSAGENS DO CLIENTE:
             Toast.makeText(this, "Importe as mensagens primeiro.", Toast.LENGTH_SHORT).show()
             return
         }
-        val template = getSharedPreferences("sabor_real_assistente", Context.MODE_PRIVATE).getString("custom_prompt", DEFAULT_PROMPT).orEmpty().ifBlank { DEFAULT_PROMPT }
-        showChatGPTScreen(template.replace("{PEDIDO}", raw))
+        val template = getSharedPreferences("sabor_real_assistente", Context.MODE_PRIVATE)
+            .getString("custom_prompt", DEFAULT_PROMPT).orEmpty().ifBlank { DEFAULT_PROMPT }
+
+        Toast.makeText(this, "Atualizando regras e catálogo do site...", Toast.LENGTH_SHORT).show()
+        Thread {
+            val remoteRules = downloadPublicText("https://samuelfrutas.github.io/samuel-prototipos/organizador-pedidos-ia/prompt-organizador.txt")
+            val remoteCatalog = downloadPublicText("https://samuelfrutas.github.io/samuel-prototipos/organizador-pedidos-ia/catalogo.json")
+            val rulesToUse = remoteRules?.takeIf { it.isNotBlank() } ?: template
+            val customAddition = if (template != DEFAULT_PROMPT && template.isNotBlank()) {
+                "\n\nINSTRUÇÕES PERSONALIZADAS SALVAS NO APLICATIVO (aplicar sem contrariar as regras oficiais acima):\n$template"
+            } else ""
+            val catalogContext = if (!remoteCatalog.isNullOrBlank()) {
+                "\n\nCATÁLOGO OFICIAL ATUALIZADO — CONTEÚDO OBTIDO DIRETAMENTE DO SITE:\n$remoteCatalog"
+            } else {
+                "\n\nO aplicativo não conseguiu baixar o catálogo nesta tentativa. Consulte o endereço oficial: https://samuelfrutas.github.io/samuel-prototipos/organizador-pedidos-ia/catalogo.json. Não invente dados do catálogo."
+            }
+            val request = rulesToUse + customAddition + catalogContext +
+                "\n\nMENSAGENS DO CLIENTE:\n" + raw +
+                "\n\nFORMATAÇÃO FINAL OBRIGATÓRIA: cada produto em sua própria linha, um imediatamente abaixo do outro. Use somente uma quebra de linha entre produtos. É PROIBIDO inserir linhas vazias entre os produtos. Mantenha uma linha vazia apenas entre o título da categoria e o primeiro produto e antes do próximo título de categoria."
+            runOnUiThread {
+                if (remoteRules.isNullOrBlank() || remoteCatalog.isNullOrBlank()) {
+                    Toast.makeText(this, "Aviso: não foi possível atualizar todas as informações do site. O ChatGPT receberá as instruções disponíveis.", Toast.LENGTH_LONG).show()
+                } else {
+                    Toast.makeText(this, "Regras e catálogo atualizados. Abrindo ChatGPT...", Toast.LENGTH_SHORT).show()
+                }
+                showChatGPTScreen(request)
+            }
+        }.start()
+    }
+
+    private fun downloadPublicText(address: String): String? {
+        var connection: java.net.HttpURLConnection? = null
+        return try {
+            connection = java.net.URL(address).openConnection() as java.net.HttpURLConnection
+            connection.requestMethod = "GET"
+            connection.connectTimeout = 12000
+            connection.readTimeout = 12000
+            connection.setRequestProperty("User-Agent", "SaborRealAssistente/1.0")
+            connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+        } catch (_: Exception) {
+            null
+        } finally {
+            connection?.disconnect()
+        }
     }
 
     private fun showChatGPTScreen(prompt: String) {
