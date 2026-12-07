@@ -529,6 +529,36 @@ button.secondary{background:#30251d!important;color:#f6e5d1!important;border:1px
  .product{box-shadow:0 5px 16px #0005!important}
 }
 
+
+/* Açaí: seleção visual em cartões, limite evidente e leitura por etapas */
+.acai-builder{margin:17px 0 14px;padding:15px;border:1px solid #59432d;border-radius:18px;background:linear-gradient(155deg,#251c15,#181310);color:#fff3e5}
+.acai-step{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.acai-step>div{display:grid;grid-template-columns:27px 1fr;column-gap:9px;align-items:center}
+.acai-step-number{grid-row:span 2;display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:linear-gradient(145deg,#ffd078,#ed861b);color:#281707;font-size:13px;font-weight:900}
+.acai-step strong{font-size:14px;color:#fff2df;line-height:1.2}
+.acai-step small{grid-column:2;color:#b9a58e;font-size:11px;margin-top:3px}
+.acai-counter{flex:0 0 auto;padding:6px 10px;border:1px solid #805327;border-radius:20px;background:#3b2919;color:#ffd07c;font-size:12px;font-weight:850;font-variant-numeric:tabular-nums}
+.acai-counter.is-full{background:#4a3217;border-color:#e9a13b;color:#ffdf9c}
+.acai-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:17px}
+.acai-choice{position:relative;display:flex!important;align-items:center;gap:9px;min-width:0;min-height:43px;margin:0!important;padding:9px 10px;border:1px solid #514031;border-radius:11px;background:#30251d;color:#f5e6d6!important;font-size:12px!important;font-weight:650;cursor:pointer;transition:background .15s,border-color .15s}
+.acai-choice input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.acai-check{display:grid;place-items:center;flex:0 0 18px;width:18px;height:18px;border:1.5px solid #94775b;border-radius:6px;background:#17120e}
+.acai-choice.selected{border-color:#eaa13b;background:#493019;color:#ffe0aa!important}
+.acai-choice.selected .acai-check{background:#f4a72d;border-color:#f4a72d}
+.acai-choice.selected .acai-check:after{content:'✓';font-size:13px;font-weight:900;color:#281707}
+.acai-choice-name{overflow-wrap:anywhere}
+.acai-fruit-step{margin-top:2px}
+.acai-fruits{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.acai-fruits .acai-choice{justify-content:center;min-height:39px;padding:7px 4px;font-size:11px!important}
+.acai-fruits .acai-check{width:16px;height:16px;flex-basis:16px;border-radius:5px}
+.acai-optional{color:#bca68f;font-size:11px}
+.acai-sauce-step{margin-top:3px}
+.acai-sauce{width:100%;min-height:45px;padding:10px 12px;border:1px solid #60472f;border-radius:11px;background:#17120e;color:#fff1df;font-size:14px}
+@media(max-width:390px){.acai-builder{padding:12px}.acai-options{gap:6px}.acai-choice{padding:8px;font-size:11px!important}.acai-fruits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Clarear a fotografia da capa sem perder o contraste do texto */
+.hero{background-image:linear-gradient(90deg,rgba(12,7,5,.76) 0%,rgba(18,9,5,.48) 43%,rgba(18,9,5,.10) 100%),linear-gradient(0deg,rgba(12,7,5,.46),rgba(12,7,5,.02) 62%),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1800&q=90')!important}
+@media(max-width:760px){.hero{background-image:linear-gradient(180deg,rgba(13,6,3,.44) 0%,rgba(13,6,3,.08) 42%,rgba(13,6,3,.48) 100%),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1100&q=88')!important}}
+
 </style></head>
 <body>
 <header class="hero"><div class="wrap">
@@ -652,7 +682,12 @@ function closeModal(){document.getElementById('modal').classList.add('hidden');u
 document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 function configure(p){
 let extra='';
-if(p.kind==='acai'){let items=['Leite em pó','Paçoca','Amendoim','Disket','Chocobol','Granola','Canudo','Jujuba','Gotas de chocolate'];extra+='<label>Escolha até 5 complementos</label><div class="checks">'+items.map(x=>'<label><input type="checkbox" name="extra" value="'+x+'"> '+x+'</label>').join('')+'</div><label>Frutas</label><div class="checks">'+['Morango','Banana','Manga','Uva'].map(x=>'<label><input type="checkbox" name="fruit" value="'+x+'"> '+x+'</label>').join('')+'</div><label>Calda</label><select id="sauce"><option>Sem calda</option><option>Leite condensado</option><option>Morango</option><option>Chocolate</option><option>Caramelo</option></select>'}
+if(p.kind==='acai'){
+ const items=['Leite em pó','Paçoca','Amendoim','Disket','Chocobol','Granola','Canudo','Jujuba','Gotas de chocolate'];
+ const fruits=['Morango','Banana','Manga','Uva'];
+ const optionCards=(list,name)=>list.map(x=>'<label class="acai-choice"><input type="checkbox" name="'+name+'" value="'+x+'"><span class="acai-check" aria-hidden="true"></span><span class="acai-choice-name">'+x+'</span></label>').join('');
+ extra+='<section class="acai-builder"><div class="acai-step"><div><span class="acai-step-number">1</span><strong>Escolha seus complementos</strong><small>Até 5 opções incluídas</small></div><span class="acai-counter" id="acaiCounter">0/5</span></div><div class="acai-options">'+optionCards(items,'extra')+'</div><div class="acai-step acai-fruit-step"><div><span class="acai-step-number">2</span><strong>Adicione frutas</strong><small>Deixe seu açaí ainda mais gostoso</small></div><span class="acai-optional">Opcional</span></div><div class="acai-options acai-fruits">'+optionCards(fruits,'fruit')+'</div><div class="acai-step acai-sauce-step"><div><span class="acai-step-number">3</span><strong>Escolha a calda</strong><small>Finalize do seu jeito</small></div></div><select id="sauce" class="acai-sauce"><option>Sem calda</option><option>Leite condensado</option><option>Morango</option><option>Chocolate</option><option>Caramelo</option></select></section>';
+}
 if(p.kind==='pizza'){
  const size=p.size||((p.name.match(/\b(Média|Grande|Pequena)\b/i)||[])[1]||'');
  const pizzas=data.products.filter(x=>x.kind==='pizza'&&x.active!==false&&(x.size||((x.name.match(/\b(Média|Grande|Pequena)\b/i)||[])[1]||''))===size);
@@ -664,6 +699,14 @@ const beverageCategory=/bebida/i.test(String(p.category||''))||['drink','beverag
 const notesField=beverageCategory?'':'<div class="item-note-field"><label for="notes">Observação <span>(opcional)</span></label><textarea id="notes" rows="1" placeholder="Ex.: sem cebola, bem passado..."></textarea></div>';
 showModal('<h2>'+esc(p.name)+'</h2><p class="desc">'+esc(p.description||'')+'</p>'+extra+notesField+'<div class="actions"><button class="secondary" id="cancel">Cancelar</button><button id="addConfirm">Adicionar ao pedido • '+money(p.price)+'</button></div>');
 document.getElementById('cancel').onclick=closeModal;
+if(p.kind==='acai'){
+ const counter=document.getElementById('acaiCounter');
+ const extraInputs=[...document.querySelectorAll('input[name="extra"]')];
+ const updateAcai=()=>{const count=extraInputs.filter(x=>x.checked).length;counter.textContent=count+'/5';counter.classList.toggle('is-full',count===5);extraInputs.forEach(x=>x.closest('.acai-choice').classList.toggle('selected',x.checked));document.querySelectorAll('input[name="fruit"]').forEach(x=>x.closest('.acai-choice').classList.toggle('selected',x.checked))};
+ extraInputs.forEach(x=>x.addEventListener('change',()=>{if(extraInputs.filter(y=>y.checked).length>5){x.checked=false;toast('Você pode escolher até 5 complementos');}updateAcai()}));
+ document.querySelectorAll('input[name="fruit"]').forEach(x=>x.addEventListener('change',updateAcai));
+ updateAcai();
+}
 let chosenName=p.name,chosenPrice=Number(p.price),pizzaDetails='';
 if(p.kind==='pizza'){
  const find=id=>data.products.find(x=>x.id===id);
@@ -694,7 +737,7 @@ document.getElementById('addConfirm').onclick=()=>{
  let extras=[...document.querySelectorAll('input[name=extra]:checked')].map(x=>x.value);
  if(extras.length>5){toast('Escolha no máximo 5 complementos');return}
  let fruits=[...document.querySelectorAll('input[name=fruit]:checked')].map(x=>x.value);
- let sauce=document.getElementById('sauce')?.value;let notes=document.getElementById('notes').value;
+ let sauce=document.getElementById('sauce')?.value;let notes=document.getElementById('notes')?.value||'';
  let details=[pizzaDetails,extras.length?'Complementos: '+extras.join(', '):'',fruits.length?'Frutas: '+fruits.join(', '):'',sauce&&sauce!=='Sem calda'?'Calda: '+sauce:'',notes?'Obs.: '+notes:''].filter(Boolean).join(' | ');
  cart.push({id:p.id,name:chosenName,price:chosenPrice,qty:1,details});closeModal();updateCart();toast('Adicionado ao pedido!')
 }}
