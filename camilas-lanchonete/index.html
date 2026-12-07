@@ -35,6 +35,41 @@ button{min-height:44px}
   .toast{width:calc(100% - 30px);text-align:center;bottom:calc(84px + env(safe-area-inset-bottom))}
 }
 @media(max-width:370px){.product{grid-template-columns:92px minmax(0,1fr)}.photo{min-height:124px}.pbody{padding:8px}.brand h1{font-size:15px}.checks{grid-template-columns:1fr}}
+
+
+/* Identidade visual profissional — Camila's Lanchonete */
+:root{--bg:#100b08;--panel:#1d1510;--panel2:#281b13;--orange:#f47b20;--yellow:#ffc65c;--text:#fffaf4;--muted:#c5b4a4;--line:#3d2b20;--green:#27b66a}
+body{background:radial-gradient(ellipse at 50% -15%,#382013 0,transparent 42%),var(--bg);letter-spacing:.01em}
+.wrap{max-width:1180px}
+.hero{position:relative;overflow:hidden;padding:30px 0 30px;background:linear-gradient(115deg,rgba(18,11,7,.98),rgba(63,29,12,.95) 58%,rgba(23,13,8,.98));border-bottom:1px solid #684024}
+.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #f7a34a22;border-radius:50%;right:-100px;top:-180px;box-shadow:0 0 0 35px #f7a34a0b,0 0 0 75px #f7a34a08;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.logo{border-radius:17px;background:linear-gradient(145deg,#fff5e7,#f7d8ad);box-shadow:0 6px 20px #0004}
+.brand h1{font-size:21px;letter-spacing:-.03em}.brand small{display:block;margin-top:3px;letter-spacing:.04em}
+.hero h2{font-size:clamp(34px,6vw,56px);letter-spacing:-.045em;line-height:1.02;margin:34px 0 12px;max-width:650px}
+.hero> .wrap>p,.hero p{font-size:16px;color:#ead4c1;max-width:520px}
+#adminOpen{border-color:#76533a;background:#2b1d14;color:#fff4e8}
+#store{padding-top:8px}
+.toolbar{margin:25px 0 15px;gap:12px}.toolbar input{min-height:50px;padding:13px 17px;border-radius:14px;background:#1b130e;border-color:#4a3324}.toolbar input:focus{outline:2px solid #f47b2066;border-color:var(--orange)}
+.toolbar button{border-radius:14px;padding-inline:20px}
+.cats{gap:9px;padding:5px 0 17px}.cats button{border:1px solid #4a3324;background:#21170f;color:#e9d9ca;border-radius:999px;padding:10px 17px;transition:background .18s,border-color .18s,transform .18s}.cats button.active{background:var(--yellow);border-color:var(--yellow);color:#2a1709;box-shadow:0 4px 14px #ffbd4a25}.cats button:hover{border-color:#d17b37;transform:translateY(-1px)}
+.section-title{margin:18px 0 16px;align-items:end}.section-title h2{font-size:26px;letter-spacing:-.035em}.section-title .pill{background:#332116;color:#eac49a;border:1px solid #5a3b25;padding:6px 11px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:19px;padding-bottom:48px}
+.product{border:1px solid #3b2a20;border-radius:20px;background:linear-gradient(160deg,#211811,#17110d);box-shadow:0 8px 24px #0002;transition:transform .2s,border-color .2s,box-shadow .2s}
+.product:hover{transform:translateY(-4px);border-color:#8c542d;box-shadow:0 14px 32px #0005}
+.photo{height:190px;background:#2a1b12}.photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#120b08a8);pointer-events:none}.photo .product-photo{transition:transform .45s}.product:hover .product-photo{transform:scale(1.045)}
+.pbody{padding:16px;gap:9px}.pbody h3{font-size:19px;line-height:1.25;letter-spacing:-.02em}.desc{font-size:13px;line-height:1.5;color:#c9b8a8;min-height:39px}.price{font-size:21px;color:#ffd078;letter-spacing:-.02em}.pill{background:#392316;color:#f3c18e;border:1px solid #5a3821;font-weight:750;letter-spacing:.035em}
+.pbody button{border-radius:12px;min-height:46px;background:linear-gradient(135deg,#ffb13f,#f47b20);color:#281507;box-shadow:0 5px 14px #f47b2022;transition:filter .18s,transform .18s}.pbody button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+#storeStatus{border-radius:13px!important;border:1px solid #356947!important;background:linear-gradient(100deg,#163322,#17251b)!important;padding:12px 15px!important}#storeStatus strong{font-size:14px;color:#a8f0bd}#storeStatus span{font-size:13px;color:#d2e6d7}
+.promo{border-radius:14px;box-shadow:0 8px 24px #0002}
+.foot{border-top:1px solid #3d2b20;line-height:1.9}.foot small{display:inline-block;max-width:760px;font-size:11px;line-height:1.6;margin-top:8px}.foot a{color:#e7b77e}
+.cart-fab{box-shadow:0 8px 30px #0009,0 0 0 5px #ffc0441c}
+.dialog{box-shadow:0 24px 80px #0009}
+@media(min-width:900px){.hero{padding:34px 0 36px}.hero h2{margin-top:42px}.photo{height:205px}}
+@media(max-width:650px){
+ .hero{padding:17px 0 20px}.hero h2{font-size:35px;margin:23px 0 9px}.hero p{font-size:14px}.brand h1{font-size:16px}.toolbar{margin:17px 0 12px}.section-title h2{font-size:22px}
+ .grid{grid-template-columns:minmax(0,1fr);gap:12px}.product{border-radius:16px;box-shadow:0 5px 15px #0003}.product:hover{transform:none}.photo{height:100%;min-height:138px}.photo:after{display:none}.pbody{padding:11px;gap:6px}.pbody h3{font-size:16px}.desc{font-size:12px;min-height:0}.price{font-size:18px}.pbody button{min-height:43px}
+}
 </style></head>
 <body>
 <header class="hero"><div class="wrap">
