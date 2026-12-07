@@ -2,7 +2,7 @@ name: Atualizar catálogo público do Hortifruti
 
 on:
   schedule:
-    - cron: "0 */12 * * *"
+    - cron: "0 11,17,23 * * *"
   workflow_dispatch:
   push:
     branches: ["main"]
