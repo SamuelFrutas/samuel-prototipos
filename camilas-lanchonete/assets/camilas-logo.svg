@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" role="img" aria-labelledby="title desc">
+<title id="title">Camila's Lanchonete</title><desc id="desc">Marca com hambúrguer artesanal e nome Camila's Lanchonete em tons de dourado, creme e chocolate.</desc>
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe7a1"/><stop offset=".48" stop-color="#ffae25"/><stop offset="1" stop-color="#e85a0b"/></linearGradient>
+ <linearGradient id="bun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd36b"/><stop offset="1" stop-color="#e97812"/></linearGradient>
+ <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#f27612"/><stop offset=".5" stop-color="#ffc14b"/><stop offset="1" stop-color="#e85d0b"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".38"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g filter="url(#shadow)">
+ <path d="M280 8C184 8 105 45 72 112 20 124 12 166 36 205c-4 40 26 65 71 66 45 19 111 20 173 20s128-1 173-20c45-1 75-26 71-66 24-39 16-81-36-93C455 45 376 8 280 8Z" fill="#2a1008" stroke="url(#gold)" stroke-width="9"/>
+ <path d="M93 115c10-52 76-84 187-84s177 32 187 84" fill="none" stroke="#f6a51e" stroke-width="5" opacity=".9"/>
+ <g transform="translate(0 3)">
+  <path d="M198 111c0-43 37-75 82-75s82 32 82 75" fill="#3a1508" stroke="url(#gold)" stroke-width="7"/>
+  <path d="M215 107c3-34 30-56 65-56s62 22 65 56" fill="none" stroke="#fff0c8" stroke-width="6" stroke-linecap="round"/>
+  <path d="M185 126c4-37 37-61 95-61s91 24 95 61H185Z" fill="url(#bun)" stroke="#ffcf6d" stroke-width="4"/>
+  <g fill="#fff0c2"><ellipse cx="235" cy="91" rx="3" ry="5" transform="rotate(-25 235 91)"/><ellipse cx="258" cy="79" rx="3" ry="5"/><ellipse cx="283" cy="76" rx="3" ry="5"/><ellipse cx="308" cy="81" rx="3" ry="5"/><ellipse cx="331" cy="94" rx="3" ry="5" transform="rotate(25 331 94)"/></g>
+  <path d="M181 133q18-16 36 0t36 0 36 0 36 0 36 0 36 0" fill="none" stroke="#83a93c" stroke-width="13" stroke-linecap="round"/>
+  <path d="M188 145h184l-12 20H200Z" fill="#d83b25" stroke="#f27635" stroke-width="3"/>
+  <path d="M185 165q16-12 32 0t32 0 32 0 32 0 32 0 32 0l-9 18H194Z" fill="#ffce42" stroke="#f8a21c" stroke-width="3"/>
+  <path d="M195 185q85-25 170 0l-9 16H204Z" fill="#713019" stroke="#9a4a20" stroke-width="4"/>
+  <path d="M201 203h158q-5 14-18 17H219q-13-3-18-17Z" fill="url(#bun)" stroke="#e58a28" stroke-width="3"/>
+ </g>
+ <text x="280" y="239" text-anchor="middle" font-family="Georgia,serif" font-size="69" font-style="italic" font-weight="bold" fill="#fff2d5" stroke="#421809" stroke-width="7" paint-order="stroke">Camila's</text>
+ <path d="M122 247q158-28 316 0l-10 34H132Z" fill="url(#ribbon)" stroke="#ffce64" stroke-width="4"/>
+ <text x="280" y="272" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="900" letter-spacing="5" fill="#421809">LANCHONETE</text>
+</g></svg>
