@@ -559,6 +559,59 @@ button.secondary{background:#30251d!important;color:#f6e5d1!important;border:1px
 .hero{background-image:linear-gradient(90deg,rgba(12,7,5,.76) 0%,rgba(18,9,5,.48) 43%,rgba(18,9,5,.10) 100%),linear-gradient(0deg,rgba(12,7,5,.46),rgba(12,7,5,.02) 62%),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1800&q=90')!important}
 @media(max-width:760px){.hero{background-image:linear-gradient(180deg,rgba(13,6,3,.44) 0%,rgba(13,6,3,.08) 42%,rgba(13,6,3,.48) 100%),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1100&q=88')!important}}
 
+
+/* Experiência de compra: cartões, carrinho e finalização */
+.product{position:relative;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.product:hover{transform:translateY(-2px);border-color:#87552d;box-shadow:0 12px 28px #0007!important}
+.product .photo{background:#21160f;isolation:isolate}
+.product .photo:after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,#10090555);pointer-events:none}
+.product .pbody{gap:8px;padding:15px}
+.product .pill{font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.product .pbody h3{font-size:18px;line-height:1.2;letter-spacing:-.025em}
+.product .desc{font-size:13px;line-height:1.4;color:#c8b8a8}
+.product .price{font-size:21px;letter-spacing:-.025em}
+.product .pbody button{min-height:46px;border-radius:12px;background:linear-gradient(110deg,#ffc04d,#f07813)!important;color:#241407!important;font-weight:850;box-shadow:0 4px 13px #0005!important}
+.product .pbody button:active{transform:scale(.98)}
+.dialog{border-radius:22px;background:linear-gradient(155deg,#261c15,#17110d)!important}
+.dialog h2{font-size:25px;letter-spacing:-.035em}
+.dialog input:focus,.dialog select:focus,.dialog textarea:focus{outline:2px solid #f3a43c88;border-color:#f3a43c!important}
+.checkout-heading{padding:3px 0 13px}
+.checkout-heading h2{margin:5px 0 3px!important;font-size:25px}
+.checkout-heading p{margin:0;color:#bca995;font-size:13px}
+.checkout-step{font-size:10px;font-weight:900;letter-spacing:.15em;color:#ffc15c}
+.checkout-items{display:grid;gap:9px;margin:2px 0 18px}
+.checkout-item{padding:12px;border:1px solid #4b3828;border-radius:14px;background:linear-gradient(145deg,#302319,#211812)}
+.checkout-item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;color:#fff1df}
+.checkout-item-top b{font-size:14px}
+.checkout-item-top strong{color:#ffc15c;white-space:nowrap}
+.checkout-item-details{margin:5px 0 0;color:#bba995;font-size:12px;line-height:1.4}
+.checkout-item-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.qty-control{display:flex;align-items:center;gap:9px}
+.qty-control button{width:34px;height:34px;min-height:34px;padding:0;border-radius:10px;font-size:18px}
+.qty-control b{min-width:15px;text-align:center;font-variant-numeric:tabular-nums}
+.remove-item{min-height:34px;padding:6px 10px;background:#42231d!important;color:#ffb4a5!important;border:1px solid #754035!important;font-size:12px}
+.checkout-section-label{display:block;margin:17px 0 7px!important;padding-top:13px;border-top:1px solid #49382b;color:#ffc15c!important;font-size:13px!important;font-weight:850;letter-spacing:.02em}
+.checkout-total{display:grid;gap:8px;margin:15px 0;padding:13px;border:1px solid #59412c;border-radius:14px;background:#17110d}
+.checkout-total>div{display:flex;justify-content:space-between;gap:10px;color:#d8c7b5;font-size:13px}
+.checkout-total b{color:#fff2e2}
+.checkout-total .checkout-grand-total{align-items:center;margin-top:4px;padding:12px;border-radius:11px;background:linear-gradient(100deg,#7a3b0d,#d76b0b);color:#fff5e7;font-size:15px}
+.checkout-total .checkout-grand-total strong:last-child{font-size:22px;color:#ffe078;white-space:nowrap}
+.checkout-customer-heading{margin-top:18px;padding-top:16px;border-top:1px solid #49382b}
+#custReference,#orderNotes{min-height:64px;resize:vertical}
+#sendOrder{background:linear-gradient(105deg,#20bd63,#128a48)!important;color:#fff!important;border:1px solid #54d88d!important;box-shadow:0 5px 16px #0005!important}
+#sendOrder:disabled{opacity:.48;filter:saturate(.45)}
+@media(max-width:650px){
+ .product{grid-template-columns:112px minmax(0,1fr);min-height:146px}
+ .product .photo{min-height:146px}
+ .product .pbody{padding:11px;gap:6px}
+ .product .pbody h3{font-size:16px}
+ .product .price{font-size:19px}
+ .checkout-heading h2{font-size:23px}
+ .checkout-item{padding:11px}
+ .checkout-total .checkout-grand-total strong:last-child{font-size:20px}
+}
+@media(max-width:370px){.product{grid-template-columns:96px minmax(0,1fr)}.product .photo{min-height:138px}}
+
 </style></head>
 <body>
 <header class="hero"><div class="wrap">
@@ -746,8 +799,8 @@ document.getElementById('checkout').onclick=()=>{
  const subtotal=cart.reduce((a,x)=>a+x.price*x.qty,0);
  const minimum=Number(data.minOrder||0);
  const areaOptions=data.deliveryAreas.map((a,i)=>"<option value='"+i+"'>"+esc(a.name)+" — "+money(a.fee)+"</option>").join('');
- const itemsHtml=cart.map((x,i)=>"<div style='padding:10px 0;border-bottom:1px solid var(--line)'><b>"+esc(x.name)+"</b><span style='float:right'>"+money(x.price*x.qty)+"</span><div class='desc'>"+esc(x.details)+"</div><div class='row' style='max-width:190px;margin-top:8px'><button class='secondary' data-minus='"+i+"'>−</button><b style='text-align:center'>"+x.qty+"</b><button class='secondary' data-plus='"+i+"'>+</button><button class='danger' data-remove='"+i+"'>Excluir</button></div></div>").join('');
- showModal("<h2>Seu pedido</h2><div>"+itemsHtml+"</div><label>Bairro de entrega</label><select id='custNeighborhood'><option value=''>Selecione seu bairro</option>"+areaOptions+"</select><p id='deliveryNotice' class='desc'>"+(data.deliveryAreas.length?'Selecione o bairro para calcular a taxa de entrega.':'A loja ainda não cadastrou os bairros e taxas de entrega.')+"</p><p>Subtotal: <b>"+money(subtotal)+"</b><br>Entrega: <b id='deliveryValue'>A calcular</b><br><strong style='color:var(--yellow);font-size:20px'>Total: <span id='orderTotal'>A calcular</span></strong></p><label>Seu nome</label><input id='custName' placeholder='Nome completo'><label>Ponto de referência ou explicação de como chegar</label><textarea id='custReference' rows='3' placeholder='Ex.: perto da praça, portão azul, casa ao lado da farmácia...'></textarea><label>Forma de pagamento</label><select id='payment'><option>Pix</option><option>Dinheiro</option><option>Cartão de crédito</option><option>Cartão de débito</option></select><label>Observação geral do pedido (opcional)</label><textarea id='orderNotes' rows='2' placeholder='Ex.: entregar na portaria, avisar quando estiver chegando...'></textarea><label>Troco para (se necessário)</label><input id='change' placeholder='Ex.: R$ 50,00'><div class='actions'><button class='secondary' id='cancel'>Continuar comprando</button><button id='sendOrder' "+(data.deliveryAreas.length?'':'disabled')+">Enviar pelo WhatsApp</button></div>");
+ const itemsHtml=cart.map((x,i)=>"<article class='checkout-item'><div class='checkout-item-top'><b>"+esc(x.name)+"</b><strong>"+money(x.price*x.qty)+"</strong></div>"+(x.details?"<p class='checkout-item-details'>"+esc(x.details)+"</p>":"")+"<div class='checkout-item-controls'><div class='qty-control'><button class='secondary' data-minus='"+i+"' aria-label='Diminuir quantidade'>−</button><b>"+x.qty+"</b><button class='secondary' data-plus='"+i+"' aria-label='Aumentar quantidade'>+</button></div><button class='remove-item' data-remove='"+i+"'>Remover</button></div></article>").join('');
+ showModal("<div class='checkout-heading'><span class='checkout-step'>ETAPA 1 DE 2</span><h2>Seu carrinho</h2><p>Confira os itens e ajuste as quantidades antes de continuar.</p></div><div class='checkout-items'>"+itemsHtml+"</div><label class='checkout-section-label'>Entrega e pagamento</label><label>Bairro de entrega</label><select id='custNeighborhood'><option value=''>Selecione seu bairro</option>"+areaOptions+"</select><p id='deliveryNotice' class='desc'>"+(data.deliveryAreas.length?'Selecione o bairro para calcular a taxa de entrega.':'A loja ainda não cadastrou os bairros e taxas de entrega.')+"</p><div class='checkout-total'><div><span>Subtotal</span><b>"+money(subtotal)+"</b></div><div><span>Taxa de entrega</span><b id='deliveryValue'>A calcular</b></div><div class='checkout-grand-total'><strong>Total do pedido</strong><strong id='orderTotal'>A calcular</strong></div></div><div class='checkout-heading checkout-customer-heading'><span class='checkout-step'>ETAPA 2 DE 2</span><h2>Seus dados</h2><p>Preencha os dados para receber seu pedido.</p></div><label>Seu nome</label><input id='custName' placeholder='Nome completo'><label>Ponto de referência ou explicação de como chegar</label><textarea id='custReference' rows='3' placeholder='Ex.: perto da praça, portão azul, casa ao lado da farmácia...'></textarea><label>Forma de pagamento</label><select id='payment'><option>Pix</option><option>Dinheiro</option><option>Cartão de crédito</option><option>Cartão de débito</option></select><label>Observação geral do pedido (opcional)</label><textarea id='orderNotes' rows='2' placeholder='Ex.: entregar na portaria, avisar quando estiver chegando...'></textarea><label>Troco para (se necessário)</label><input id='change' placeholder='Ex.: R$ 50,00'><div class='actions'><button class='secondary' id='cancel'>Continuar comprando</button><button id='sendOrder' "+(data.deliveryAreas.length?'':'disabled')+">Enviar pedido pelo WhatsApp</button></div>");
  const areaSelect=document.getElementById('custNeighborhood');
  if(minimum>0&&subtotal<minimum){const notice=document.createElement('p');notice.className='desc';notice.style.color='var(--yellow)';notice.textContent='Pedido mínimo: '+money(minimum)+'. Adicione mais '+money(minimum-subtotal)+' em produtos para continuar.';document.getElementById('deliveryNotice').after(notice);}
  const sendButton=document.getElementById('sendOrder');if(!data.open){sendButton.disabled=true;document.getElementById('deliveryNotice').textContent='A loja está fechada e não está recebendo pedidos no momento.';}
