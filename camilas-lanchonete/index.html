@@ -106,10 +106,16 @@ if(p.kind==='pizza'){
   document.getElementById('wholeFlavor').classList.toggle('hidden',half);
   document.getElementById('halfFlavors').classList.toggle('hidden',!half);
   let a,b;
-  if(half){a=find(document.getElementById('halfOne').value);b=find(document.getElementById('halfTwo').value);chosenPrice=Math.max(Number(a.price),Number(b.price));chosenName='Pizza '+size+' — Meia '+flavor(a)+' / Meia '+flavor(b);pizzaDetails='Formato: meia a meia | 1ª metade: '+flavor(a)+' | 2ª metade: '+flavor(b)}
-  else{a=find(document.getElementById('wholeChoice').value);chosenPrice=Number(a.price);chosenName=a.name;pizzaDetails='Sabor: '+flavor(a)}
+  const addButton=document.getElementById('addConfirm');
+  if(half){
+   a=find(document.getElementById('halfOne').value);b=find(document.getElementById('halfTwo').value);
+   if(!a||!b){addButton.disabled=true;document.getElementById('pizzaPrice').textContent='Selecione os dois sabores';return}
+   if(a.id===b.id){addButton.disabled=true;document.getElementById('pizzaPrice').textContent='Escolha dois sabores diferentes para a meia a meia';addButton.textContent='Escolha outro sabor';return}
+   chosenPrice=Math.max(Number(a.price),Number(b.price));chosenName='Pizza '+size+' — Meia '+flavor(a)+' / Meia '+flavor(b);pizzaDetails='Formato: meia a meia | 1ª metade: '+flavor(a)+' | 2ª metade: '+flavor(b);
+  }else{a=find(document.getElementById('wholeChoice').value);if(!a){addButton.disabled=true;return}chosenPrice=Number(a.price);chosenName=a.name;pizzaDetails='Sabor: '+flavor(a)}
+  addButton.disabled=false;
   document.getElementById('pizzaPrice').textContent='Valor da pizza: '+money(chosenPrice);
-  document.getElementById('addConfirm').textContent='Adicionar ao pedido • '+money(chosenPrice);
+  addButton.textContent='Adicionar ao pedido • '+money(chosenPrice);
  };
  modeInputs.forEach(x=>x.onchange=updatePizza);
  ['wholeChoice','halfOne','halfTwo'].forEach(id=>document.getElementById(id).onchange=updatePizza);
