@@ -179,9 +179,11 @@ document.getElementById('checkout').onclick=()=>{
   if(!name||!reference){toast('Preencha seu nome e ponto de referência');return}
   const fee=Number(selectedArea.fee),total=subtotal+fee;
   const msg=['*PEDIDO — CAMILA’S LANCHONETE*','',...cart.map(x=>x.qty+'x '+x.name+(x.details?'\n   '+x.details:'')+' — '+money(x.price*x.qty)),'','Subtotal: '+money(subtotal),'Bairro: '+selectedArea.name,'Taxa de entrega: '+money(fee),'*TOTAL: '+money(total),'','Cliente: '+name,'Ponto de referência / como chegar: '+reference,'Pagamento: '+document.getElementById('payment').value,document.getElementById('change').value?'Troco para: '+document.getElementById('change').value:'',document.getElementById('orderNotes').value.trim()?'Observação geral: '+document.getElementById('orderNotes').value.trim():''].filter(Boolean).join('\n');
+  const waWindow=window.open('about:blank','_blank');
+  if(!waWindow){toast('Permita a abertura de janelas para enviar o pedido pelo WhatsApp');return}
   const order={id:'order-'+Date.now(),createdAt:Date.now(),customer:name,phone:data.phone,neighborhood:selectedArea.name,items:cart.map(x=>({...x})),subtotal,fee,total,payment:document.getElementById('payment').value,reference,notes:document.getElementById('orderNotes').value.trim(),status:'Preparado para envio'};
-  try{await saveOrder(order)}catch(err){toast('Não foi possível salvar o pedido neste dispositivo');return}
-  window.open('https://wa.me/'+data.phone+'?text='+encodeURIComponent(msg),'_blank');
+  try{await saveOrder(order)}catch(err){waWindow.close();toast('Não foi possível salvar o pedido neste dispositivo');return}
+  waWindow.location.href='https://wa.me/'+data.phone+'?text='+encodeURIComponent(msg);
   cart=[];updateCart();closeModal();toast('Pedido salvo no histórico deste dispositivo');
  };
  updateDelivery();
