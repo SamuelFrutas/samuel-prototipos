@@ -333,12 +333,60 @@ body{background:#f7f4f0;color:#241a13}
  .hero .wordmark h1{font-size:19px!important}
 }
 
+
+/* Marca, cabeçalho e categorias em áreas visuais separadas */
+.hero{position:relative;isolation:isolate;min-height:0!important;padding:14px 0 24px!important;background-color:#1b0c05!important;background-image:linear-gradient(90deg,rgba(15,7,3,.94) 0%,rgba(17,8,3,.78) 42%,rgba(17,8,3,.18) 100%),linear-gradient(0deg,rgba(15,7,3,.58),transparent 55%),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1800&q=88')!important;background-size:cover!important;background-position:center 47%!important}
+.hero .wrap{min-height:0!important;max-width:1160px}
+.hero .top{min-height:66px}
+.hero .brand{gap:11px;padding:5px 13px 5px 5px;border-radius:16px;background:rgba(35,16,7,.7);border:1px solid rgba(255,191,93,.35);backdrop-filter:blur(7px)}
+.hero .logo{width:60px!important;height:60px!important;flex:0 0 60px!important;padding:3px;border-radius:17px!important;background:linear-gradient(145deg,#fff2d5,#f4a62f)!important;border:2px solid #ffca66!important;box-shadow:0 4px 16px #0008!important}
+.hero .logo svg{width:100%;height:100%;display:block}
+.hero .wordmark h1{font-family:Georgia,serif;font-size:29px!important;font-style:italic;letter-spacing:-.05em;color:#fff}
+.hero .wordmark small{display:inline-block;margin-top:3px;padding:2px 9px;border-radius:4px;background:linear-gradient(90deg,#ffb32e,#f26a13);color:#351607;font-size:9px!important;font-weight:900;letter-spacing:.17em}
+.hero-copy{max-width:470px;margin:40px 0 12px!important}
+.hero h2{font-size:clamp(38px,5vw,56px)!important;line-height:1.02!important;margin:8px 0 10px!important}
+.hero .hero-copy p{max-width:350px;font-size:15px!important;line-height:1.45;margin-bottom:15px!important}
+.hero-cta{padding:11px 20px!important;font-size:14px!important;border-radius:11px}
+.hero-shortcuts{display:flex;justify-content:flex-start;gap:12px;align-items:stretch;margin:0;padding:13px 0 16px;border:0}
+.category-band{background:#f7f3ee;border-bottom:1px solid #eadfd5}
+.category-band .wrap{max-width:1160px}
+.hero-shortcut{min-width:84px;padding:8px 10px;border:1px solid #eaded2;border-radius:14px;background:#fff;color:#3c291c;box-shadow:0 3px 12px #42220c0b;font-size:12px}
+.shortcut-icon{width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,#ffb83d,#ef7417);color:#321707;box-shadow:0 3px 9px #b75b1925}
+.category-band .hero-shortcut.active,.category-band .hero-shortcut[aria-pressed="true"]{background:#fff0df;border-color:#f2a45c}
+#store{background:transparent;padding-top:18px}
+body{background:#f7f3ee!important}
+.item-note-field{margin:14px 0 8px;padding:11px 12px;border:1px solid #eadfd5;border-radius:12px;background:#fffaf5}
+.item-note-field label{display:block;margin:0 0 7px;font-size:13px;font-weight:750;color:#4b382a}
+.item-note-field label span{font-weight:500;color:#8b7a6d}
+.item-note-field textarea{display:block;width:100%;min-height:42px;height:42px;max-height:72px;resize:vertical;padding:10px 12px;border:1px solid #dfd2c7;border-radius:9px;background:#fff;color:#2d2119;font-size:14px;line-height:1.35}
+.item-note-field textarea:focus{outline:2px solid #f3b06f;outline-offset:1px}
+@media(max-width:760px){
+ .hero{padding:10px 0 17px!important;background-image:linear-gradient(180deg,rgba(10,5,3,.78),rgba(10,5,3,.22) 40%,rgba(10,5,3,.78)),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=84')!important;background-position:58% center!important}
+ .hero .top{min-height:54px}
+ .hero .brand{gap:7px;padding:4px 9px 4px 4px;max-width:calc(100% - 95px)}
+ .hero .logo{width:48px!important;height:48px!important;flex-basis:48px!important}
+ .hero .wordmark h1{font-size:23px!important}
+ .hero .wordmark small{font-size:8px!important}
+ .hero #adminOpen{font-size:10px;padding:8px 9px!important;white-space:nowrap}
+ .hero-copy{margin:85px 0 5px!important;max-width:320px}
+ .hero h2{font-size:clamp(34px,9vw,43px)!important}
+ .hero .hero-copy p{font-size:13px!important;max-width:280px}
+ .hero-bottom{margin-top:10px}
+ .category-band .wrap{padding-left:12px;padding-right:12px}
+ .hero-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:11px 0 13px}
+ .hero-shortcut{min-width:0;padding:8px 3px;font-size:10px;border-radius:12px}
+ .shortcut-icon{width:37px;height:37px;border-radius:11px}
+ #store{padding-top:14px}
+ .item-note-field{margin:11px 0 6px;padding:9px 10px}
+ .item-note-field textarea{height:40px;min-height:40px;font-size:14px}
+}
+
 </style></head>
 <body>
 <header class="hero"><div class="wrap">
   <div class="top">
     <div class="brand">
-      <div class="logo" aria-hidden="true"><svg viewBox="0 0 64 64" width="48" height="48" fill="none"><path d="M10 27C11 15 20 8 32 8s21 7 22 19H10Z" fill="#F59A23" stroke="#6D310D" stroke-width="2.5"/><path d="M13 29h38M12 35h40" stroke="#6D310D" stroke-width="4" stroke-linecap="round"/><path d="M15 39h34l-4 10H19l-4-10Z" fill="#F4C56B" stroke="#6D310D" stroke-width="2.5"/><path d="M19 33c3-3 5 3 8 0s5 3 8 0 5 3 9 0" stroke="#27823C" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <div class="logo" aria-label="Logo Camila's Lanchonete"><svg viewBox="0 0 80 80" role="img" aria-hidden="true"><defs><linearGradient id="brandGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe08a"/><stop offset=".55" stop-color="#ff9d20"/><stop offset="1" stop-color="#d94a08"/></linearGradient></defs><circle cx="40" cy="40" r="37" fill="#351407" stroke="url(#brandGold)" stroke-width="4"/><path d="M17 35c1-12 10-20 23-20s22 8 23 20H17Z" fill="url(#brandGold)" stroke="#ffe4a1" stroke-width="2"/><path d="M19 39h42M21 45h38" stroke="#f8d18a" stroke-width="4" stroke-linecap="round"/><path d="M23 49h34l-5 12H28l-5-12Z" fill="#e9a044" stroke="#ffe4a1" stroke-width="2"/><path d="M25 44q4-5 8 0t8 0t8 0t8 0" fill="none" stroke="#78a34a" stroke-width="3" stroke-linecap="round"/><path d="M29 25q11-9 22 0" fill="none" stroke="#fff0ce" stroke-width="2" stroke-linecap="round"/></svg></div>
       <div class="wordmark"><h1>Camila's</h1><small>LANCHONETE</small></div>
     </div>
     <button class="secondary" id="adminOpen">Área da loja</button>
@@ -346,10 +394,11 @@ body{background:#f7f4f0;color:#241a13}
   <div class="hero-copy"><span class="hero-kicker">SABOR QUE DÁ VONTADE</span><h2>Peça seu lanche<br><em>sem sair de casa!</em></h2><p>Hambúrgueres, pizzas e açaí preparados especialmente pra você.</p>
     <a class="hero-cta" href="#store">Ver Cardápio <span aria-hidden="true">→</span></a>
   </div>
-  <div class="hero-shortcuts" id="heroShortcuts" aria-label="Categorias do cardápio"></div>
+  
   <div class="hero-bottom"><div id="storeStatus" class="promo" style="display:block;margin:0"><strong id="storeStatusTitle">Recebendo pedidos</strong><span id="storeStatusText">Consulte nosso cardápio e faça seu pedido.</span></div><div class="delivery-note"><span class="delivery-dot"></span><b>Delivery</b><span>Entrega rápida na sua região</span></div></div>
   <div id="promo" class="promo"><strong id="promoTitle"></strong><span id="promoText"></span></div>
 </div></header>
+<section class="category-band"><div class="wrap"><div class="hero-shortcuts" id="heroShortcuts" aria-label="Categorias do cardápio"></div></div></section>
 <main class="wrap" id="store">
 <div class="toolbar"><input id="search" placeholder="Buscar no cardápio..."><button class="secondary" id="clearSearch">Limpar</button></div>
 <div class="cats" id="categories"></div>
@@ -467,7 +516,9 @@ if(p.kind==='pizza'){
  const opts=pizzas.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===p.id?'selected':'')+'>'+esc(flavor(x))+'</option>').join('');
  extra+='<div class="pill">PERSONALIZE SUA PIZZA</div><label>Tamanho</label><input value="'+esc(size||p.name)+'" disabled><label>Como deseja sua pizza?</label><div class="checks"><label><input type="radio" name="pizzaMode" value="whole" checked> Pizza inteira</label><label><input type="radio" name="pizzaMode" value="half"> Meia a meia</label></div><div id="wholeFlavor"><label>Sabor da pizza</label><select id="wholeChoice">'+opts+'</select></div><div id="halfFlavors" class="hidden"><label>1ª metade — 50%</label><select id="halfOne">'+opts+'</select><label>2ª metade — 50%</label><select id="halfTwo">'+opts+'</select><p class="desc">Você escolhe dois sabores para dividir a pizza ao meio.</p></div><p id="pizzaPrice" class="price"></p><p class="desc">Na meia a meia, o valor é calculado pelo sabor de maior preço.</p>';
 }
-showModal('<h2>'+esc(p.name)+'</h2><p class="desc">'+esc(p.description||'')+'</p>'+extra+'<label>Observações deste item</label><textarea id="notes" rows="2" placeholder="Ex.: sem cebola na metade de calabresa..."></textarea><div class="actions"><button class="secondary" id="cancel">Cancelar</button><button id="addConfirm">Adicionar ao pedido • '+money(p.price)+'</button></div>');
+const beverageCategory=/bebida/i.test(String(p.category||''))||['drink','beverage','bebida'].includes(String(p.kind||'').toLowerCase());
+const notesField=beverageCategory?'':'<div class="item-note-field"><label for="notes">Observação <span>(opcional)</span></label><textarea id="notes" rows="1" placeholder="Ex.: sem cebola, bem passado..."></textarea></div>';
+showModal('<h2>'+esc(p.name)+'</h2><p class="desc">'+esc(p.description||'')+'</p>'+extra+notesField+'<div class="actions"><button class="secondary" id="cancel">Cancelar</button><button id="addConfirm">Adicionar ao pedido • '+money(p.price)+'</button></div>');
 document.getElementById('cancel').onclick=closeModal;
 let chosenName=p.name,chosenPrice=Number(p.price),pizzaDetails='';
 if(p.kind==='pizza'){
