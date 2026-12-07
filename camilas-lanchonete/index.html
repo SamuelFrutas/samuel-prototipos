@@ -152,7 +152,7 @@ document.getElementById('checkout').onclick=()=>{
   if(!data.open){toast('A loja está fechada no momento');return}if(!selectedArea){toast('Selecione seu bairro para calcular a entrega');return}
   if(!name||!reference){toast('Preencha seu nome e ponto de referência');return}
   const fee=Number(selectedArea.fee),total=subtotal+fee;
-  const msg=['🍔 *PEDIDO — CAMILA’S LANCHONETE*','',...cart.map(x=>x.qty+'x '+x.name+(x.details?'\\n   '+x.details:'')+' — '+money(x.price*x.qty)),'','Subtotal: '+money(subtotal),'Bairro: '+selectedArea.name,'Taxa de entrega: '+money(fee),'*TOTAL: '+money(total),'','Cliente: '+name,'Ponto de referência / como chegar: '+reference,'Pagamento: '+document.getElementById('payment').value,document.getElementById('change').value?'Troco para: '+document.getElementById('change').value:'',document.getElementById('orderNotes').value.trim()?'Observação geral: '+document.getElementById('orderNotes').value.trim():''].filter(Boolean).join('\\n');
+  const msg=['🍔 *PEDIDO — CAMILA’S LANCHONETE*','',...cart.map(x=>x.qty+'x '+x.name+(x.details?'\n   '+x.details:'')+' — '+money(x.price*x.qty)),'','Subtotal: '+money(subtotal),'Bairro: '+selectedArea.name,'Taxa de entrega: '+money(fee),'*TOTAL: '+money(total),'','Cliente: '+name,'Ponto de referência / como chegar: '+reference,'Pagamento: '+document.getElementById('payment').value,document.getElementById('change').value?'Troco para: '+document.getElementById('change').value:'',document.getElementById('orderNotes').value.trim()?'Observação geral: '+document.getElementById('orderNotes').value.trim():''].filter(Boolean).join('\n');
   window.open('https://wa.me/'+data.phone+'?text='+encodeURIComponent(msg),'_blank');
   closeModal();
  };
