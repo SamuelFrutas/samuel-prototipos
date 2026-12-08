@@ -771,6 +771,51 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;l
  .admin-panel form .row{flex-direction:column}
 }
 
+
+/* Navegação administrativa mobile: sem faixa horizontal */
+@media(max-width:760px){
+ #admin{width:100%;overflow-x:hidden}
+ #admin .admin-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%;max-width:100%;padding:10px!important;gap:10px!important}
+ #admin .admin-layout>.side{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-flow:row;gap:7px!important;width:100%;min-width:0;
+  overflow:visible!important;white-space:normal!important;padding:9px!important;
+  border-radius:14px
+ }
+ #admin .admin-layout>.side button[data-tab]{
+  display:flex!important;align-items:center;justify-content:flex-start;
+  width:100%!important;min-width:0!important;max-width:100%;
+  min-height:46px!important;height:auto!important;margin:0!important;
+  padding:9px 8px!important;white-space:normal!important;text-align:left;
+  overflow-wrap:anywhere;font-size:12px!important;line-height:1.2;
+  border-radius:10px;gap:6px
+ }
+ #admin .admin-layout>.side button[data-tab] .nav-icon{flex:0 0 18px}
+ #admin .admin-layout>.side button#backStore{grid-column:1/-1;width:100%!important;margin:2px 0 0!important;min-height:42px!important}
+ #admin .admin-panel{width:100%;min-width:0;max-width:100%;padding:13px!important;border-radius:14px}
+ #admin .admin-panel>h2{font-size:22px!important;margin-bottom:14px;padding-bottom:11px}
+ #admin .admin-panel .admin-section-head{align-items:stretch;gap:9px}
+ #admin .admin-panel .admin-section-head>button{width:100%;min-height:44px}
+ #admin .admin-panel .admin-cards{grid-template-columns:minmax(0,1fr)!important;gap:9px}
+ #admin .admin-panel .admin-item{min-width:0;padding:12px}
+ #admin .admin-panel .admin-item .admin-item-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #admin .admin-panel .admin-item .admin-item-actions button{min-width:0;min-height:42px}
+ #admin .admin-panel form{padding:11px}
+ #admin .admin-panel form .row{display:flex;flex-direction:column;gap:8px}
+ #admin .admin-panel input:not([type=checkbox]),#admin .admin-panel select,#admin .admin-panel textarea{width:100%;max-width:100%;min-width:0}
+ #admin .admin-panel .admin-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #admin .admin-panel .admin-list{width:100%;min-width:0;table-layout:fixed;font-size:12px}
+ #admin .admin-panel .admin-list th,#admin .admin-panel .admin-list td{padding:8px 5px;overflow-wrap:anywhere}
+ #admin .admin-panel #orderHistory>div{overflow:visible!important}
+}
+@media(max-width:390px){
+ #admin .admin-layout{padding:8px!important}
+ #admin .admin-layout>.side{gap:6px!important;padding:8px!important}
+ #admin .admin-layout>.side button[data-tab]{font-size:11px!important;padding:8px 6px!important;min-height:44px!important}
+ #admin .admin-panel{padding:11px!important}
+ #admin .admin-panel .admin-grid{grid-template-columns:minmax(0,1fr)}
+}
+
 </style></head>
 <body>
 <header class="hero"><div class="wrap">
