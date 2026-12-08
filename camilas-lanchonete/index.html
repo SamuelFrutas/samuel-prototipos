@@ -950,8 +950,6 @@ function photoForProduct(p){
  if(all.includes('ovo')||all.includes('egg'))return 'https://img0.didiglobal.com/static/soda_public/bb6e128713873eb286f6001efed5af56.jpg3000470032';
  return 'https://cdn.thefork.com/tf-lab/image/upload/restaurant/53b289e5-eb56-46ea-b4a9-4541b79d545d/7b424725-359d-4651-aa34-c3e7bc3231ec.jpg';
 }
-function getOrders(){return openDB().then(db=>new Promise((ok,no)=>{const r=db.transaction('orders').objectStore('orders').getAll();r.onsuccess=()=>ok((r.result||[]).sort((a,b)=>b.createdAt-a.createdAt));r.onerror=()=>no(r.error)}))}
-function saveOrder(order){return openDB().then(db=>new Promise((ok,no)=>{const t=db.transaction('orders','readwrite');t.objectStore('orders').put(order);t.oncomplete=ok;t.onerror=()=>no(t.error)}))}
 function toast(s){let e=document.createElement('div');e.className='toast';e.textContent=s;document.body.append(e);setTimeout(()=>e.remove(),2300)}
 function render(){document.getElementById('promo').style.display=data.promo.active?'block':'none';document.getElementById('promoTitle').textContent=data.promo.title;document.getElementById('promoText').textContent=data.promo.text;const statusTitle=document.getElementById('storeStatusTitle'),statusText=document.getElementById('storeStatusText');statusTitle.innerHTML=iconSvg(data.open?'check':'clock',18)+' '+(data.open?'Recebendo pedidos':'Loja fechada no momento');statusText.textContent=(data.businessHours?.notice||'Atendimento: '+(data.businessHours?.open||'18:00')+' às '+(data.businessHours?.close||'23:00'))+(data.open?'':' • Você pode consultar o cardápio, mas não enviar pedidos agora');document.getElementById('storeStatus').style.borderColor=data.open?'#267d4c':'#a33b30';
 let cats=['Todos',...data.categories];document.getElementById('categories').innerHTML=cats.map(c=>'<button class="'+(currentCat===c?'active':'secondary')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join('');
@@ -1076,10 +1074,8 @@ document.getElementById('checkout').onclick=()=>{
   const msg=['*PEDIDO — CAMILA’S LANCHONETE*','━━━━━━━━━━━━━━━━━━','*ITENS DO PEDIDO*','',...itemLines,'━━━━━━━━━━━━━━━━━━','*RESUMO DO PEDIDO*','Subtotal: '+money(subtotal),'Taxa de entrega: '+money(fee),'Bairro: '+selectedArea.name,'*TOTAL: '+money(total),'','━━━━━━━━━━━━━━━━━━','*DADOS DO CLIENTE*','Cliente: '+name,'Referência: '+reference,'Pagamento: '+document.getElementById('payment').value,document.getElementById('change').value?'Troco para: '+document.getElementById('change').value:'',document.getElementById('orderNotes').value.trim()?'Observação: '+document.getElementById('orderNotes').value.trim():''].filter(Boolean).join('\n');
   const waWindow=window.open('about:blank','_blank');
   if(!waWindow){toast('Permita a abertura de janelas para enviar o pedido pelo WhatsApp');return}
-  const order={id:'order-'+Date.now(),createdAt:Date.now(),customer:name,phone:data.phone,neighborhood:selectedArea.name,items:cart.map(x=>({...x})),subtotal,fee,total,payment:document.getElementById('payment').value,reference,notes:document.getElementById('orderNotes').value.trim(),status:'Preparado para envio'};
-  try{await saveOrder(order)}catch(err){waWindow.close();toast('Não foi possível salvar o pedido neste dispositivo');return}
   waWindow.location.href='https://wa.me/'+data.phone+'?text='+encodeURIComponent(msg);
-  cart=[];updateCart();closeModal();toast('Pedido salvo no histórico deste dispositivo');
+  cart=[];updateCart();closeModal();toast('Pedido preparado para envio pelo WhatsApp');
  };
  updateDelivery();
 };
