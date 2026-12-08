@@ -699,6 +699,20 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;l
 .acai-sauce:focus{outline:2px solid #eaa43c55!important;border-color:#eaa43c!important}
 @media(max-width:390px){.acai-intro{padding:14px}.acai-group{padding:13px 11px}.acai-options{gap:6px}.acai-choice{min-height:43px;padding:9px!important;font-size:11px!important}.acai-fruits{grid-template-columns:repeat(2,minmax(0,1fr))}.acai-fruits .acai-choice{justify-content:space-between}}
 
+
+/* Alinhamento refinado dos textos na personalização do açaí */
+.acai-intro>div{flex:1;min-width:0;text-align:left}
+.acai-intro h3,.acai-intro p{text-align:left}
+.acai-group-head{justify-content:flex-start!important}
+.acai-group-head>div{justify-content:flex-start!important;text-align:left}
+.acai-group-head>div>div{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.acai-counter,.acai-optional{margin-left:auto}
+.acai-choice{justify-content:space-between!important;text-align:left!important}
+.acai-choice-name{display:block;flex:1;min-width:0;text-align:left!important;line-height:1.25}
+.acai-check{margin-left:auto}
+.acai-fruits .acai-choice{justify-content:space-between!important;text-align:left!important}
+.acai-fruits .acai-choice-name{text-align:left!important}
+
 </style></head>
 <body>
 <header class="hero"><div class="wrap">
@@ -825,7 +839,7 @@ let extra='';
 if(p.kind==='acai'){
  const items=['Leite em pó','Paçoca','Amendoim','Disket','Chocobol','Granola','Canudo','Jujuba','Gotas de chocolate'];
  const fruits=['Morango','Banana','Manga','Uva'];
- const optionCards=(list,name)=>list.map(x=>'<label class="acai-choice"><input type="checkbox" name="'+name+'" value="'+x+'"><span class="acai-check" aria-hidden="true"></span><span class="acai-choice-name">'+x+'</span></label>').join('');
+ const optionCards=(list,name)=>list.map(x=>'<label class="acai-choice"><input type="checkbox" name="'+name+'" value="'+x+'"><span class="acai-choice-name">'+x+'</span><span class="acai-check" aria-hidden="true"></span></label>').join('');
  extra+='<section class="acai-builder"><header class="acai-intro"><div><span class="acai-kicker">DO SEU JEITO</span><h3>Monte seu açaí</h3><p>Escolha seus favoritos e deixe do seu jeito.</p></div><span class="acai-bowl-mark">AÇAÍ</span></header><div class="acai-group acai-toppings-group"><div class="acai-group-head"><div><span class="acai-step-number">1</span><div><strong>Complementos</strong><small>Escolha até 5 opções</small></div></div><span class="acai-counter" id="acaiCounter">0 de 5</span></div><div class="acai-options">'+optionCards(items,'extra')+'</div></div><div class="acai-group"><div class="acai-group-head"><div><span class="acai-step-number">2</span><div><strong>Frutas</strong><small>Adicione um toque fresco</small></div></div><span class="acai-optional">Opcional</span></div><div class="acai-options acai-fruits">'+optionCards(fruits,'fruit')+'</div></div><div class="acai-group acai-sauce-group"><div class="acai-group-head"><div><span class="acai-step-number">3</span><div><strong>Calda</strong><small>Escolha como finalizar</small></div></div><span class="acai-optional">Opcional</span></div><select id="sauce" class="acai-sauce"><option>Sem calda</option><option>Leite condensado</option><option>Morango</option><option>Chocolate</option><option>Caramelo</option></select></div></section>';
 }
 if(p.kind==='pizza'){
