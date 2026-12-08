@@ -840,6 +840,39 @@ button:disabled{opacity:.55;cursor:not-allowed}
  #admin .admin-panel{color:#202a25}
 }
 
+
+/* Correção de contraste do menu e dos títulos dos cadastros */
+#admin .admin-layout>.side button[data-tab] .nav-icon{
+ color:#43210b!important;opacity:1!important;filter:none!important;
+ width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;
+ flex:0 0 20px!important;margin-right:2px!important
+}
+#admin .admin-layout>.side button[data-tab] .nav-icon svg{
+ width:20px!important;height:20px!important;stroke:#43210b!important;
+ stroke-width:2.25!important;opacity:1!important
+}
+#admin .admin-layout>.side button[data-tab]{color:#241407!important}
+#admin .admin-layout>.side button[data-tab].active{color:#fff!important}
+#admin .admin-layout>.side button[data-tab].active .nav-icon,
+#admin .admin-layout>.side button[data-tab].active .nav-icon svg{color:#fff!important;stroke:#fff!important}
+#admin .admin-panel .admin-item h3,
+#admin .admin-panel .admin-item h3:first-child{
+ color:#202a25!important;opacity:1!important;text-shadow:none!important;
+ font-weight:800!important;font-size:17px!important;line-height:1.3!important
+}
+#admin .admin-panel .admin-item p{color:#46534c!important;opacity:1!important}
+#admin .admin-panel .admin-item{background:#fff!important;border-color:#d8e0da!important}
+#admin .admin-panel .admin-item .admin-item-actions button.secondary{
+ background:#35271e!important;color:#fff8ef!important;border-color:#594334!important
+}
+#admin .admin-panel .admin-item .admin-item-actions button.danger{
+ background:#b83e32!important;color:#fff!important;border-color:#963126!important
+}
+@media(max-width:760px){
+ #admin .admin-layout>.side button[data-tab] .nav-icon{width:20px;height:20px;flex-basis:20px!important}
+ #admin .admin-panel .admin-item h3{font-size:17px!important}
+}
+
 </style></head>
 <body>
 <header class="hero"><div class="wrap">
