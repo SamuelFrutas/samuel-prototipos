@@ -903,6 +903,43 @@ button:disabled{opacity:.55;cursor:not-allowed}
 #promoTitle{font-size:18px;font-weight:800}
 #promoText{line-height:1.5}
 
+
+/* Legibilidade e ação clara nos formulários administrativos */
+#admin .admin-panel label{
+ color:#fff1df!important;font-weight:650!important;opacity:1!important;
+ display:block;line-height:1.4;margin:12px 0 6px
+}
+#admin .admin-panel .admin-intro,
+#admin .admin-panel .desc,
+#admin .admin-panel>p{color:#c9b9a9!important;opacity:1!important}
+#admin .admin-panel h2,
+#admin .admin-panel h3{color:#fff5e9!important}
+#admin .admin-panel input:not([type=checkbox]),
+#admin .admin-panel select,
+#admin .admin-panel textarea{
+ color:#25201b!important;background:#fff!important;border:1px solid #c9bcae!important
+}
+#admin #areaForm .actions{
+ position:static!important;inset:auto!important;display:block!important;
+ width:100%;margin:16px 0 0!important;padding:0!important;
+ background:transparent!important;box-shadow:none!important
+}
+#admin #areaForm button[type=submit]{
+ display:flex!important;align-items:center;justify-content:center;
+ width:100%!important;min-height:54px!important;margin:0!important;
+ padding:13px 16px!important;border:1px solid #ffd08a!important;
+ border-radius:13px!important;
+ background:linear-gradient(135deg,#ffb43f 0%,#f47b16 100%)!important;
+ color:#261507!important;font-size:17px!important;font-weight:800!important;
+ line-height:1.25;box-shadow:0 4px 0 #b84e0b,0 8px 16px #0003!important;
+ opacity:1!important
+}
+#admin #areaForm button[type=submit]:active{
+ transform:translateY(2px);box-shadow:0 2px 0 #b84e0b,0 4px 9px #0003!important
+}
+#admin #settings label{color:#fff1df!important}
+#admin .admin-panel input[type=checkbox]{accent-color:#f28a24}
+
 </style></head>
 <body>
 <header class="hero"><div class="wrap">
