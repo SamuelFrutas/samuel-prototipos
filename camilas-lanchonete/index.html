@@ -745,7 +745,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;l
 const DB='camilas-lanchonete-db', STORE='app';
 const defaultData={
  categories:['Açaí','Pizzas','Hambúrgueres','Picanha Burger','Bebidas'],
- phone:'5528999725457',deliveryAreas:[],minOrder:0,open:true,businessHours:{open:'18:00',close:'23:00',notice:''},
+ phone:'5528999725457',deliveryAreas:[{name:'Jacarandá',fee:5},{name:'Lagoa Dantas',fee:3}],minOrder:0,open:true,businessHours:{open:'18:00',close:'23:00',notice:''},
  promo:{active:false,title:'',text:''},
  products:[
  {id:'acai300',name:'Açaí 300ml',category:'Açaí',price:17,description:'Monte seu açaí com até 5 complementos.',kind:'acai',active:true},
@@ -788,12 +788,18 @@ async function load(){
  v.categories=Array.isArray(v.categories)?v.categories:base.categories;
  v.products=Array.isArray(v.products)?v.products:base.products;
  v.deliveryAreas=Array.isArray(v.deliveryAreas)?v.deliveryAreas:[];
+ let areasChanged=false;
+ [{name:'Jacarandá',fee:5},{name:'Lagoa Dantas',fee:3}].forEach(required=>{
+  const existing=v.deliveryAreas.find(a=>String(a.name||'').trim().toLocaleLowerCase('pt-BR')===required.name.toLocaleLowerCase('pt-BR'));
+  if(existing){if(Number(existing.fee)!==required.fee){existing.fee=required.fee;areasChanged=true;}}
+  else{v.deliveryAreas.push({...required});areasChanged=true;}
+ });
  v.businessHours={...base.businessHours,...(v.businessHours||{})};
  v.promo={...base.promo,...(v.promo||{})};
  v.phone=typeof v.phone==='string'?v.phone:base.phone;
  v.minOrder=Number.isFinite(Number(v.minOrder))&&Number(v.minOrder)>=0?Number(v.minOrder):0;
  v.open=typeof v.open==='boolean'?v.open:true;
- if(!stored)await save(v);
+ if(!stored||areasChanged)await save(v);
  return v
 }
 async function save(v){let db=await openDB();return new Promise((ok,no)=>{let t=db.transaction(STORE,'readwrite');t.objectStore(STORE).put(v,'data');t.oncomplete=ok;t.onerror=()=>no(t.error)})}
