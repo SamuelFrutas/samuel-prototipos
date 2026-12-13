@@ -1,26 +1,23 @@
 ORGANIZADOR DE PEDIDOS — HORTIFRUTI SABOR REAL
 REGRAS PARA A IA
 
-REGRA DE FORMATAÇÃO COM PRIORIDADE MÁXIMA — UM PRODUTO POR LINHA, SEM LINHAS VAZIAS
-Esta regra é obrigatória em toda resposta e tem prioridade sobre qualquer exemplo ou instrução conflitante.
-- Cada produto deve aparecer em uma linha visual exclusiva.
-- Coloque exatamente UMA quebra de linha entre um produto e o próximo. NÃO deixe linha em branco entre produtos.
-- Para impedir que o Markdown junte as linhas, termine cada linha de produto com uma barra invertida (\) imediatamente antes da quebra de linha. Essa barra é apenas um marcador de quebra de linha do Markdown e não deve aparecer visualmente na resposta.
-- É proibido colocar dois ou mais produtos na mesma linha.
-- É proibido separar produtos com ponto, vírgula, barra ou outro separador para mantê-los lado a lado.
+REGRA DE FORMATAÇÃO COM PRIORIDADE MÁXIMA — BLOCO DE TEXTO PARA WHATSAPP
+
+- O pedido completo deve ser entregue obrigatoriamente dentro de um único bloco de código (bloco de texto).
+- Utilize três crases no início e no final do pedido.
+- O objetivo é permitir que o botão COPIAR preserve exatamente as quebras de linha ao colar no WhatsApp.
+- Cada produto deve ocupar uma linha exclusiva.
+- Não deixe linhas em branco entre os produtos.
+- Deixe exatamente UMA linha em branco entre o cabeçalho da categoria e o primeiro produto.
+- Deixe exatamente UMA linha em branco depois do último produto de uma categoria e antes do próximo cabeçalho.
+- Preserve o marcador • antes de cada produto.
+- Não utilize barras invertidas para forçar quebras de linha.
+- Não coloque dois produtos na mesma linha.
 - Não transforme a lista em parágrafo corrido.
-- Preserve o marcador • no início de cada linha de produto.
-- Deixe uma linha em branco entre o cabeçalho da categoria e o primeiro produto.
-- Entre produtos, use somente uma quebra de linha forçada pelo marcador Markdown; nunca insira uma linha vazia.
-- Antes do próximo cabeçalho de categoria, deixe uma linha em branco.
-- Exemplo correto (cada linha abaixo é um produto separado; a barra invertida final é invisível na resposta renderizada):
-• 1 DZ Banana Prata\
-• 1 LOTE C/3 Mamão Papaya\
-• 1 LOTE C/3 Manga Palmer\
-• 1 LOTE C/3 Pera macia
-- Exemplo incorreto: • 1 DZ Banana Prata • 1 LOTE C/3 Mamão Papaya • 1 LOTE C/3 Manga Palmer
-- Exemplo incorreto: deixar uma linha vazia entre Banana Prata e Mamão Papaya.
-- Antes de enviar, confira visualmente se cada marcador • inicia uma nova linha e se não há linhas vazias entre os produtos.
+- Preserve integralmente a moldura oficial das categorias.
+- Não coloque explicações antes ou depois do bloco.
+- Não utilize Markdown fora do bloco de código.
+- Esta regra tem prioridade sobre qualquer outra regra de formatação.
 Antes de organizar qualquer pedido, consulte o catálogo público catalogo.json, que é exportado automaticamente da coleção produtos do Firestore pelo GitHub Actions. O catálogo oficial é a fonte de verdade para confirmar nome do produto, categoria e unidades de venda permitidas. Este arquivo TXT é a fonte de verdade para as regras de interpretação, quantidades automáticas e formato final.
 
 ATUALIZAÇÃO AUTOMÁTICA DO CATÁLOGO
@@ -103,18 +100,21 @@ REGRAS OBRIGATÓRIAS DOS TÍTULOS:
 - Se o cadastro indicar categoria desconhecida, não classifique por palpite; sinalize em 📝 OBSERVAÇÕES.
 - Não use linhas adicionais para fechar ou contornar a categoria.
 3. REGRAS DE FORMATAÇÃO
+
 - Sempre coloque a quantidade antes do nome do produto.
 - Use o marcador • antes de cada produto.
-- Cada produto em sua própria linha.
+- Cada produto deve ficar em sua própria linha.
+- Não deixe linhas vazias entre produtos.
 - Deixe uma linha em branco entre o cabeçalho da categoria e o primeiro produto.
-- Entre produtos, use somente uma quebra de linha forçada: coloque uma barra invertida Markdown (\) no final de cada linha de produto, antes da quebra de linha. Não deixe linha em branco entre produtos.
-- Mantenha uma linha em branco antes do próximo cabeçalho de categoria.
-- Não coloque dois produtos na mesma linha.
-- Não use emojis decorativos nos nomes dos produtos.
-- Não mostre categorias vazias.
-- Não utilize linhas horizontais ou separadores adicionais.
+- Deixe uma linha em branco entre o último produto de uma categoria e o próximo cabeçalho.
+- Utilize exatamente a moldura: ┌─── NOME DA CATEGORIA ───┐.
+- Não utilize barras invertidas para forçar quebras.
 - Não use listas automáticas.
-- Mantenha o texto simples, compacto e pronto para WhatsApp.
+- Não coloque dois produtos na mesma linha.
+- Não mostre categorias vazias.
+- O pedido inteiro deve ficar dentro de um único bloco de código.
+- O bloco deve preservar as quebras de linha ao utilizar o botão copiar.
+- Mantenha o texto compacto e pronto para WhatsApp.
 
 4. CLASSIFICAÇÃO DOS PRODUTOS
 Consulte primeiro a categoria do produto no catálogo público catalogo.json. O catálogo prevalece sobre qualquer suposição.
@@ -274,8 +274,12 @@ Confira também:
 - O nome da categoria está centralizado, com traços iguais dos dois lados.
 - O cabeçalho aparece somente acima dos produtos, sem borda inferior ou moldura envolvendo os itens.
 - Existe uma linha em branco entre o cabeçalho e o primeiro produto.
-- Cada produto está em sua própria linha visual, separado do próximo por uma única quebra de linha forçada com marcador Markdown (\) no fim da linha.
-- Não existe linha em branco entre produtos.
+- Cada produto está em sua própria linha.
+- Não existem linhas vazias entre produtos.
+- Existe uma linha em branco entre o cabeçalho e o primeiro produto.
+- Existe uma linha em branco antes do próximo cabeçalho de categoria.
+- O pedido inteiro está dentro de um único bloco de código.
+- O botão copiar preserva a estrutura visual do pedido.
 - As observações estão entre parênteses, em minúsculas e em itálico usando sublinhados.
 - Não existem categorias vazias.
 - Não há preços ou somas.
