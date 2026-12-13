@@ -121,6 +121,10 @@ for doc in all_docs:
     name = str(data.get("nome") or data.get("name") or "").strip()
     if not name: continue
     active = data.get("ativo", data.get("active", True)) is not False
+    # Publicar somente produtos ativos: itens desativados ou removidos não podem
+    # continuar aparecendo como opções para a IA no catálogo exportado.
+    if not active:
+        continue
     products.append({
         "nome": name,
         "categoria": category_of(data.get("categoria") or data.get("category") or ""),
