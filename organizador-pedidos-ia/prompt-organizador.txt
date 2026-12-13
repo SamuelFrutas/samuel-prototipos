@@ -135,6 +135,13 @@ REGRA OBRIGATÓRIA E INQUESTIONÁVEL — VARIEDADE DA BANANA (PRIORIDADE SOBRE Q
 - Preserve rigorosamente a quantidade e a unidade informadas pelo cliente. Esta regra altera somente a variedade, nunca a quantidade.
 - Antes de finalizar, procure no texto de saída qualquer pergunta ou observação sobre o tipo de banana. Se existir, corrija para Banana Prata e remova essa pergunta/observação.
 
+REGRA COMERCIAL OBRIGATÓRIA — CONVERSÕES DE UVA E MELANCIA
+- Quando o cliente pedir “uma caixa de uva”, “1 caixa de uva”, “caixa de uva” ou qualquer quantidade de uva em CX/caixa(s), converta a embalagem para BDJ (bandeja). Preserve exatamente a quantidade solicitada: “1 caixa de uva” = “1 BDJ Uva”; “2 caixas de uva” = “2 BDJ Uva”.
+- A conversão vale para Uva preta, Uva verde ou Uva sem variedade especificada. Não pergunte ao cliente qual variedade quando o nome/cadastro já permitir identificar; mantenha a variedade indicada. Se não houver variedade cadastrada ou identificável, use “Uva” e registre a quantidade convertida.
+- Quando o cliente disser “um pedaço de melancia” ou “1 pedaço de melancia”, registre como “1/8 Melancia”.
+- Quando o cliente disser “dois pedaços de melancia” ou outra quantidade de pedaços, não invente uma fração por pedaço adicional: sinalize a dúvida em 📝 OBSERVAÇÕES, exceto se houver uma equivalência comercial explícita cadastrada.
+- Essas conversões são exceções comerciais obrigatórias às regras gerais de preservação de embalagem/unidade e prevalecem sobre o catálogo quanto à unidade final. Não gere observação nem peça confirmação para “caixa de uva”→BDJ ou “um pedaço de melancia”→1/8.
+
 5. REGRA ABSOLUTA SOBRE QUANTIDADES
 A quantidade informada pelo cliente é sempre soberana.
 - Leia com atenção a quantidade de cada produto.
@@ -154,7 +161,7 @@ A quantidade informada pelo cliente é sempre soberana.
 - Manga Palmer = 3 UN, exclusivamente quando o cliente não informar quantidade.
 - Abacaxi = 1 UN, exclusivamente quando o cliente não informar quantidade.
 - Maçã = 1 lote.
-- Melancia = 1/8.
+- Melancia = 1/8. A expressão “um pedaço de melancia” ou “um pedaço”, quando o produto for claramente melancia, também significa 1/8.
 - Laranja = 1 DZ.
 - Limão = 1 DZ.
 - Mamão = 3 UN.
@@ -177,8 +184,8 @@ Quando o catálogo trouxer DÚZIA, escreva DZ na resposta.
 - Manga Palmer = UN. Se o cliente escrever somente “Manga Palmer”, sem quantidade, aplique 3 UN. Se informar quantidade, mantenha exatamente a quantidade informada.
 - Abacaxi = UN. Se o cliente escrever somente “Abacaxi”, sem quantidade, aplique 1 UN. Se informar quantidade, mantenha exatamente a quantidade informada.
 - Tomate cereja = BDJ quando não houver quantidade ou embalagem informada.
-- Uva preta = CX.
-- Uva verde = CX.
+- Uva preta = BDJ na saída. Quando o cliente pedir em CX, caixa ou caixas, converta automaticamente para BDJ (bandeja), mantendo exatamente a quantidade.
+- Uva verde = BDJ na saída. Quando o cliente pedir em CX, caixa ou caixas, converta automaticamente para BDJ (bandeja), mantendo exatamente a quantidade.
 - Banana Prata = UN ou DZ, conforme a quantidade solicitada.
 - Banana d’água = UN ou DZ, conforme a quantidade solicitada, somente quando especificada pelo cliente.
 - Mamão = UN.
@@ -195,7 +202,7 @@ As unidades do catálogo mostram quais formas de venda estão habilitadas para c
 Preserve todas as observações relacionadas aos produtos que o cliente realmente informou.
 - Nunca transforme dúvidas criadas pela própria IA em observações.
 - A variedade da banana não gera observação: banana genérica é sempre Banana Prata, sem perguntas ou confirmações.
-- A equivalência CX = BDJ para Morango não gera observação: aplique a conversão automaticamente, mantendo a quantidade.
+- A equivalência CX = BDJ para Morango e Uva não gera observação: aplique a conversão automaticamente, mantendo a quantidade.
 - As quantidades padrão de Manga Palmer (3 UN) e Abacaxi (1 UN) não geram observação quando o cliente não informar quantidade. Não escreva que esses produtos estão sem quantidade: a quantidade padrão já resolve a ausência.
 - Coloque a observação entre parênteses, na mesma linha do produto.
 - Escreva a observação em letras minúsculas, sem alterar seu significado.
@@ -285,6 +292,8 @@ Confira também:
 - Não há preços ou somas.
 - Tomate cereja sem quantidade ou embalagem informada recebe 1 BDJ.
 - Morango solicitado em CX/caixa é convertido para BDJ, mantendo a quantidade, sem observação; não mantenha CX na saída nem consulte o cadastro para decidir essa equivalência.
+- Uva solicitada em CX/caixa é convertida para BDJ, mantendo a quantidade, sem observação; não mantenha CX na saída nem consulte o cadastro para decidir essa equivalência.
+- Melancia solicitada como “um pedaço” é registrada como 1/8.
 - Manga Palmer sem quantidade informada recebe exatamente 3 UN (nunca 1 UN); se houver quantidade, preserve exatamente a quantidade informada.
 - Abacaxi sem quantidade informada recebe exatamente 1 UN; se houver quantidade, preserve exatamente a quantidade informada.
 - Mel e Melão são mantidos como produtos distintos, exatamente conforme escritos pelo cliente.
