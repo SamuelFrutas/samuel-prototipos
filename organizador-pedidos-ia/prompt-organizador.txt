@@ -3,8 +3,8 @@ REGRAS PARA A IA
 
 REGRA DE FORMATAÇÃO COM PRIORIDADE MÁXIMA — QUEBRA DE LINHA DOS PRODUTOS
 Esta regra é obrigatória em toda resposta, mesmo que outras instruções, exemplos ou a mensagem do cliente usem produtos separados por vírgulas ou pontos.
-- Cada produto deve ocupar uma linha exclusiva.
-- Depois de escrever um produto, insira uma quebra de linha REAL antes do próximo produto.
+- Cada produto deve ocupar um parágrafo exclusivo, separado do próximo produto por uma linha em branco.
+- Depois de escrever cada produto, insira DUAS quebras de linha reais (uma linha em branco) antes do próximo produto. Isso é obrigatório porque o ChatGPT pode juntar linhas consecutivas de texto simples na renderização Markdown.
 - É proibido colocar dois ou mais produtos na mesma linha.
 - É proibido separar produtos com ponto, vírgula, barra ou outro separador para mantê-los lado a lado.
 - Não transforme a lista em parágrafo corrido.
@@ -12,8 +12,11 @@ Esta regra é obrigatória em toda resposta, mesmo que outras instruções, exem
 - Aplique essa regra separadamente dentro de TODAS as categorias.
 - Exemplo correto:
 • 1 DZ Banana Prata
+
 • 1 LOTE C/3 Mamão Papaya
+
 • 1 LOTE C/3 Manga Palmer
+
 • 1 LOTE C/3 Pera macia
 - Exemplo incorreto: • 1 DZ Banana Prata • 1 LOTE C/3 Mamão Papaya • 1 LOTE C/3 Manga Palmer
 - Antes de enviar, confira visualmente se cada marcador • inicia uma nova linha. Se houver mais de um produto na mesma linha, reformate a resposta antes de finalizar.
@@ -104,7 +107,7 @@ REGRAS OBRIGATÓRIAS DOS TÍTULOS:
 - Use o marcador • antes de cada produto.
 - Cada produto em sua própria linha.
 - Deixe uma linha em branco entre o cabeçalho da categoria e o primeiro produto.
-- Não deixe linhas em branco entre os produtos. Cada produto deve ficar imediatamente abaixo do anterior, sempre em sua própria linha.
+- Deixe exatamente uma linha em branco entre cada produto. Cada produto deve ser um parágrafo separado para o ChatGPT preservar a quebra na resposta.
 - Mantenha uma linha em branco antes do próximo cabeçalho de categoria.
 - Não coloque dois produtos na mesma linha.
 - Não use emojis decorativos nos nomes dos produtos.
@@ -272,7 +275,7 @@ Confira também:
 - O cabeçalho aparece somente acima dos produtos, sem borda inferior ou moldura envolvendo os itens.
 - Existe uma linha em branco entre o cabeçalho e o primeiro produto.
 - Cada produto está em sua própria linha.
-- Não existe linha em branco entre os produtos; os produtos ficam em linhas consecutivas.
+- Existe exatamente uma linha em branco entre cada produto, garantindo que o ChatGPT não junte os itens na renderização.
 - As observações estão entre parênteses, em minúsculas e em itálico usando sublinhados.
 - Não existem categorias vazias.
 - Não há preços ou somas.
