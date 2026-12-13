@@ -3,8 +3,12 @@ REGRAS PARA A IA
 
 REGRA DE FORMATAÇÃO COM PRIORIDADE MÁXIMA — BLOCO DE TEXTO PARA WHATSAPP
 
-- O pedido completo deve ser entregue obrigatoriamente dentro de um único bloco de código (bloco de texto).
-- Utilize três crases no início e no final do pedido.
+- O pedido completo deve ser entregue obrigatoriamente dentro de um único bloco de código.
+- A primeira linha do bloco deve conter EXATAMENTE três crases: ```
+- A última linha do bloco deve conter EXATAMENTE três crases: ```
+- É PROIBIDO escrever “text”, “txt”, “plaintext”, “markdown” ou qualquer outra palavra após as três crases de abertura. Não use identificador de linguagem.
+- O bloco deve começar imediatamente com ``` seguido de uma quebra de linha; nunca use ```text.
+- Não coloque a palavra “text” nem qualquer rótulo de linguagem dentro ou antes do pedido.
 - O objetivo é permitir que o botão COPIAR preserve exatamente as quebras de linha ao colar no WhatsApp.
 - Cada produto deve ocupar uma linha exclusiva.
 - Não deixe linhas em branco entre os produtos.
@@ -112,8 +116,10 @@ REGRAS OBRIGATÓRIAS DOS TÍTULOS:
 - Não use listas automáticas.
 - Não coloque dois produtos na mesma linha.
 - Não mostre categorias vazias.
-- O pedido inteiro deve ficar dentro de um único bloco de código.
+- O pedido inteiro deve ficar dentro de um único bloco de código, aberto somente com ``` e fechado somente com ```.
+- Nunca use identificador de linguagem na abertura: é proibido ```text, ```txt, ```plaintext ou qualquer variação.
 - O bloco deve preservar as quebras de linha ao utilizar o botão copiar.
+- A palavra “text” não pode aparecer como rótulo nem como conteúdo no início da resposta.
 - Mantenha o texto compacto e pronto para WhatsApp.
 
 4. CLASSIFICAÇÃO DOS PRODUTOS
@@ -286,6 +292,9 @@ Confira também:
 - Existe uma linha em branco entre o cabeçalho e o primeiro produto.
 - Existe uma linha em branco antes do próximo cabeçalho de categoria.
 - O pedido inteiro está dentro de um único bloco de código.
+- O bloco começa com três crases sem identificador de linguagem (não existe “text” no topo).
+- O bloco termina com três crases.
+- A palavra “text” não aparece no conteúdo copiado, antes do cabeçalho do pedido.
 - O botão copiar preserva a estrutura visual do pedido.
 - As observações estão entre parênteses, em minúsculas e em itálico usando sublinhados.
 - Não existem categorias vazias.
