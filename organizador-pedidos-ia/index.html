@@ -3,13 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Regras e catálogo estáticos do Hortifruti Sabor Real para consulta por pessoas e inteligências artificiais, sem JavaScript.">
-<meta name="robots" content="index,follow">
+<meta name="description" content="Base de regras e catálogo atualizado do Hortifruti Sabor Real para uso por inteligências artificiais.">
 <title>Organizador de Pedidos IA | Hortifruti Sabor Real</title>
 <style>
-:root{color-scheme:light;--ink:#183126;--muted:#627368;--line:#dce8df;--green:#176b45;--bg:#f5f8f5}
+:root{color-scheme:light;--ink:#183126;--muted:#627368;--line:#dce8df;--green:#176b45;--bg:#f5f8f5;--red:#b42318}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:960px;margin:0 auto;padding:26px 17px 54px}.top{padding:22px;background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:16px}.eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--green)}h1{font-size:27px;line-height:1.2;margin:7px 0}h2{font-size:18px;margin:0 0 10px}p{margin:6px 0}.muted{color:var(--muted);font-size:13px}.section{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;margin:13px 0}.links{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}.links a{color:var(--green);font-weight:700;overflow-wrap:anywhere}.status{display:inline-flex;border-radius:20px;padding:5px 10px;background:#edf7ef;color:#176b45;font-size:12px;font-weight:800}.stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.stat{background:#f5f8f5;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:12px}.category{margin:13px 0}.category-title{font-weight:850;color:var(--green);border-bottom:1px solid var(--line);padding-bottom:5px}.item{padding:8px 0;border-bottom:1px solid #eff3ef}.item:last-child{border:0}.item b{display:block}.unit{font-family:ui-monospace,monospace;font-size:12px;color:#526458}.notice{padding:12px;border-radius:9px;background:#edf7ef;color:#235c3e;font-size:13px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f8f5;border:1px solid var(--line);border-radius:10px;padding:12px;font:12px/1.5 ui-monospace,monospace}.footer{color:var(--muted);font-size:11px;margin:20px 2px}
+main{max-width:960px;margin:0 auto;padding:26px 17px 54px}.top{padding:22px;background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:16px}.eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--green)}h1{font-size:27px;line-height:1.2;margin:7px 0}h2{font-size:18px;margin:0 0 10px}p{margin:6px 0}.muted{color:var(--muted);font-size:13px}.section{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;margin:13px 0}.links{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}.links a{color:var(--green);font-weight:700;overflow-wrap:anywhere}.status{display:inline-flex;align-items:center;gap:7px;border-radius:20px;padding:5px 10px;background:#edf7ef;color:#176b45;font-size:12px;font-weight:800}.status.error{background:#fff0ef;color:var(--red)}.status.loading{background:#fff7e5;color:#875a00}.stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.stat{background:#f5f8f5;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:12px}.category{margin:13px 0}.category-title{font-weight:850;color:var(--green);border-bottom:1px solid var(--line);padding-bottom:5px}.item{padding:8px 0;border-bottom:1px solid #eff3ef}.item:last-child{border:0}.item b{display:block}.unit{font-family:ui-monospace,monospace;font-size:12px;color:#526458}.empty,.warning{padding:12px;border-radius:9px;background:#fff7e5;color:#765200;font-size:13px}.errorbox{padding:12px;border-radius:9px;background:#fff0ef;color:#9c1b13;font-size:13px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f8f5;border:1px solid var(--line);border-radius:10px;padding:12px;font:12px/1.5 ui-monospace,monospace;max-height:420px;overflow:auto}.footer{color:var(--muted);font-size:11px;margin:20px 2px}
 </style>
 </head>
 <body>
@@ -17,44 +16,35 @@ main{max-width:960px;margin:0 auto;padding:26px 17px 54px}.top{padding:22px;back
 <header class="top">
 <div class="eyebrow">Hortifruti Sabor Real · Consulta para inteligência artificial</div>
 <h1>Organizador de pedidos</h1>
-<p>Esta página contém as regras oficiais e o catálogo de produtos ativos em texto HTML estático. Não precisa executar JavaScript, conectar ao Firebase no navegador nem aguardar carregamento de scripts.</p>
-<div class="status">✓ Conteúdo estático · 80 produtos ativos</div>
+<p>Esta página consulta os produtos diretamente do Firestore. O catálogo público catalogo.json também é atualizado automaticamente pelo GitHub Actions às 08h, 14h e 20h (horário de Brasília), para que a IA possa consultá-lo sem executar JavaScript.</p>
+<div class="status loading" id="status">⏳ Conectando ao catálogo do Firebase…</div>
 <div class="links">
 <a href="./catalogo.json">Abrir catálogo público em JSON</a>
-<a href="./prompt-organizador.txt">Abrir instruções em TXT</a>
+<a href="./prompt-organizador.txt">Abrir regras oficiais em TXT</a>
 <a href="https://raw.githubusercontent.com/SamuelFrutas/samuel-prototipos/main/organizador-pedidos-ia/catalogo.json">JSON direto (GitHub Raw)</a>
-<a href="https://raw.githubusercontent.com/SamuelFrutas/samuel-prototipos/main/organizador-pedidos-ia/prompt-organizador.txt">Prompt direto (GitHub Raw)</a>
+<a href="https://raw.githubusercontent.com/SamuelFrutas/samuel-prototipos/main/organizador-pedidos-ia/prompt-organizador.txt">TXT direto (GitHub Raw)</a>
+<a href="#json">Ver catálogo carregado na página</a>
 </div>
 </header>
+
 <section class="section" id="catalogo">
-<h2>1. Catálogo oficial de produtos ativos</h2>
-<p class="muted">Cópia estática do arquivo catalogo.json. Somente produtos ativos são publicados. Para leitura automática, prefira abrir diretamente o JSON.</p>
-<div class="stats"><span class="stat">80 produtos ativos</span><span class="stat">4 produtos inativos excluídos</span></div>
-<div class="category"><div class="category-title">FRUTAS</div><div class="item"><b>Abacate</b><span class="unit">Unidades permitidas: UN</span></div><div class="item"><b>Abacaxi</b><span class="unit">Unidades permitidas: UN</span></div><div class="item"><b>Ameixa</b><span class="unit">Unidades permitidas: UN, LOTE C/10</span></div><div class="item"><b>Banana d'água</b><span class="unit">Unidades permitidas: UN, DZ</span></div><div class="item"><b>Banana Prata</b><span class="unit">Unidades permitidas: UN, DZ</span></div><div class="item"><b>Caju</b><span class="unit">Unidades permitidas: BDJ</span></div><div class="item"><b>Cereja</b><span class="unit">Unidades permitidas: BDJ</span></div><div class="item"><b>Goiaba vermelha</b><span class="unit">Unidades permitidas: UN, LOTE C/3</span></div><div class="item"><b>Kiwi</b><span class="unit">Unidades permitidas: UN, KG</span></div><div class="item"><b>Laranja pera</b><span class="unit">Unidades permitidas: UN, DZ</span></div><div class="item"><b>Limão</b><span class="unit">Unidades permitidas: UN, LOTE C/8</span></div><div class="item"><b>Maçã</b><span class="unit">Unidades permitidas: UN, LOTE C/5</span></div><div class="item"><b>Mamão Papaya</b><span class="unit">Unidades permitidas: UN, LOTE C/3</span></div><div class="item"><b>Manga Palmer</b><span class="unit">Unidades permitidas: UN, LOTE C/3</span></div><div class="item"><b>Maracujá</b><span class="unit">Unidades permitidas: UN, KG</span></div><div class="item"><b>Melancia</b><span class="unit">Unidades permitidas: 1/4, 1/8</span></div><div class="item"><b>Melão</b><span class="unit">Unidades permitidas: UN, METADE</span></div><div class="item"><b>Mirtilo</b><span class="unit">Unidades permitidas: BDJ</span></div><div class="item"><b>Morango</b><span class="unit">Unidades permitidas: BDJ</span></div><div class="item"><b>Pera macia</b><span class="unit">Unidades permitidas: UN, LOTE C/3</span></div><div class="item"><b>Pêssego</b><span class="unit">Unidades permitidas: UN, LOTE C/5</span></div><div class="item"><b>Pêssego</b><span class="unit">Unidades permitidas: UN, LOTE C/5</span></div><div class="item"><b>Tâmara</b><span class="unit">Unidades permitidas: BDJ</span></div><div class="item"><b>Uva preta</b><span class="unit">Unidades permitidas: BDJ</span></div><div class="item"><b>Uva verde</b><span class="unit">Unidades permitidas: BDJ</span></div></div><div class="category"><div class="category-title">VERDURAS</div><div class="item"><b>Acelga</b><span class="unit">Unidades permitidas: UN</span></div><div class="item"><b>Agrião</b><span class="unit">Unidades permitidas: MAÇO</span></div><div class="item"><b>Aipo</b><span class="unit">Unidades permitidas: UN</span></div><div class="item"><b>Alecrim</b><span class="unit">Unidades permitidas: MAÇO</span></div><div class="item"><b>Alface americana</b><span class="unit">Unidades permitidas: UN</span></div><div class="item"><b>Alface crespa</b><span class="unit">Unidades permitidas: UN</span></div><div class="item"><b>Alface lisa</b><span class="unit">Unidades permitidas: UN</span></div><div class="item"><b>Alface roxa</b><span class="unit">Unidades permitidas: UN</span></div><div class="item"><b>Alho-poró</b><span class="unit">Unidades permitidas: UN</span></div><div class="item"><b>Bertalha</b><span class="unit">Unidades permitidas: MAÇO</span></div><div class="item"><b>Brócolis americano</b><span class="unit">Unidades permitidas: UN</span></div><div class="item"><b>Brócolis comun</b><span class="unit">Unidades permitidas: UN</span></div><div class="item"><b>Cebolinha</b><span class="unit">Unidades permitidas: MAÇO</span></div><div class="item"><b>Cheiro Verde</b><span class="unit">Unidades permitidas: MAÇO</span></div><div class="item"><b>Chicória</b><span class="unit">Unidades permitidas: UN</span></div><div class="item"><b>Coentro</b><span class="unit">Unidades permitidas: MAÇO</span></div><div class="item"><b>Couve</b><span class="unit">Unidades permitidas: MAÇO</span></div><div class="item"><b>Couve-flor</b><span class="unit">Unidades permitidas: UN</span></div><div class="item"><b>Espinafre</b><span class="unit">Unidades permitidas: MAÇO</span></div><div class="item"><b>Hortelã</b><span class="unit">Unidades permitidas: MAÇO</span></div><div class="item"><b>Manjericão</b><span class="unit">Unidades permitidas: MAÇO</span></div><div class="item"><b>Rabanete</b><span class="unit">Unidades permitidas: MAÇO</span></div><div class="item"><b>Rúcula</b><span class="unit">Unidades permitidas: MAÇO</span></div><div class="item"><b>Salsa</b><span class="unit">Unidades permitidas: MAÇO</span></div><div class="item"><b>Tomilho</b><span class="unit">Unidades permitidas: MAÇO</span></div></div><div class="category"><div class="category-title">LEGUMES</div><div class="item"><b>Abóbora japonesa</b><span class="unit">Unidades permitidas: UN</span></div><div class="item"><b>Abobrinha</b><span class="unit">Unidades permitidas: UN, KG</span></div><div class="item"><b>Aipim</b><span class="unit">Unidades permitidas: UN, KG</span></div><div class="item"><b>Alho</b><span class="unit">Unidades permitidas: UN, KG</span></div><div class="item"><b>Batata baroa</b><span class="unit">Unidades permitidas: UN, KG</span></div><div class="item"><b>Batata doce</b><span class="unit">Unidades permitidas: UN, KG</span></div><div class="item"><b>Batata inglesa</b><span class="unit">Unidades permitidas: UN, KG</span></div><div class="item"><b>Berinjela</b><span class="unit">Unidades permitidas: UN, KG</span></div><div class="item"><b>Beterraba</b><span class="unit">Unidades permitidas: UN, KG</span></div><div class="item"><b>Cebola</b><span class="unit">Unidades permitidas: UN, KG</span></div><div class="item"><b>Cebola roxa</b><span class="unit">Unidades permitidas: UN, KG</span></div><div class="item"><b>Cenoura</b><span class="unit">Unidades permitidas: UN, KG</span></div><div class="item"><b>Chuchu</b><span class="unit">Unidades permitidas: UN, KG</span></div><div class="item"><b>Gengibre</b><span class="unit">Unidades permitidas: UN, KG</span></div><div class="item"><b>Inhame</b><span class="unit">Unidades permitidas: UN, KG</span></div><div class="item"><b>Jiló</b><span class="unit">Unidades permitidas: UN, KG</span></div><div class="item"><b>Pepino</b><span class="unit">Unidades permitidas: UN, KG</span></div><div class="item"><b>Pimentão amarelo</b><span class="unit">Unidades permitidas: UN, KG</span></div><div class="item"><b>Pimentão verde</b><span class="unit">Unidades permitidas: UN, KG</span></div><div class="item"><b>Pimentão vermelho</b><span class="unit">Unidades permitidas: UN, KG</span></div><div class="item"><b>Quiabo</b><span class="unit">Unidades permitidas: KG</span></div><div class="item"><b>Repolho roxo</b><span class="unit">Unidades permitidas: UN</span></div><div class="item"><b>Repolho Verde</b><span class="unit">Unidades permitidas: UN</span></div><div class="item"><b>Tomate cereja</b><span class="unit">Unidades permitidas: BDJ</span></div><div class="item"><b>Tomate italiano</b><span class="unit">Unidades permitidas: UN, KG</span></div><div class="item"><b>Tomate salada</b><span class="unit">Unidades permitidas: UN, KG</span></div><div class="item"><b>Vagem macarrão</b><span class="unit">Unidades permitidas: BDJ</span></div><div class="item"><b>Vagem manteiga</b><span class="unit">Unidades permitidas: BDJ</span></div></div><div class="category"><div class="category-title">OUTROS</div><div class="item"><b>Água de coco 500 ml</b><span class="unit">Unidades permitidas: UN</span></div><div class="item"><b>Ovos caipira</b><span class="unit">Unidades permitidas: DZ</span></div></div>
+<h2>1. Catálogo oficial de produtos</h2>
+<p class="muted">Dados consultados diretamente da coleção <code>produtos</code> do Firestore. Somente produtos ativos são apresentados. Categorias e unidades são lidas do cadastro, sem lista manual duplicada.</p>
+<div class="stats" id="stats"></div>
+<div id="catalog-content"><div class="empty">Carregando produtos…</div></div>
 </section>
+
 <section class="section" id="instrucoes-ia">
 <h2>2. Instruções completas para a IA</h2>
-<div class="notice">Compatível com leitores que não executam JavaScript: as instruções abaixo já estão no HTML e também disponíveis no arquivo TXT direto.</div>
-<pre>ORGANIZADOR DE PEDIDOS — HORTIFRUTI SABOR REAL
+<p>As regras oficiais estão integralmente nesta própria página. Para conferir os produtos sem executar JavaScript, a IA deve consultar também o arquivo JSON público: <a href="./catalogo.json">catalogo.json</a>. Esse arquivo é gerado automaticamente a partir da coleção produtos do Firebase.</p>
+<pre id="prompt-content">ORGANIZADOR DE PEDIDOS — HORTIFRUTI SABOR REAL
 REGRAS PARA A IA
 
-Antes de organizar qualquer pedido, consulte o catálogo público catalogo.json. O catálogo oficial é a fonte de verdade para confirmar nome do produto, categoria e unidades de venda permitidas. Este arquivo é a fonte de verdade para as regras de interpretação, quantidades automáticas e formato final.
-
-PÁGINA OFICIAL E CATÁLOGO PÚBLICO — CONSULTA OBRIGATÓRIA
-Página oficial com as regras e o catálogo: https://samuelfrutas.github.io/samuel-prototipos/organizador-pedidos-ia/
-Arquivo público do catálogo em JSON: https://samuelfrutas.github.io/samuel-prototipos/organizador-pedidos-ia/catalogo.json
-Antes de organizar o pedido, tente abrir e consultar esses endereços. Use o catálogo público para confirmar nomes, categorias e unidades dos produtos. Se não conseguir acessar os endereços, não diga que consultou o catálogo; aplique as regras comerciais deste prompt e sinalize somente dúvidas reais.
-
-IMPORTANTE PARA IAs QUE NÃO EXECUTAM JAVASCRIPT:
-- NÃO dependa de JavaScript, Firebase no navegador, carregamento dinâmico, botões ou espera pela execução de scripts.
-- Leia diretamente este arquivo TXT e abra o catalogo.json pelo endereço público acima.
-- O catalogo.json já contém somente produtos ativos. Considere exclusivamente os produtos presentes nele.
-- Se não conseguir abrir o JSON, não invente produtos nem afirme que consultou o catálogo. Use as regras deste prompt e sinalize apenas dúvidas reais sobre produtos.
-- A página HTML é uma apresentação estática. As fontes diretas para leitura automática são este arquivo TXT e o catalogo.json.
+Antes de organizar qualquer pedido, consulte o catálogo atualizado nesta página. O catálogo oficial é a fonte de verdade para confirmar nome do produto, categoria e unidades de venda permitidas. Este arquivo é a fonte de verdade para as regras de interpretação, quantidades automáticas e formato final.
 
 PRECEDÊNCIA DAS INFORMAÇÕES
 1. A mensagem original do cliente é soberana para produtos, quantidades, frações, unidades e observações.
-2. O catálogo público catalogo.json é soberano para nome oficial, categoria e formas de venda cadastradas.
+2. O catálogo do Firebase é soberano para nome oficial, categoria e formas de venda cadastradas.
 3. Este prompt é soberano para o formato visual, abreviações, quantidades automáticas e regras de saída.
 4. Se houver conflito ou dúvida real, não adivinhe nem altere silenciosamente: sinalize em 📝 OBSERVAÇÕES. EXCEÇÕES OBRIGATÓRIAS: (a) banana sem variedade significa Banana Prata; (b) para Morango, CX significa BDJ; (c) Manga Palmer sem quantidade significa 3 UN; (d) Abacaxi sem quantidade significa 1 UN. Essas regras específicas prevalecem sobre divergências do cadastro e sobre regras gerais de dúvida.
 5. Consulte somente a coleção de produtos disponibilizada nesta página. Não tente acessar pedidos, clientes, endereços, usuários ou outras coleções.
@@ -126,7 +116,7 @@ REGRAS OBRIGATÓRIAS DOS TÍTULOS:
 - Mantenha o texto simples, compacto e pronto para WhatsApp.
 
 4. CLASSIFICAÇÃO DOS PRODUTOS
-Consulte primeiro a categoria do produto no catálogo público catalogo.json. O catálogo prevalece sobre qualquer suposição.
+Consulte primeiro a categoria do produto no catálogo atualizado do Firebase. O catálogo prevalece sobre qualquer suposição.
 Referências de classificação do prompt:
 FRUTAS: banana, maçã, mamão, manga, abacaxi, melancia, melão, uva, morango, pera, pêssego, ameixa, abacate, goiaba, limão, laranja, tangerina, mexerica, kiwi, caju, cereja, mirtilo e demais frutas.
 VERDURAS: alface, rúcula, agrião, couve, couve-flor, brócolis, cheiro-verde, salsa, coentro, hortelã, alho-poró, rabanete e ervas.
@@ -301,7 +291,165 @@ Confira também:
 RETORNE SOMENTE O PEDIDO ORGANIZADO, PRONTO PARA COPIAR E COLAR NO WHATSAPP.
 O pedido a organizar é a mensagem recebida no chat. Não espere que o usuário preencha um campo dentro deste site.</pre>
 </section>
-<footer class="footer">Hortifruti Sabor Real · Fontes públicas somente para leitura · Catálogo: 80 produtos ativos · Atualização do snapshot: 2026-12-13T02:34:44.594592+00:00</footer>
+
+<section class="section" id="json">
+<h2>3. Dados estruturados</h2>
+<p class="muted">Representação resumida do mesmo catálogo carregado acima. Contém apenas nome, categoria e unidades permitidas; nenhum dado de cliente ou pedido.</p>
+<pre id="json-output">Aguardando leitura do Firebase…</pre>
+</section>
+
+<footer class="footer">Consulta somente leitura · Firebase: coleção produtos · Nenhuma gravação é realizada por esta página · Hortifruti Sabor Real</footer>
 </main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBLU3UNXuPGUFrpmV6syI80ynUHppupeNA",
+  authDomain: "samuel-frutas.firebaseapp.com",
+  projectId: "samuel-frutas",
+  storageBucket: "samuel-frutas.firebasestorage.app",
+  messagingSenderId: "475005081261",
+  appId: "1:475005081261:web:314ac91f8b0578b995824"
+};
+
+const app = initializeApp(firebaseConfig, "organizador-pedidos-ia");
+const db = getFirestore(app);
+const statusEl = document.getElementById("status");
+const catalogEl = document.getElementById("catalog-content");
+const jsonEl = document.getElementById("json-output");
+const statsEl = document.getElementById("stats");
+
+function norm(v) {
+  return String(v ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+}
+function categoryOf(value) {
+  const v = norm(value);
+  if (["fruta","frutas"].includes(v)) return "FRUTAS";
+  if (["legume","legumes"].includes(v)) return "LEGUMES";
+  if (["verdura","verduras"].includes(v)) return "VERDURAS";
+  if (["aguaovos","agua e ovos","outros","outro"].includes(v)) return "OUTROS";
+  return "NÃO CLASSIFICADA";
+}
+function addUnit(out, value, quantity) {
+  const raw = String(value ?? "").trim();
+  if (!raw) return;
+  const v = norm(raw);
+  let unit = "";
+  if (v === "un" || v.includes("unidade")) unit = "UN";
+  else if (v === "kg" || v.includes("quilo")) unit = "KG";
+  else if (v.includes("maco")) unit = "MAÇO";
+  else if (v.includes("duzia")) unit = "DZ";
+  else if (v.includes("bdj") || v.includes("bandeja")) unit = "BDJ";
+  else if (v.includes("1/4") || v.includes("um quarto")) unit = "1/4";
+  else if (v.includes("1/8") || v.includes("um oitavo")) unit = "1/8";
+  else if (v.includes("metade") || v === "1/2") unit = "METADE";
+  else if (v.includes("lote")) {
+    const match = raw.match(/c\s*\/\s*(\d+)/i);
+    unit = "LOTE" + (match ? " C/" + match[1] : (quantity ? " C/" + quantity : ""));
+  } else unit = raw.toUpperCase();
+  if (unit && !out.includes(unit)) out.push(unit);
+}
+function unitsOf(data) {
+  const out = [];
+  const u = data.unidadesMedida && typeof data.unidadesMedida === "object" ? data.unidadesMedida : {};
+  if (u.unidade === true || data.unidade === true || data.un === true) addUnit(out, "UN");
+  if (u.quilo === true || data.quilo === true || data.kg === true) addUnit(out, "KG");
+  if (u.maco === true || data.maco === true || data.maço === true) addUnit(out, "MAÇO");
+  if (u.duzia === true || data.duzia === true || data.dúzia === true) addUnit(out, "DZ");
+  if (u.bdj === true) addUnit(out, "BDJ");
+  if (u.umQuarto === true) addUnit(out, "1/4");
+  if (u.umOitavo === true) addUnit(out, "1/8");
+  if (u.metade === true) addUnit(out, "METADE");
+  const loteQty = u.quantidadePorLote || data.quantidadeLote || data.loteQuantity || data.lote_quantidade;
+  if (u.lote === true || data.lote === true) addUnit(out, "LOTE", loteQty);
+  const forms = data.formasVenda || data.formasDeVenda;
+  if (Array.isArray(forms)) {
+    for (const form of forms) {
+      if (typeof form === "string") addUnit(out, form, loteQty);
+      else if (form && typeof form === "object") addUnit(out, form.tipo || form.rotulo, form.quantidade || loteQty);
+    }
+  }
+  const legacy = data.unidades || data.units;
+  if (Array.isArray(legacy)) legacy.forEach(v => addUnit(out, v, loteQty));
+  else if (legacy && typeof legacy === "object") {
+    for (const [key,value] of Object.entries(legacy)) if (value === true || value === "true" || (typeof value === "number" && value > 0)) addUnit(out, key, loteQty);
+  }
+  return out;
+}
+function render(products) {
+  const order = ["FRUTAS","VERDURAS","LEGUMES","OUTROS","NÃO CLASSIFICADA"];
+  const grouped = Object.fromEntries(order.map(k => [k, products.filter(p => p.categoria === k)]));
+  catalogEl.innerHTML = "";
+  let count = 0;
+  for (const category of order) {
+    const items = grouped[category];
+    if (!items.length) continue;
+    count += items.length;
+    const section = document.createElement("div");
+    section.className = "category";
+    const heading = document.createElement("div");
+    heading.className = "category-title";
+    heading.textContent = category;
+    section.appendChild(heading);
+    for (const p of items) {
+      const row = document.createElement("div");
+      row.className = "item";
+      const name = document.createElement("b");
+      name.textContent = p.nome;
+      const units = document.createElement("span");
+      units.className = "unit";
+      units.textContent = p.unidades.length ? "Unidades permitidas: " + p.unidades.join(", ") : "Unidades não informadas no cadastro — confirmar antes de converter";
+      row.append(name, units);
+      section.appendChild(row);
+    }
+    catalogEl.appendChild(section);
+  }
+  statsEl.innerHTML = "";
+  const labels = [count + " produtos ativos", products.filter(p=>p.categoria==="NÃO CLASSIFICADA").length + " sem categoria reconhecida"];
+  for (const label of labels) {
+    const span = document.createElement("span");
+    span.className = "stat";
+    span.textContent = label;
+    statsEl.appendChild(span);
+  }
+  jsonEl.textContent = JSON.stringify({
+    fonte: "Firestore / samuel-frutas / produtos",
+    somenteLeitura: true,
+    totalProdutosAtivos: count,
+    produtos: products
+  }, null, 2);
+}
+async function load() {
+  try {
+    const snapshot = await getDocs(collection(db, "produtos"));
+    const products = [];
+    snapshot.forEach(docSnap => {
+      const data = docSnap.data() || {};
+      const active = data.ativo !== undefined ? data.ativo : (data.active !== undefined ? data.active : true);
+      if (active === false) return;
+      const name = String(data.nome || data.name || "").trim();
+      if (!name) return;
+      products.push({
+        nome: name,
+        categoria: categoryOf(data.categoria || data.category || ""),
+        unidades: unitsOf(data)
+      });
+    });
+    products.sort((a,b) => a.categoria.localeCompare(b.categoria,"pt-BR") || a.nome.localeCompare(b.nome,"pt-BR"));
+    render(products);
+    statusEl.className = "status";
+    statusEl.textContent = "✓ Catálogo conectado · " + products.length + " produtos ativos";
+  } catch (error) {
+    console.error("Falha ao consultar catálogo de produtos:", error);
+    statusEl.className = "status error";
+    statusEl.textContent = "⚠ Não foi possível acessar o catálogo";
+    catalogEl.innerHTML = '<div class="errorbox">O Firebase recusou ou não concluiu a leitura da coleção produtos. Verifique as regras de leitura do Firestore. Nenhum outro dado foi consultado.</div>';
+    jsonEl.textContent = JSON.stringify({erro:"catalogo_indisponivel",mensagem:"A IA não deve presumir que o catálogo está carregado."},null,2);
+  }
+}
+load();
+</script>
 </body>
 </html>
