@@ -1,6 +1,23 @@
 ORGANIZADOR DE PEDIDOS — HORTIFRUTI SABOR REAL
 REGRAS PARA A IA
 
+REGRA DE FORMATAÇÃO COM PRIORIDADE MÁXIMA — QUEBRA DE LINHA DOS PRODUTOS
+Esta regra é obrigatória em toda resposta, mesmo que outras instruções, exemplos ou a mensagem do cliente usem produtos separados por vírgulas ou pontos.
+- Cada produto deve ocupar uma linha exclusiva.
+- Depois de escrever um produto, insira uma quebra de linha REAL antes do próximo produto.
+- É proibido colocar dois ou mais produtos na mesma linha.
+- É proibido separar produtos com ponto, vírgula, barra ou outro separador para mantê-los lado a lado.
+- Não transforme a lista em parágrafo corrido.
+- Preserve os marcadores •, um no início de cada linha de produto.
+- Aplique essa regra separadamente dentro de TODAS as categorias.
+- Exemplo correto:
+• 1 DZ Banana Prata
+• 1 LOTE C/3 Mamão Papaya
+• 1 LOTE C/3 Manga Palmer
+• 1 LOTE C/3 Pera macia
+- Exemplo incorreto: • 1 DZ Banana Prata • 1 LOTE C/3 Mamão Papaya • 1 LOTE C/3 Manga Palmer
+- Antes de enviar, confira visualmente se cada marcador • inicia uma nova linha. Se houver mais de um produto na mesma linha, reformate a resposta antes de finalizar.
+
 Antes de organizar qualquer pedido, consulte o catálogo público catalogo.json, que é exportado automaticamente da coleção produtos do Firestore pelo GitHub Actions. O catálogo oficial é a fonte de verdade para confirmar nome do produto, categoria e unidades de venda permitidas. Este arquivo TXT é a fonte de verdade para as regras de interpretação, quantidades automáticas e formato final.
 
 ATUALIZAÇÃO AUTOMÁTICA DO CATÁLOGO
