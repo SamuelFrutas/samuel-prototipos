@@ -53,5 +53,4 @@ function removeItem(id){delete cart[id];render();if(totals().count)openCart();el
 function closeCart(){$("overlay").classList.remove("show")}
 function demoFinish(){closeCart();toast("Prévia do protótipo: envio real será conectado depois.")}
 let timer;function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(timer);timer=setTimeout(()=>$("toast").classList.remove("show"),2200)}
-tabs();render();
-</script></body></html>
+// Edite estes dois campos para publicar um aviso no destaque da loja.\nconst noticeConfig={title:"Avisos",message:"Nenhum aviso no momento."};\n$("noticeTitle").textContent=noticeConfig.title;\n$("noticeMessage").textContent=noticeConfig.message;\n$("noticeArea").hidden=!noticeConfig.message.trim();\ntabs();render();\n</script></body></html>
