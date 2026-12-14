@@ -12,104 +12,13 @@
 .pricebar{margin-top:14px}.pricebar strong{font-size:17px}.pricebar small{font-size:11px}.measure-prompt{font-size:11px;max-width:220px}.counter{gap:10px;padding:5px}.counter button{width:39px;height:39px;font-size:23px}.counter b{font-size:15px;min-width:18px}.itemtotal{font-size:12px;margin-top:10px}.obs{font-size:13px;min-height:43px;padding:10px;margin-top:10px}
 .footnote{font-size:11px;line-height:1.5}.developer{padding:18px 14px;margin:12px auto 24px}.developer .devname{font-size:16px}.developer p,.developer a{font-size:12px}.head{min-height:76px;height:auto}.brand{gap:9px;min-width:0}.brand b{font-size:14px;line-height:1.2}.brand small{font-size:10px}.mark{width:40px;height:40px;flex:0 0 40px}.headactions{gap:5px;flex-shrink:0}.schedule-banner{margin:5px 0 13px;padding:15px 14px;min-height:78px}.schedule-copy strong{font-size:14px}.schedule-copy small{font-size:11px}.schedule-icon{width:43px;height:43px;flex-basis:43px}.cartbar{bottom:10px;padding:11px 12px 11px 14px}.bag{width:42px;height:42px}.bag svg{width:24px;height:24px}.cartsummary b{font-size:13px}.cartsummary small{font-size:12px}.viewcart{font-size:13px;padding:13px 16px}
 .sheet{padding:19px;max-height:92vh}.sheethead h2{font-size:22px}.sheethead p{font-size:12px}.close{font-size:12px;padding:11px 13px}.cartitemtop b{font-size:14px}.cartitemtop small{font-size:12px}.cartdetail .lineprice{font-size:14px}.cartobs{font-size:12px;padding:10px}.fee{font-size:13px}.total{font-size:14px}.total b{font-size:25px}.confirm{font-size:14px;padding:16px}.demo{font-size:10px}
-}.brand-mark svg,.carttop svg,.schedule-icon svg,.notice-symbol svg{width:24px;height:24px;display:block}.brand-mark{background:#145b3b;color:#d9ef9a}.carttop{display:inline-flex;align-items:center;gap:6px}.carttop svg{width:19px;height:19px}.schedule-icon svg{width:25px;height:25px}.notice-area{margin:16px 0 22px;padding:19px 20px;border-radius:17px;background:linear-gradient(115deg,#103d2b,#176b44);color:#fff;min-height:132px;box-shadow:0 7px 20px #103d2b20}.notice-heading{display:flex;align-items:center;gap:11px}.notice-symbol{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:#ffffff1c;color:#d9ef9a}.notice-symbol svg{width:23px;height:23px}.notice-heading strong{display:block;font-size:17px;font-weight:900}.notice-heading small{display:block;margin-top:3px;color:#d6e7da;font-size:11px}.notice-area p{margin:14px 0 0;padding-top:12px;border-top:1px solid #ffffff2c;color:#f0f6ed;font-size:13px;line-height:1.5;white-space:pre-line}
-/* Grade compacta para celular: dois produtos por linha, quatro em uma grade 2x2. */
-@media(max-width:600px){
-.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.product{padding:10px;border-radius:14px;min-width:0}
-.prodtop{display:block}
-.photo{width:100%;height:105px;min-width:0;max-width:none;flex-basis:auto;border-radius:11px;margin-bottom:9px}
-.prodname{font-size:14px;line-height:1.2;overflow-wrap:anywhere}
-.category{font-size:10px;margin-top:3px}
-.divider{margin:9px 0}
-.label{font-size:10px;line-height:1.25;margin-bottom:6px}
-.measures{gap:5px}
-.measure{font-size:10px;min-height:38px;padding:6px 7px;flex:1 1 calc(50% - 5px);min-width:0}
-.measure.active{padding:5px 6px}
-.measure .subprice{font-size:9px}
-.pricebar{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:9px}
-.pricebar strong{font-size:13px}
-.pricebar small{font-size:9px}
-.measure-prompt{font-size:9px;max-width:none;padding:6px}
-.counter{justify-content:space-between;width:100%;gap:5px}
-.counter button{width:31px;height:31px;font-size:19px}
-.counter b{font-size:13px}
-.itemtotal{font-size:10px;text-align:left;line-height:1.35}
-.addobs{font-size:10px;margin-top:7px}
-.obs{font-size:11px;min-height:38px}
-}
-@media(max-width:360px){
-.products{gap:8px}
-.product{padding:8px}
-.photo{height:88px}
-.prodname{font-size:13px}
-.measure{font-size:9px;padding:5px}
-.measure.active{padding:4px}
-.counter button{width:28px;height:29px}
-}
-.observation-modal{display:none;position:fixed;inset:0;z-index:30;background:#0d2119b8;align-items:center;justify-content:center;padding:16px}.observation-modal.show{display:flex}.observation-box{width:min(440px,100%);background:#fff;border-radius:18px;padding:18px;box-shadow:0 20px 60px #071b12aa}.observation-input{width:100%;min-height:115px;resize:vertical;border:1px solid #dce5dc;border-radius:11px;padding:12px;font:inherit;font-size:14px;outline-color:#145b3b}.observation-actions{display:flex;gap:9px;margin-top:12px}.observation-actions button{flex:1;border:0;border-radius:10px;padding:12px;font-size:12px;font-weight:850}.observation-cancel{background:#edf2ed;color:#526158}.observation-save{background:#145b3b;color:#fff}
-/* Ajuste de leitura e hierarquia visual dos cards no celular. */
-@media(max-width:600px){
-  .product{padding:12px;border:1px solid #d5e1d5;border-top:3px solid #7da889;border-radius:15px;box-shadow:0 4px 13px #183b2412}
-  .photo{height:112px;margin-bottom:10px}
-  .prodname{font-size:16px;line-height:1.25;font-weight:900}
-  .category{font-size:11px;margin-top:4px}
-  .label{font-size:11px;line-height:1.3;margin-bottom:7px}
-  .measure{font-size:11px;line-height:1.2;min-height:42px;padding:8px 7px}
-  .measure.active{padding:7px 6px;border-width:2px}
-  .measure .subprice{font-size:10px;margin-top:4px}
-  .pricebar{gap:9px;margin-top:11px}
-  .pricebar strong{font-size:15px}
-  .pricebar small{font-size:10px}
-  .counter{padding:5px;border-radius:11px}
-  .counter button{width:34px;height:34px;font-size:21px}
-  .counter b{font-size:14px}
-  .itemtotal{font-size:11px;line-height:1.4;margin-top:9px}
-  .addobs{display:flex;align-items:center;justify-content:center;width:100%;min-height:36px;margin-top:9px;padding:8px 6px;border:1px solid #d8e8d8;border-radius:10px;background:#f0f7ee;color:#205d3b;font-size:11px;font-weight:850}
-  .measure-prompt{font-size:10px;line-height:1.35}
-}
-@media(max-width:360px){
-  .prodname{font-size:15px}
-  .measure{font-size:10px}
-  .counter button{width:31px;height:32px}
-}
-/* Unidades de medida mais legíveis nos cards compactos. */
-@media(max-width:600px){
-  .measure{font-size:13px;line-height:1.25;font-weight:900;min-height:44px;padding:9px 7px}
-  .measure.active{padding:8px 6px}
-  .measure .subprice{font-size:11px;font-weight:750}
-}
-@media(max-width:360px){
-  .measure{font-size:12px;padding:8px 6px}
-  .measure .subprice{font-size:10px}
-}
-/* Cards recolhidos com seleção expansível no celular. */
-.product-toggle{display:flex;width:100%;align-items:center;gap:11px;padding:0;border:0;background:transparent;text-align:left;color:inherit}
-.product-toggle-copy{display:flex;min-width:0;flex:1;flex-direction:column;align-items:flex-start}
-.product-toggle .photo{display:block;width:78px;height:78px;flex:0 0 78px;margin:0;border-radius:12px}
-.product-toggle .prodname{display:block;font-size:15px;line-height:1.2;font-weight:900}
-.product-toggle .category{display:block;margin-top:4px;font-size:10px}
-.tap-hint{display:inline-flex;align-items:center;gap:5px;margin-top:9px;color:#276b47;font-size:11px;font-weight:850}
-.tap-hint span{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#eaf4e8;font-size:14px}
-.product-details{display:block}
-@media(max-width:600px){
- .product{padding:11px;border-radius:15px;min-height:0}
- .product-toggle{gap:10px}
- .product-toggle .photo{width:76px;height:76px;flex-basis:76px;margin:0}
- .product-toggle .prodname{font-size:15px}
- .product-toggle .category{font-size:10px}
- .tap-hint{font-size:11px;margin-top:8px}
- .product-details{display:none}
- .product.expanded .product-details{display:block}
- .product.expanded{border-color:#8caf94;box-shadow:0 5px 16px #183b241b}
-}
-</style></head><body>
+}.brand-mark svg,.carttop svg,.schedule-icon svg,.notice-symbol svg{width:24px;height:24px;display:block}.brand-mark{background:#145b3b;color:#d9ef9a}.carttop{display:inline-flex;align-items:center;gap:6px}.carttop svg{width:19px;height:19px}.schedule-icon svg{width:25px;height:25px}.notice-area{margin:16px 0 22px;padding:19px 20px;border-radius:17px;background:linear-gradient(115deg,#103d2b,#176b44);color:#fff;min-height:132px;box-shadow:0 7px 20px #103d2b20}.notice-heading{display:flex;align-items:center;gap:11px}.notice-symbol{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:#ffffff1c;color:#d9ef9a}.notice-symbol svg{width:23px;height:23px}.notice-heading strong{display:block;font-size:17px;font-weight:900}.notice-heading small{display:block;margin-top:3px;color:#d6e7da;font-size:11px}.notice-area p{margin:14px 0 0;padding-top:12px;border-top:1px solid #ffffff2c;color:#f0f6ed;font-size:13px;line-height:1.5;white-space:pre-line}</style></head><body>
 <div class="wrap"><header class="head"><div class="brand"><div class="mark brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" role="img"><path d="M39 8C24 8 12 13 9 25c-2 8 4 14 12 13 13-2 18-15 18-30Z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M9 39c7-11 14-17 25-24M17 29c-1-5-4-8-8-10m17 2c5 0 8 2 10 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div><div><b>Hortifruti Sabor Real</b><small>Frutas · Legumes · Verduras</small></div></div><div class="headactions"><button class="carttop" onclick="openCart()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/></svg> Sacola <span id="topcount">0</span></button></div></header>
 <a class="schedule-banner" href="https://samuelfrutas.github.io/Samuel-frutas-Agendamentos/preview/preview.html" target="_blank" rel="noopener"><span class="schedule-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 3v4M16.5 3v4M4 9.5h16M8 13h2m4 0h2M8 17h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="schedule-copy"><strong>Fazer pedido para outro dia</strong><small>Agende seu pedido com antecedência</small></span><span class="schedule-arrow">›</span></a>
 <section class="notice-area" id="noticeArea"><div class="notice-heading"><span class="notice-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 0 0-4 12.7c.7.5 1 1.1 1 1.8h6c0-.7.3-1.3 1-1.8A7 7 0 0 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 21h6m-5-3.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><strong id="noticeTitle">Avisos</strong><small>Comunicados do Hortifruti Sabor Real</small></div></div><p id="noticeMessage">Nenhum aviso no momento.</p></section>
 <div class="tools"><div><h2>Produtos disponíveis</h2><p>Selecione primeiro a medida de cada produto.</p></div><label class="search"><span>⌕</span><input id="search" placeholder="Buscar produto..." oninput="render()"></label></div><nav class="tabs" id="tabs"></nav><main id="catalog"></main><div class="footnote">Hortifruti Sabor Real · Imagens ilustrativas · Valores demonstrativos</div><section class="developer"><div class="devname">Desenvolvido por Samuel Marvila</div><p>Desenvolvimento de Sistemas e Soluções Digitais</p><a href="mailto:samuelmarvila17@gmail.com">samuelmarvila17@gmail.com</a><div class="devrole">Tecnologia que aproxima você do melhor em qualidade e praticidade.</div></section></div>
 <div class="cartbar" id="cartbar"><div class="cartsummary"><div class="bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5h14l1 12H4l1-12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9V6a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9 13v1m6-1v1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div><b id="cartcount">0 itens na sacola</b><small id="cartvalue">R$ 0,00</small></div></div><button class="viewcart" onclick="openCart()">Conferir pedido →</button></div>
-<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><section class="sheet"><div class="sheethead"><div><h2>Sua sacola</h2><p>Confira as medidas, quantidades e valores.</p></div><button class="close" onclick="closeCart()">Fechar ✕</button></div><div id="cartlist"></div><div class="fee"><span>Subtotal</span><b id="subtotal">R$ 0,00</b></div><div class="fee"><span>Taxa de entrega</span><b id="delivery">R$ 0,00</b></div><div class="total"><span>Total do pedido</span><b id="grandtotal">R$ 0,00</b></div><button class="confirm" onclick="demoFinish()">Continuar pedido</button><p class="demo">Demonstração: não envia pedido real nem acessa o cadastro do sistema original.</p></section></div><div class="observation-modal" id="observationModal" onclick="if(event.target===this)closeObservation()"><section class="observation-box"><div class="sheethead"><div><h2>Observação do produto</h2><p id="observationProduct">Escreva um detalhe para este item.</p></div><button class="close" type="button" onclick="closeObservation()">Fechar ✕</button></div><textarea id="observationInput" class="observation-input" placeholder="Ex.: banana mais madura, sem folhas..."></textarea><div class="observation-actions"><button type="button" class="observation-cancel" onclick="closeObservation()">Cancelar</button><button type="button" class="observation-save" onclick="saveObservation()">Salvar observação</button></div></section></div><div class="toast" id="toast"></div>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><section class="sheet"><div class="sheethead"><div><h2>Sua sacola</h2><p>Confira as medidas, quantidades e valores.</p></div><button class="close" onclick="closeCart()">Fechar ✕</button></div><div id="cartlist"></div><div class="fee"><span>Subtotal</span><b id="subtotal">R$ 0,00</b></div><div class="fee"><span>Taxa de entrega</span><b id="delivery">R$ 0,00</b></div><div class="total"><span>Total do pedido</span><b id="grandtotal">R$ 0,00</b></div><button class="confirm" onclick="demoFinish()">Continuar pedido</button><p class="demo">Demonstração: não envia pedido real nem acessa o cadastro do sistema original.</p></section></div><div class="toast" id="toast"></div>
 <script>
 const products=[
 {id:"f1",name:"Banana prata",category:"Frutas",image:"https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=320&h=320&fit=crop",measures:[{quantity:1,unit:"Dz",price:12},{quantity:2,unit:"Dz",price:22},{quantity:1,unit:"Lote",price:30}]},
@@ -132,15 +41,11 @@ const cartMeasureLabel=(c,m)=>{const count=Number(c.quantity)||0,q=Number(m.quan
 function totalItem(p,c){return calcSelection(p,c.quantity,p.measures[c.measureIndex])}
 function tabs(){const cats=["Todos","Frutas","Outros"];$("tabs").innerHTML=cats.map(c=>'<button class="tab '+(filter===c?'active':'')+'" onclick="setFilter(\''+c+'\')">'+c+'</button>').join("")}
 function setFilter(c){filter=c;tabs();render()}
-let expandedProductId=null;
-function toggleProduct(id){expandedProductId=expandedProductId===id?null:id;render()}
-function render(){const q=norm($("search").value),list=products.filter(p=>(filter==="Todos"||p.category===filter)&&norm(p.name).includes(q));let html="";for(const cat of ["Frutas","Outros"]){if(filter!=="Todos"&&filter!==cat)continue;const rows=list.filter(p=>p.category===cat);if(!rows.length)continue;html+='<div class="group-title"><h3>'+(cat==="Frutas"?"🍎 Frutas":"🍯 Outros")+'</h3><span>'+rows.length+' produtos</span></div><div class="products">'+rows.map(p=>{const c=cart[p.id]||(p.measures.length===1?{measureIndex:0,quantity:0,observation:"",obsOpen:false}:{measureIndex:null,quantity:0,observation:"",obsOpen:false});if(p.measures.length===1&&!cart[p.id])cart[p.id]=c;const m=c.measureIndex==null?null:p.measures[c.measureIndex],qty=c.quantity||0,expanded=expandedProductId===p.id;return '<article class="product '+(expanded?'expanded':'')+'" data-product="'+p.id+'"><button type="button" class="product-toggle" aria-expanded="'+expanded+'" onclick="toggleProduct(\''+p.id+'\')"><span class="photo"><img src="'+p.image+'" alt="'+p.name+'" loading="lazy"></span><span class="product-toggle-copy"><span class="prodname">'+p.name+'</span><span class="category">'+p.category+'</span><span class="tap-hint">'+(expanded?'Toque para recolher':'Toque aqui para selecionar')+' <span aria-hidden="true">'+(expanded?'−':'+')+'</span></span></span></button><div class="product-details"><div class="divider"></div>'+(p.measures.length>1?'<div class="label">Escolha a unidade ou lote</div><div class="measures">'+p.measures.map((x,i)=>'<button class="measure '+(c.measureIndex===i?'active':'')+'" onclick="choose(\''+p.id+'\','+i+')">'+label(x)+'<span class="subprice">'+money(x.price)+'</span></button>').join("")+'</div>':'')+'<div class="pricebar"><div>'+(m?'<strong>'+money(m.price)+'</strong><br><small>Informe a quantidade agora</small>':'<span class="measure-prompt">⚠ Escolha primeiro uma unidade de medida.</span>')+'</div><div class="counter"><button '+(!m||qty===0?'disabled':'')+' onclick="change(\''+p.id+'\',-1)">−</button><b>'+qty+'</b><button '+(!m?'disabled':'')+' onclick="change(\''+p.id+'\',1)">+</button></div></div>'+(m&&qty?'<div class="itemtotal">Total deste produto: <b>'+money(totalItem(p,c))+'</b></div><button class="addobs" type="button" onclick="openObservation(\''+p.id+'\')">'+(c.observation?'✎ Editar observação':'＋ Adicionar observação')+'</button>':'')+'</div></article>'}).join("")+'</div>'}if(!html)html='<div class="empty">Nenhum produto encontrado.</div>'; $("catalog").innerHTML=html;updateCart()}
+function render(){const q=norm($("search").value),list=products.filter(p=>(filter==="Todos"||p.category===filter)&&norm(p.name).includes(q));let html="";for(const cat of ["Frutas","Outros"]){if(filter!=="Todos"&&filter!==cat)continue;const rows=list.filter(p=>p.category===cat);if(!rows.length)continue;html+='<div class="group-title"><h3>'+(cat==="Frutas"?"🍎 Frutas":"🍯 Outros")+'</h3><span>'+rows.length+' produtos</span></div><div class="products">'+rows.map(p=>{const c=cart[p.id]||(p.measures.length===1?{measureIndex:0,quantity:0,observation:"",obsOpen:false}:{measureIndex:null,quantity:0,observation:"",obsOpen:false});if(p.measures.length===1&&!cart[p.id])cart[p.id]=c;const m=c.measureIndex==null?null:p.measures[c.measureIndex],qty=c.quantity||0;return '<article class="product" data-product="'+p.id+'"><div class="prodtop"><div class="photo"><img src="'+p.image+'" alt="'+p.name+'" loading="lazy"></div><div><div class="prodname">'+p.name+'</div><div class="category">'+p.category+'</div></div></div><div class="divider"></div>'+(p.measures.length>1?'<div class="label">Escolha a unidade ou lote</div><div class="measures">'+p.measures.map((x,i)=>'<button class="measure '+(c.measureIndex===i?'active':'')+'" onclick="choose(\''+p.id+'\','+i+')">'+label(x)+'<span class="subprice">'+money(x.price)+'</span></button>').join("")+'</div>':'')+'<div class="pricebar"><div>'+(m?'<strong>'+money(m.price)+'</strong><br><small>Informe a quantidade agora</small>':'<span class="measure-prompt">⚠ Escolha primeiro uma unidade de medida.</span>')+'</div><div class="counter"><button '+(!m||qty===0?'disabled':'')+' onclick="change(\''+p.id+'\',-1)">−</button><b>'+qty+'</b><button '+(!m?'disabled':'')+' onclick="change(\''+p.id+'\',1)">+</button></div></div>'+(m&&qty?'<div class="itemtotal">Total deste produto: <b>'+money(totalItem(p,c))+'</b></div><button class="addobs" type="button" onclick="toggleObservation(\''+p.id+'\')">＋ Adicionar observação</button><textarea id="obs-'+p.id+'" class="obs '+(c.obsOpen?'open':'')+'" placeholder="Digite sua observação..." oninput="observation(\''+p.id+'\',this.value)">'+(c.observation||"")+'</textarea>':"")+'</article>'}).join("")+'</div>'}if(!html)html='<div class="empty">Nenhum produto encontrado.</div>';$("catalog").innerHTML=html;updateCart()}
 function choose(id,index){if(!cart[id])cart[id]={measureIndex:index,quantity:0,observation:"",obsOpen:false};else cart[id].measureIndex=index;render();toast('Medida selecionada. Agora ajuste a quantidade.')}
 function change(id,delta){const c=cart[id];if(!c||c.measureIndex==null)return;const wasEmpty=c.quantity===0;c.quantity=Math.max(0,c.quantity+delta);if(!c.quantity)c.observation="";render();if(wasEmpty&&c.quantity>0){const card=document.querySelector('[data-product="'+id+'"]');if(card)card.classList.add('just-added');toast('Produto adicionado à sua sacola!') }}
-let editingObservationId=null;
-function openObservation(id){const p=products.find(x=>x.id===id);if(!p||!cart[id])return;editingObservationId=id;$("observationProduct").textContent=p.name;$("observationInput").value=cart[id].observation||"";$("observationModal").classList.add("show");setTimeout(()=>$("observationInput").focus(),50)}
-function closeObservation(){$("observationModal").classList.remove("show");editingObservationId=null}
-function saveObservation(){if(editingObservationId&&cart[editingObservationId])cart[editingObservationId].observation=$("observationInput").value.trim();closeObservation();render();toast("Observação salva.")}
+function observation(id,value){if(cart[id])cart[id].observation=value}
+function toggleObservation(id){if(cart[id]){cart[id].obsOpen=!cart[id].obsOpen;render();if(cart[id].obsOpen){const el=$("obs-"+id);if(el)el.focus()}}}
 function totals(){let count=0,subtotal=0;products.forEach(p=>{const c=cart[p.id];if(c&&c.quantity&&c.measureIndex!=null){count+=c.quantity;subtotal+=totalItem(p,c)}});const fee=subtotal>=50?0:subtotal>=20?3:5;return{count,subtotal,fee,total:subtotal+fee}}
 function updateCart(){const t=totals();$("topcount").textContent=t.count;$("cartcount").textContent=t.count+" "+(t.count===1?"item":"itens")+" na sacola";$("cartvalue").textContent=money(t.total);$("cartbar").classList.toggle("show",t.count>0)}
 function openCart(){const t=totals();if(!t.count){toast("Sua sacola está vazia.");return}$("cartlist").innerHTML=products.filter(p=>cart[p.id]?.quantity>0).map(p=>{const c=cart[p.id],m=p.measures[c.measureIndex];return '<div class="cartitem"><div class="cartitemtop"><div><b>'+p.name+'</b><small>'+cartMeasureLabel(c,m)+' · '+money(totalItem(p,c))+'</small></div><button class="close" onclick="removeItem(\''+p.id+'\')">Remover</button></div><div class="cartdetail"><span class="lineprice">'+money(totalItem(p,c))+'</span><div class="counter"><button onclick="change(\''+p.id+'\',-1);openCart()">−</button><b>'+c.quantity+'</b><button onclick="change(\''+p.id+'\',1);openCart()">+</button></div></div>'+(c.observation?'<small style="color:#748178">Obs.: '+c.observation+'</small>':"")+'</div>'}).join("");$("subtotal").textContent=money(t.subtotal);$("delivery").textContent=t.fee?money(t.fee):"Grátis";$("grandtotal").textContent=money(t.total);$("overlay").classList.add("show")}
