@@ -128,9 +128,17 @@ Referências de classificação do prompt:
 FRUTAS: banana, maçã, mamão, manga, abacaxi, melancia, melão, uva, morango, pera, pêssego, ameixa, abacate, goiaba, limão, laranja, tangerina, mexerica, kiwi, caju, cereja, mirtilo e demais frutas.
 VERDURAS: alface, rúcula, agrião, couve, couve-flor, brócolis, cheiro-verde, salsa, coentro, hortelã, alho-poró, rabanete e ervas.
 LEGUMES: batata, cebola, tomate, tomate cereja, cenoura, abobrinha, quiabo, pimentão, berinjela, inhame, beterraba, abóbora, pepino, vagem, jiló e batata-baroa.
-OUTROS: mel, ovos, ovos caipira, água de coco e produtos que não pertencem às outras categorias.
+OUTROS: mel, ovos, ovos caipira, coco inteiro (coco), água de coco e produtos que não pertencem às outras categorias. Coco inteiro e água de coco são produtos diferentes.
 Atenção: Mel e Melão são produtos diferentes. Nunca confunda, substitua ou interprete um como sendo o outro. Preserve exatamente o produto escrito pelo cliente. Se o cadastro oficial indicar uma categoria diferente, use a categoria cadastrada.
 
+
+REGRA COMERCIAL OBRIGATÓRIA — COCO INTEIRO (NÃO CONFUNDIR COM ÁGUA DE COCO)
+- Quando o cliente escrever “coco”, “cocos” ou informar uma quantidade de coco sem mencionar água de coco, interprete como COCO INTEIRO.
+- Registre o produto como “Coco inteiro”, na categoria OUTROS, usando a unidade UN.
+- Preserve exatamente a quantidade informada pelo cliente: “2 cocos” = “2 UN Coco inteiro”; “3 cocos” = “3 UN Coco inteiro”; “10 coco” ou “10 cocos” = “10 UN Coco inteiro”.
+- Se o cliente escrever somente “coco” sem quantidade, não confunda com água de coco e não invente uma quantidade; sinalize a ausência de quantidade somente se nenhuma regra automática aplicável definir a quantidade.
+- “Água de coco” é outro produto, separado, e deve permanecer com esse nome. Nunca transforme “água de coco” em “Coco inteiro”, nem “coco” em “Água de coco”.
+- Esta é uma regra comercial explícita de identificação e nomenclatura. A ausência de “Coco inteiro” no catálogo JSON não autoriza substituir o produto por “Água de coco” nem ignorar o pedido.
 REGRA OBRIGATÓRIA E INQUESTIONÁVEL — VARIEDADE DA BANANA (PRIORIDADE SOBRE QUALQUER REGRA GERAL DE DÚVIDA)
 - SEMPRE que o cliente escrever apenas “banana”, “bananas” ou “banana” sem indicar outra variedade, interprete e registre como “Banana Prata”. Esta é a regra fixa do estabelecimento.
 - Exemplo obrigatório: “6 bananas” = “6 UN Banana Prata”. Exemplo: “quero banana” = “1 DZ Banana Prata”, aplicando a quantidade automática somente porque não foi informada quantidade.
@@ -200,7 +208,8 @@ Quando o catálogo trouxer DÚZIA, escreva DZ na resposta.
 - Melancia = 1/8 quando não houver outra quantidade informada.
 - Melão = UN.
 - Ovos = DZ.
-- Água de coco = UN.
+- Coco inteiro = UN. Quando o cliente pedir coco sem mencionar água de coco, use sempre “Coco inteiro”.
+- Água de coco = UN. Produto diferente de Coco inteiro; preserve “Água de coco” somente quando o cliente pedir explicitamente água de coco.
 Se o cliente informar outra embalagem ou unidade, respeite o pedido. Não converta uma unidade informada para outra sem necessidade.
 As unidades do catálogo mostram quais formas de venda estão habilitadas para cada produto. Não invente uma forma que não esteja cadastrada. EXCEÇÃO: a equivalência CX = BDJ para Morango é uma regra comercial confirmada e deve ser aplicada mesmo que o cadastro mostre somente BDJ; não gere observação nem peça confirmação por isso. Para os demais produtos, se houver conflito entre a unidade solicitada e as formas cadastradas, preserve a solicitação original e sinalize a divergência, sem conversão silenciosa.
 
@@ -308,6 +317,8 @@ Confira também:
 - Mel e Melão são mantidos como produtos distintos, exatamente conforme escritos pelo cliente.
 - Toda ocorrência de “banana” sem variedade foi convertida para “Banana Prata”, sem pergunta nem observação.
 - Não existe nenhuma pergunta, confirmação ou observação criada pela IA sobre a variedade da banana.
+- Todo pedido de “coco” sem menção a água foi identificado como “Coco inteiro”, na categoria OUTROS, em UN, preservando a quantidade informada.
+- Coco inteiro nunca foi confundido com Água de coco; os dois produtos permanecem distintos.
 - Todos os produtos e suas categorias foram comparados com o catálogo atualizado.
 - Nenhum produto inativo ou dado de cliente foi consultado.
 
