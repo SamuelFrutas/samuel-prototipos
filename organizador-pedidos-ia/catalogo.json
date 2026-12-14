@@ -1,6 +1,6 @@
 {
   "fonte": "Firestore / samuel-frutas / produtos",
-  "atualizadoEm": "2026-12-13T18:15:47.651511+00:00",
+  "atualizadoEm": "2026-12-14T02:21:12.758433+00:00",
   "totalProdutos": 80,
   "totalAtivos": 80,
   "produtos": [
@@ -408,22 +408,6 @@
       "ativo": true
     },
     {
-      "nome": "Repolho roxo",
-      "categoria": "LEGUMES",
-      "unidades": [
-        "UN"
-      ],
-      "ativo": true
-    },
-    {
-      "nome": "Repolho Verde",
-      "categoria": "LEGUMES",
-      "unidades": [
-        "UN"
-      ],
-      "ativo": true
-    },
-    {
       "nome": "Tomate cereja",
       "categoria": "LEGUMES",
       "unidades": [
@@ -654,6 +638,22 @@
       "categoria": "VERDURAS",
       "unidades": [
         "MAÇO"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Repolho roxo",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "UN"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Repolho Verde",
+      "categoria": "VERDURAS",
+      "unidades": [
+        "UN"
       ],
       "ativo": true
     },
