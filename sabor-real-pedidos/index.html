@@ -37,7 +37,7 @@ const ceilStep=(v,step)=>Math.ceil((Number(v)-1e-9)/step)*step;
 function calcSelection(p,qty,m){const target=factor(m)*qty,ms=p.measures.filter(x=>Number(x.price)>0);const exact=ms.filter(x=>Math.abs(factor(x)-target)<1e-9).sort((a,b)=>factor(b)-factor(a))[0];if(exact)return Number(exact.price);const lower=ms.filter(x=>factor(x)<=target+1e-9).sort((a,b)=>factor(b)-factor(a))[0];if(lower){const base=factor(lower),step=norm(lower.unit)==="lote"?.5:.1;return ceilStep(target*(Number(lower.price)/base),step)}return Number(m.price)*qty}
 const money=n=>Number(n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const label=m=>m.unit==="GF"&&m.capacity?("GF "+m.capacity+(m.capacityUnit==="l"?" L":" ML")):m.unit==="Lote"?("Lote c/ "+m.quantity+" UN"):(m.quantity>1?m.quantity+" ":"")+m.unit;
-const cartMeasureLabel=(c,m)=>{const prefix=Number(c.quantity)>1?Number(c.quantity)+" ":"";return prefix+label(m);};
+const cartMeasureLabel=(c,m)=>{const count=Number(c.quantity)||0,q=Number(m.quantity||m.lotSize||1)||1,u=String(m.unit||"Un");if(norm(u)==="lote")return count+" "+label(m);if(norm(u)==="gf"&&m.capacity)return (count*q)+" "+label({...m,quantity:1});return (count*q)+" "+u;};
 function totalItem(p,c){return calcSelection(p,c.quantity,p.measures[c.measureIndex])}
 function tabs(){const cats=["Todos","Frutas","Outros"];$("tabs").innerHTML=cats.map(c=>'<button class="tab '+(filter===c?'active':'')+'" onclick="setFilter(\''+c+'\')">'+c+'</button>').join("")}
 function setFilter(c){filter=c;tabs();render()}
