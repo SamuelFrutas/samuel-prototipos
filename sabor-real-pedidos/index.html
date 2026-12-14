@@ -47,7 +47,32 @@
 .measure.active{padding:4px}
 .counter button{width:28px;height:29px}
 }
-.observation-modal{display:none;position:fixed;inset:0;z-index:30;background:#0d2119b8;align-items:center;justify-content:center;padding:16px}.observation-modal.show{display:flex}.observation-box{width:min(440px,100%);background:#fff;border-radius:18px;padding:18px;box-shadow:0 20px 60px #071b12aa}.observation-input{width:100%;min-height:115px;resize:vertical;border:1px solid #dce5dc;border-radius:11px;padding:12px;font:inherit;font-size:14px;outline-color:#145b3b}.observation-actions{display:flex;gap:9px;margin-top:12px}.observation-actions button{flex:1;border:0;border-radius:10px;padding:12px;font-size:12px;font-weight:850}.observation-cancel{background:#edf2ed;color:#526158}.observation-save{background:#145b3b;color:#fff}</style></head><body>
+.observation-modal{display:none;position:fixed;inset:0;z-index:30;background:#0d2119b8;align-items:center;justify-content:center;padding:16px}.observation-modal.show{display:flex}.observation-box{width:min(440px,100%);background:#fff;border-radius:18px;padding:18px;box-shadow:0 20px 60px #071b12aa}.observation-input{width:100%;min-height:115px;resize:vertical;border:1px solid #dce5dc;border-radius:11px;padding:12px;font:inherit;font-size:14px;outline-color:#145b3b}.observation-actions{display:flex;gap:9px;margin-top:12px}.observation-actions button{flex:1;border:0;border-radius:10px;padding:12px;font-size:12px;font-weight:850}.observation-cancel{background:#edf2ed;color:#526158}.observation-save{background:#145b3b;color:#fff}
+/* Ajuste de leitura e hierarquia visual dos cards no celular. */
+@media(max-width:600px){
+  .product{padding:12px;border:1px solid #d5e1d5;border-top:3px solid #7da889;border-radius:15px;box-shadow:0 4px 13px #183b2412}
+  .photo{height:112px;margin-bottom:10px}
+  .prodname{font-size:16px;line-height:1.25;font-weight:900}
+  .category{font-size:11px;margin-top:4px}
+  .label{font-size:11px;line-height:1.3;margin-bottom:7px}
+  .measure{font-size:11px;line-height:1.2;min-height:42px;padding:8px 7px}
+  .measure.active{padding:7px 6px;border-width:2px}
+  .measure .subprice{font-size:10px;margin-top:4px}
+  .pricebar{gap:9px;margin-top:11px}
+  .pricebar strong{font-size:15px}
+  .pricebar small{font-size:10px}
+  .counter{padding:5px;border-radius:11px}
+  .counter button{width:34px;height:34px;font-size:21px}
+  .counter b{font-size:14px}
+  .itemtotal{font-size:11px;line-height:1.4;margin-top:9px}
+  .addobs{display:flex;align-items:center;justify-content:center;width:100%;min-height:36px;margin-top:9px;padding:8px 6px;border:1px solid #d8e8d8;border-radius:10px;background:#f0f7ee;color:#205d3b;font-size:11px;font-weight:850}
+  .measure-prompt{font-size:10px;line-height:1.35}
+}
+@media(max-width:360px){
+  .prodname{font-size:15px}
+  .measure{font-size:10px}
+  .counter button{width:31px;height:32px}
+}</style></head><body>
 <div class="wrap"><header class="head"><div class="brand"><div class="mark brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" role="img"><path d="M39 8C24 8 12 13 9 25c-2 8 4 14 12 13 13-2 18-15 18-30Z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M9 39c7-11 14-17 25-24M17 29c-1-5-4-8-8-10m17 2c5 0 8 2 10 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div><div><b>Hortifruti Sabor Real</b><small>Frutas · Legumes · Verduras</small></div></div><div class="headactions"><button class="carttop" onclick="openCart()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/></svg> Sacola <span id="topcount">0</span></button></div></header>
 <a class="schedule-banner" href="https://samuelfrutas.github.io/Samuel-frutas-Agendamentos/preview/preview.html" target="_blank" rel="noopener"><span class="schedule-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 3v4M16.5 3v4M4 9.5h16M8 13h2m4 0h2M8 17h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="schedule-copy"><strong>Fazer pedido para outro dia</strong><small>Agende seu pedido com antecedência</small></span><span class="schedule-arrow">›</span></a>
 <section class="notice-area" id="noticeArea"><div class="notice-heading"><span class="notice-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 0 0-4 12.7c.7.5 1 1.1 1 1.8h6c0-.7.3-1.3 1-1.8A7 7 0 0 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 21h6m-5-3.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><strong id="noticeTitle">Avisos</strong><small>Comunicados do Hortifruti Sabor Real</small></div></div><p id="noticeMessage">Nenhum aviso no momento.</p></section>
