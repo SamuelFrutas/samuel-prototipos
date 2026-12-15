@@ -1,8 +1,8 @@
 {
   "fonte": "Firestore / samuel-frutas / produtos",
-  "atualizadoEm": "2026-12-14T02:21:12.758433+00:00",
-  "totalProdutos": 80,
-  "totalAtivos": 80,
+  "atualizadoEm": "2026-12-15T08:17:54.970138+00:00",
+  "totalProdutos": 81,
+  "totalAtivos": 81,
   "produtos": [
     {
       "nome": "Abacate",
@@ -248,6 +248,15 @@
     },
     {
       "nome": "Alho",
+      "categoria": "LEGUMES",
+      "unidades": [
+        "UN",
+        "KG"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Alho roxo",
       "categoria": "LEGUMES",
       "unidades": [
         "UN",
