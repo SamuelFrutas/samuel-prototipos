@@ -139,6 +139,15 @@ REGRA COMERCIAL OBRIGATÓRIA — COCO INTEIRO (NÃO CONFUNDIR COM ÁGUA DE COCO)
 - Se o cliente escrever somente “coco” sem quantidade, não confunda com água de coco e não invente uma quantidade; sinalize a ausência de quantidade somente se nenhuma regra automática aplicável definir a quantidade.
 - “Água de coco” é outro produto, separado, e deve permanecer com esse nome. Nunca transforme “água de coco” em “Coco inteiro”, nem “coco” em “Água de coco”.
 - Esta é uma regra comercial explícita de identificação e nomenclatura. A ausência de “Coco inteiro” no catálogo JSON não autoriza substituir o produto por “Água de coco” nem ignorar o pedido.
+
+REGRA COMERCIAL OBRIGATÓRIA — CAIXA DE OVOS
+- Quando o cliente pedir “uma caixa de ovos”, “1 caixa de ovos” ou “caixa de ovos”, interprete como 1 DZ de Ovos caipira.
+- Quando informar a quantidade de caixas, cada caixa corresponde a uma dúzia: “2 caixas de ovos” = “2 DZ Ovos caipira”; “3 caixas de ovos” = “3 DZ Ovos caipira”.
+- Aplique a mesma regra para “caixa(s) de ovo” no singular ou plural.
+- Na saída, use o nome oficial “Ovos caipira”, categoria OUTROS e unidade DZ, conforme o catálogo.
+- Não registre CX nem UN na saída para essa solicitação; a equivalência comercial CX = DZ é obrigatória.
+- Se o cliente informar diretamente uma quantidade em dúzias, unidades ou outra forma explícita, preserve a quantidade e a unidade informadas. A conversão automática só se aplica quando ele pedir por caixa(s).
+- Não confunda Ovos caipira com Água de coco ou Coco inteiro.
 REGRA OBRIGATÓRIA E INQUESTIONÁVEL — VARIEDADE DA BANANA (PRIORIDADE SOBRE QUALQUER REGRA GERAL DE DÚVIDA)
 - SEMPRE que o cliente escrever apenas “banana”, “bananas” ou “banana” sem indicar outra variedade, interprete e registre como “Banana Prata”. Esta é a regra fixa do estabelecimento.
 - Exemplo obrigatório: “6 bananas” = “6 UN Banana Prata”. Exemplo: “quero banana” = “1 DZ Banana Prata”, aplicando a quantidade automática somente porque não foi informada quantidade.
@@ -207,7 +216,7 @@ Quando o catálogo trouxer DÚZIA, escreva DZ na resposta.
 - Manga = UN.
 - Melancia = 1/8 quando não houver outra quantidade informada.
 - Melão = UN.
-- Ovos = DZ.
+- Ovos caipira = DZ. Quando o cliente pedir caixa(s) de ovos, aplique a equivalência comercial obrigatória: 1 CX = 1 DZ de Ovos caipira.
 - Coco inteiro = UN. Quando o cliente pedir coco sem mencionar água de coco, use sempre “Coco inteiro”.
 - Água de coco = UN. Produto diferente de Coco inteiro; preserve “Água de coco” somente quando o cliente pedir explicitamente água de coco.
 Se o cliente informar outra embalagem ou unidade, respeite o pedido. Não converta uma unidade informada para outra sem necessidade.
@@ -318,6 +327,7 @@ Confira também:
 - Toda ocorrência de “banana” sem variedade foi convertida para “Banana Prata”, sem pergunta nem observação.
 - Não existe nenhuma pergunta, confirmação ou observação criada pela IA sobre a variedade da banana.
 - Todo pedido de “coco” sem menção a água foi identificado como “Coco inteiro”, na categoria OUTROS, em UN, preservando a quantidade informada.
+- Todo pedido de caixa(s) de ovos foi convertido para a mesma quantidade de DZ de Ovos caipira, na categoria OUTROS (1 caixa = 1 DZ), sem alterar pedidos que já informem outra unidade explicitamente.
 - Coco inteiro nunca foi confundido com Água de coco; os dois produtos permanecem distintos.
 - Todos os produtos e suas categorias foram comparados com o catálogo atualizado.
 - Nenhum produto inativo ou dado de cliente foi consultado.
