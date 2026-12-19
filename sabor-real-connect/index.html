@@ -271,6 +271,89 @@ body{background:linear-gradient(180deg,#f4f8f5 0%,#eef4f0 100%);color:#14271d}
 /* Controle geral do Bot, equivalente ao controle do painel original */
 .top-controls{display:flex;align-items:center;gap:12px}.bot-power-state{font-size:11px;font-weight:850;color:#08733e;white-space:nowrap}.bot-power-button{min-height:37px;padding:8px 12px;border-radius:11px;font-size:10px;font-weight:850;border:1px solid #cfe4d6;background:#eef8f1;color:#176b4b;white-space:nowrap}.bot-power-button.is-off{border-color:#f0d1d1;background:#fff3f3;color:#b33b43}
 @media(max-width:740px){.top{padding:0 11px}.top-controls{gap:7px}.bot-power-state{font-size:9px}.bot-power-button{min-height:34px;padding:7px 8px;font-size:9px}.user{gap:5px}.user span{display:none}}
+
+/* Modernização visual do menu lateral e das páginas de configuração do Bot.
+   Mantém a ordem, os campos, os textos e os comportamentos existentes. */
+.side{background:radial-gradient(ellipse at 8% 0%,#164c32 0%,#0c2b1d 42%,#071d14 100%);padding:22px 15px;gap:22px;border-right:1px solid #17452f;box-shadow:8px 0 28px rgba(4,25,15,.12)}
+.brand{padding:8px 9px 17px;border-bottom:1px solid rgba(180,231,198,.13);gap:12px}
+.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#e7fff0,#b9e9cb);color:#075b35;box-shadow:0 5px 16px rgba(0,0,0,.18);font-size:14px}
+.brand b{font-size:15px;letter-spacing:-.02em}.brand small{font-size:11px;color:#a4c5b1}
+.navlabel{color:#80a891;font-size:9px;letter-spacing:.17em;padding:0 12px;margin:7px 0 8px}
+.nav{gap:6px}
+.nav button{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 12px;border:1px solid transparent;border-radius:13px;color:#c0d5c8;font-size:12px;font-weight:650;transition:background .18s,border-color .18s,transform .18s}
+.nav button span{width:23px;height:23px;display:inline-grid;place-items:center;border-radius:8px;background:rgba(255,255,255,.055);color:#9bdab1;font-size:14px;flex:none}
+.nav button.active{background:linear-gradient(105deg,#08783e,#07532f);border-color:#24a85c;color:#fff;box-shadow:0 5px 16px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.1)}
+.nav button.active:before{content:"";position:absolute;left:-1px;top:8px;bottom:8px;width:3px;border-radius:0 4px 4px 0;background:#6ef09b}
+.nav button.active span{background:rgba(255,255,255,.13);color:#c4ffd6}
+.nav button:hover:not(.active){background:rgba(255,255,255,.07);border-color:rgba(180,231,198,.1);color:#fff;transform:translateX(1px)}
+.nav button i{margin-left:auto}
+.sidefoot{border-color:rgba(180,231,198,.13)}
+.pill{background:#174b32;color:#bff0ce;border:1px solid rgba(146,225,172,.18)}
+/* Cabeçalho de cada página de configuração */
+.page .head{align-items:center;margin-bottom:22px;padding:0 0 15px;border-bottom:1px solid #e1eae4}
+.page .head .eyebrow{display:inline-flex;align-items:center;gap:7px;color:#16804b;font-size:9px;letter-spacing:.16em}
+.page .head h1{font-size:25px;font-weight:850;letter-spacing:-.045em;color:#14291e;margin:5px 0}
+.page .head .sub{font-size:12px;color:#78877e;max-width:650px;line-height:1.55}
+/* Cartões, controles e campos das seis páginas */
+.settings-card,.schedule-card{border:1px solid #dfeae2;border-radius:18px;background:linear-gradient(150deg,#fff 0%,#fbfefc 100%);box-shadow:0 8px 24px rgba(14,57,33,.065);padding:21px}
+.settings-card{max-width:820px}
+.settings-card h3{font-size:14px;font-weight:800;color:#183426}
+.setting-switch{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 15px;margin-bottom:18px;border:1px solid #e0ece4;border-radius:14px;background:linear-gradient(100deg,#f0f9f3,#fff)}
+.setting-switch h3{font-size:13px;margin:0 0 4px}.setting-switch .muted{font-size:10px;line-height:1.5}
+.switch{flex:none}
+.switch input:checked+span{background:#087b42}
+.switch span{box-shadow:inset 0 0 0 1px rgba(15,70,37,.08)}
+.field{gap:7px;margin:15px 0}
+.field label{font-size:10px;letter-spacing:.025em;color:#4d6657;font-weight:800}
+.field input,.field textarea,.field select{width:100%;border:1px solid #d9e6dd;border-radius:12px;background:#fff;color:#1d3025;padding:12px 13px;font-size:12px;box-shadow:0 2px 5px rgba(14,57,33,.025);transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:#62ad7d;box-shadow:0 0 0 4px rgba(8,123,66,.09)}
+.field textarea{min-height:145px;line-height:1.55;resize:vertical}
+.settings-card>.btn.primary,.settings-card>.btn,.page>.btn.primary{min-height:45px;padding:11px 18px;border-radius:12px;background:linear-gradient(135deg,#0b8749,#08633a);box-shadow:0 5px 13px rgba(8,105,57,.16);font-size:11px;font-weight:850}
+.settings-card>.btn:hover,.page>.btn:hover{filter:brightness(1.04);transform:translateY(-1px)}
+/* Horários: cards de cada regra, dias e campos de intervalo */
+.settings-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px;padding:12px 14px;border:1px solid #e1ebe4;border-radius:13px;background:#fff}
+.settings-toolbar .btn{border:1px solid #cfe4d5;border-radius:11px;background:#edf8f0;color:#176b42;font-size:10px;font-weight:800}
+.schedule-card{margin:0 0 13px;padding:16px}
+.schedule-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.schedule-title b{font-size:12px;color:#1b3828}
+.schedule-title .btn.danger{border:1px solid #f0d2d3;border-radius:10px;background:#fff4f4;color:#b23b42;font-size:10px}
+.days{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.days label{display:flex;align-items:center;gap:5px;padding:7px 9px;border:1px solid #dce8df;border-radius:9px;background:#f8fbf9;color:#52675a;font-size:9px;font-weight:800}
+.days input{accent-color:#087b42}
+.schedule-times{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.schedule-card .field textarea{min-height:95px}
+#bot-schedule-list{display:grid;gap:2px}
+.page>.btn.primary{margin-top:12px}
+/* PIX, responsável e bloqueios */
+.inline-add{display:flex;gap:9px;align-items:center}
+.inline-add input{min-width:0;flex:1}
+.inline-add .btn{min-height:44px;border-radius:11px;background:linear-gradient(135deg,#0b8749,#08633a);color:#fff;font-size:10px;font-weight:850}
+.blocked-list{display:grid;gap:8px;margin-top:17px}
+.blocked-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;border:1px solid #e3ebe5;border-radius:12px;background:#fbfdfb}
+.blocked-item b{font-size:12px;color:#263c2e}
+.blocked-item .btn.danger{border:1px solid #f0d0d2;border-radius:10px;background:#fff3f3;color:#ad343c;font-size:10px;font-weight:800}
+.settings-card .muted{line-height:1.55}
+@media(max-width:740px){
+ .side{padding:20px 14px;gap:19px;box-shadow:12px 0 32px rgba(0,0,0,.2)}
+ .brand{padding:7px 8px 16px}
+ .nav{gap:6px}.nav button{min-height:46px;border-radius:13px;padding:11px 12px;font-size:12px}
+ .page .head{display:block;padding-bottom:13px;margin-bottom:16px}
+ .page .head h1{font-size:22px;margin:4px 0}
+ .page .head .sub{font-size:11px}
+ .settings-card,.schedule-card{padding:14px;border-radius:15px}
+ .setting-switch{padding:12px;margin-bottom:14px}
+ .field{margin:12px 0}.field input,.field textarea,.field select{min-height:45px;padding:11px 12px}
+ .field textarea{min-height:130px}
+ .settings-card>.btn.primary,.settings-card>.btn,.page>.btn.primary{width:100%;min-height:46px}
+ .settings-toolbar{padding:10px;align-items:flex-start}
+ .settings-toolbar .btn{min-height:40px;padding:8px 10px}
+ .schedule-card{padding:12px}
+ .days{gap:5px}.days label{padding:7px 8px}
+ .schedule-times{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .inline-add{align-items:stretch}.inline-add .btn{min-height:45px}
+ .blocked-item{padding:10px}
+}
+@media(max-width:380px){.schedule-times{grid-template-columns:1fr}.settings-toolbar{display:grid}.settings-toolbar .btn{width:100%}}
 </style></head><body>
 <div class="app"><aside class="side" id="side"><div class="brand"><div class="logo">SR</div><div><b>Sabor Real</b><small>Connect · Central de conversas</small></div></div>
 <div><div class="navlabel">Principal</div><nav class="nav"><button class="active" data-page="conversations"><span>◫</span>Conversas <i id="navcount">3</i></button><button data-page="connection"><span>⌁</span>WhatsApp <i class="nav-status" id="connection-nav-dot">●</i></button><button data-page="orders"><span>▤</span>Encomendas</button><button data-page="quicksettings"><span>☷</span>Respostas rápidas</button><div class="navlabel">Configurações do Bot</div><button data-page="absence"><span>🚫</span>Ausência</button><button data-page="warning"><span>⚠</span>Aviso</button><button data-page="schedules"><span>◷</span>Horários</button><button data-page="pix"><span>◇</span>PIX</button><button data-page="responsible"><span>☎</span>Responsável</button><button data-page="blocked"><span>⊘</span>Bloqueios</button></nav></div>
