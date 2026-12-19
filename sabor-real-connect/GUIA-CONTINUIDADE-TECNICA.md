@@ -61,7 +61,7 @@ Há também funções auxiliares de organização de pedido por IA simulada e ca
 - WhatsApp Web via @whiskeysockets/baileys 7.
 - Firebase Admin SDK e Cloud Firestore.
 - QR Code via pacote qrcode.
-- IA em src/assistant.js usando cliente OpenAI compatível apontado para Groq, modelo padrão llama-3.3-70b-versatile.
+- Existe um módulo experimental em src/assistant.js que usa cliente compatível com OpenAI apontado para Groq (modelo padrão llama-3.3-70b-versatile). Esse módulo pertence ao Bot legado e não representa a IA definida para o Sabor Real Connect.
 - Leitura de comprovante PIX com src/pixReceiptReader.js e PDF.js.
 - Inicialização em src/boot.js, que importa src/server.js.
 
@@ -71,7 +71,7 @@ Há também funções auxiliares de organização de pedido por IA simulada e ca
 - src/rules.js: fuso horário America/Sao_Paulo, períodos de atendimento, horários e mensagens iniciais padrão.
 - src/messageIntent.js: classificação local de intenções como PIX, lista de produtos e outras mensagens.
 - src/products.js: leitura e normalização do catálogo no Firestore.
-- src/assistant.js: módulo de geração de resposta com IA, catálogo e histórico recente. **Na versão do código examinada, este módulo não está importado/chamado por src/whatsapp.js; portanto não assumir que a IA já responde automaticamente no fluxo atual do WhatsApp.**
+- src/assistant.js: módulo experimental de geração de resposta, catálogo e histórico recente. **Na versão examinada, não está importado/chamado por src/whatsapp.js. Não assumir que a IA responde automaticamente no fluxo atual. O uso de Groq nesse módulo legado não deve substituir nem redefinir a decisão do projeto de usar o ChatGPT incorporado ao aplicativo.**
 - src/pixReceiptReader.js: identifica e analisa mídia de comprovante PIX.
 - src/pedidos.js: endpoints autenticados para consultar/criar/editar/excluir produtos e consultar/alterar o estado de disponibilidade do site de pedidos.
 - public/admin.html: painel administrativo antigo do Bot; suas abas são WhatsApp, Ausência, Aviso, Horários, PIX, Responsável e Bloqueios.
@@ -172,6 +172,32 @@ Mapear as chaves atuais do Connect para as chaves do Bot:
 
 Não sobrescrever o documento inteiro de configuração com valores locais. Fazer atualização parcial (merge), validar os campos no backend e preservar configurações que o Connect ainda não conhece.
 
+
+## 6A. Decisão de IA do projeto: ChatGPT incorporado ao aplicativo
+
+Esta decisão é específica do projeto Sabor Real: **o assistente de IA utilizado será o ChatGPT incorporado ao aplicativo**. Não tratar Gemini nem o módulo experimental Groq de src/assistant.js como substitutos aprovados.
+
+### Como a integração deve funcionar
+1. O aplicativo/Connect reúne o contexto da conversa selecionada e os dados necessários para a tarefa.
+2. O aplicativo disponibiliza ao ChatGPT as instruções do sistema, regras comerciais, catálogo e modelos de organização em contexto textual estruturado.
+3. Regras e prompts que precisam ser atualizados pelo site devem ser publicados em arquivos estáticos, por exemplo TXT e JSON, com versão e data de atualização. O aplicativo pode buscar/ler esses arquivos e repassar seu conteúdo ao ChatGPT pela integração já usada no aplicativo.
+4. O ChatGPT interpreta o texto e devolve uma resposta ou pedido estruturado. Ele não deve ser tratado como um mecanismo que executa JavaScript do site, acessa diretamente o Firestore ou altera o WhatsApp por conta própria.
+5. O Connect recebe o resultado, apresenta uma prévia editável e exige confirmação humana antes de registrar pedido, marcar dívida ou enviar mensagem ao cliente.
+6. O catálogo e os preços devem vir da fonte oficial do banco/API, nunca ser inventados pelo modelo. O contexto enviado deve conter apenas os dados necessários para aquela conversa.
+7. Se o ChatGPT estiver indisponível, a operação manual deve continuar funcionando; não simular que a IA respondeu.
+
+### Separação de responsabilidades
+- **Connect/backend:** autentica usuários, consulta banco, carrega histórico, catálogo e configurações, prepara o contexto, valida o resultado e executa ações autorizadas.
+- **ChatGPT incorporado:** entende linguagem natural, interpreta mensagens, organiza itens, sugere respostas e devolve dados estruturados conforme as instruções recebidas.
+- **Samuel Frutas Bot/WhatsApp:** recebe e envia mensagens e executa automações de atendimento, conforme regras e sessão WhatsApp.
+- **Site de configuração:** mantém prompts, regras e arquivos TXT/JSON versionados que o aplicativo consulta e entrega ao ChatGPT.
+
+### Contrato recomendado para organizar pedidos
+Solicitar que o ChatGPT devolva campos estruturados, por exemplo: cliente/conversa de origem, itens, produto identificado, quantidade, unidade, observações, itens não identificados, dúvidas e texto original. O backend valida produtos e unidades contra o catálogo oficial. Se houver ambiguidade, o Connect deve pedir confirmação; não completar com preço ou produto inventado.
+
+### O que ainda precisa ser confirmado tecnicamente
+O repositório do protótipo e o Bot legado não revelam, por si só, qual é a ponte exata usada pelo aplicativo para incorporar o ChatGPT. Antes de programar essa chamada, o próximo desenvolvedor deve localizar no aplicativo o componente/serviço existente, entender seu contrato de entrada e saída e reutilizá-lo. Não criar endpoint, chave, API ou método imaginário.
+
 ## 6. Plano de implementação por fases
 
 1. **Mapear contratos:** revisar o código atual do Bot, confirmar campos/formatos Firestore e definir API versionada para o Connect.
@@ -181,7 +207,7 @@ Não sobrescrever o documento inteiro de configuração com valores locais. Faze
 5. **Mídia:** upload/download seguro, imagem, áudio, documentos e reprodução.
 6. **Configurações:** sincronizar as seis páginas com o documento config/bot e endpoints oficiais.
 7. **Pedidos e operação:** organizador com confirmação humana, encomendas, tarefas, notas e dívidas.
-8. **IA:** decidir provedor e conectar o módulo de IA ao fluxo de atendimento de forma explícita; testar respostas, contexto, catálogo e limites.
+8. **IA com ChatGPT incorporado:** utilizar o ChatGPT que já faz parte da experiência do aplicativo, conforme a integração/ponte disponível no app. Não trocar por Gemini ou Groq por iniciativa própria. O Connect deve preparar e fornecer ao ChatGPT o contexto necessário: mensagens relevantes da conversa, catálogo atualizado, regras comerciais, instruções e formato de saída. As instruções e regras mantidas no site devem ser disponibilizadas em arquivos estáticos TXT/JSON para consulta pelo aplicativo. O ChatGPT recebe esses conteúdos como contexto/instruções; não se deve depender de ele executar JavaScript do site. A resposta estruturada deve voltar ao Connect para revisão humana antes de confirmar pedido ou enviar mensagem. Descobrir e documentar a interface técnica real pela qual o aplicativo incorpora/chama o ChatGPT antes de implementar; não inventar endpoint ou credencial. Testar contexto, catálogo, limites e falhas.
 9. **Retenção e auditoria:** política de 40 dias, expurgo de mídia e trilha de ações.
 10. **Testes e publicação:** testar em ambiente de homologação, validar celular/desktop, testar falhas e só publicar com autorização.
 
