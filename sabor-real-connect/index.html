@@ -232,6 +232,32 @@ body{background:linear-gradient(180deg,#f4f8f5 0%,#eef4f0 100%);color:#14271d}
  .move-control select{min-height:43px;border-radius:11px;font-size:10px}
 }
 @media(max-width:390px){.conversation-row{gap:7px;padding:12px 8px}.move-control{width:101px}.conversation-row .face{width:40px;height:40px}}
+
+/* Conta em aberto compacta: libera altura para o histórico da conversa */
+.debt-panel{display:flex;align-items:center;gap:12px;margin:7px 12px 0;padding:9px 12px;border:1px solid #f2cfd1;border-radius:16px;background:linear-gradient(105deg,#fff5f5,#fffafa);box-shadow:0 3px 12px rgba(165,44,53,.055)}
+.debt-panel-head{display:flex;align-items:center;gap:7px;flex:none;margin:0;color:#a92d37;font-size:12px;white-space:nowrap}
+.debt-panel-head>span{font-size:12px}.debt-panel-head b{font-size:10px;font-weight:700;color:#91666a}
+.debt-entry{display:flex;align-items:center;justify-content:space-between;gap:9px;flex:1;min-width:0;padding:0 0 0 10px;border:0;border-left:1px solid #f0d9da}
+.debt-entry>div{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+.debt-entry p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:650;color:#47383a}
+.debt-entry small{display:none}
+.debt-entry button{flex:none;min-height:36px;padding:7px 11px;border-radius:11px;background:#fff;border:1px solid #eabfc3;color:#a52c35;font-size:10px;font-weight:850}
+@media(max-width:740px){
+ .debt-panel{margin:6px 8px 0;padding:8px 9px;gap:7px;border-radius:14px}
+ .debt-panel-head{gap:5px;font-size:10px}
+ .debt-panel-head b{font-size:9px}
+ .debt-entry{gap:6px;padding-left:7px}
+ .debt-entry>div{display:block}
+ .debt-entry p{font-size:10px;max-width:34vw}
+ .debt-entry button{min-height:34px;padding:6px 8px;font-size:9px;white-space:nowrap}
+}
+@media(max-width:390px){
+ .debt-panel{gap:5px;padding:7px}
+ .debt-panel-head{font-size:9px}
+ .debt-panel-head b{font-size:8px}
+ .debt-entry p{max-width:29vw;font-size:9px}
+ .debt-entry button{padding:5px 6px;font-size:8px}
+}
 </style></head><body>
 <div class="app"><aside class="side" id="side"><div class="brand"><div class="logo">SR</div><div><b>Sabor Real</b><small>Connect · Central de conversas</small></div></div>
 <div><div class="navlabel">Principal</div><nav class="nav"><button class="active" data-page="conversations"><span>◫</span>Conversas <i id="navcount">3</i></button><button data-page="connection"><span>⌁</span>Conexão WhatsApp <i class="nav-status" id="connection-nav-dot">●</i></button><button data-page="orders"><span>▤</span>Encomendas</button><button data-page="quicksettings"><span>☷</span>Respostas rápidas</button></nav></div>
