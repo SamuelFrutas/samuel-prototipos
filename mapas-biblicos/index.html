@@ -99,8 +99,7 @@ jerusalem:{title:'Caminho para Jerusalém',subtitle:'Jericó • Jerusalém',ids
 };
 function drawRoute(key){if(map.getLayer('biblical-route'))map.removeLayer('biblical-route');if(map.getSource('biblical-route'))map.removeSource('biblical-route');const r=routes[key];if(!r)return;const coords=r.ids.map(id=>places.find(p=>p.id===id).coords);map.addSource('biblical-route',{type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:coords}}});map.addLayer({id:'biblical-route',type:'line',source:'biblical-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#f1b45e','line-width':4,'line-dasharray':[2,1],'line-opacity':.95}});$('title').textContent=r.title;$('subtitle').textContent=r.subtitle;openPlace({name:r.title,desc:'Traçado ilustrativo ligando localidades associadas a esta narrativa. Não representa uma rota arqueológica comprovada nem o percurso exato de cada viagem.',ref:r.ref});}
 map.on('load',()=>{
-map.addSource('hillshade-dem',{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],tileSize:256,encoding:'terrarium',maxzoom:15});
-map.addLayer({id:'terrain-hillshade',type:'hillshade',source:'hillshade-dem',paint:{'hillshade-shadow-color':'#554936','hillshade-highlight-color':'#fff2d0','hillshade-exaggeration':.55}});
+map.addLayer({id:'terrain-hillshade',type:'hillshade',source:'dem',paint:{'hillshade-shadow-color':'#554936','hillshade-highlight-color':'#fff2d0','hillshade-exaggeration':.55}});
 map.setTerrain({source:'dem',exaggeration:1.25});
 $('loading').style.display='none';
 });
