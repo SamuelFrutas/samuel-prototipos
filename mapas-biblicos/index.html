@@ -65,7 +65,7 @@ function waterShape(x,z,rx,rz,rotation=0,color=0x397f98){const shape=new THREE.S
 const galilee=waterShape(3.05,-6.2,.48,.88,-.3,0x438da7);const dead=waterShape(3.05,5.1,.42,1.55,.13,0x397e9b);
 function curve(points,color,width){const pts=points.map(([x,z])=>new THREE.Vector3(x,hills(x,z)+.07,z));const line=new THREE.CatmullRomCurve3(pts);const mesh=new THREE.Mesh(new THREE.TubeGeometry(line,90,width,7,false),new THREE.MeshStandardMaterial({color,roughness:.3}));group.add(mesh);return mesh;}
 const jordan=curve([[3.05,-5.25],[2.8,-3.5],[3.25,-1.5],[3.15,.5],[3.3,2.5],[3.1,3.7]],0x55a9c5,.045);
-const med=waterShape(-8.2,-.3,1.25,10.4,0,0x285c73);med.position.y=-.25;
+const med=waterShape(-8.2,-.3,1.25,10.4,0,0x285c73);med.position.y=-.12;
 // Contornos costeiros suaves e pequenas variações de textura no relevo ajudam a leitura das encostas.
 const contourGroup=new THREE.Group();group.add(contourGroup);for(let k=0;k<5;k++){const z=-8+k*4;const pts=[];for(let i=0;i<=50;i++){const x=-7.5+i*.3;pts.push(new THREE.Vector3(x,hills(x,z)+.018,z+.12*Math.sin(i*.28+k)))}const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xd0bd8b,transparent:true,opacity:.12}));contourGroup.add(line)}
 const cityData=[
