@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#103d2b">
+<title>Taxas de entrega | Hortifruti Sabor Real</title>
+<style>
+:root{--green:#145b3b;--dark:#103d2b;--bg:#f3f7f1;--ink:#1b2a21;--muted:#718076;--line:#e1e9df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(760px,calc(100% - 28px));margin:28px auto 60px}.top{display:flex;align-items:center;gap:12px;margin-bottom:22px}.logo{width:46px;height:46px;border-radius:15px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:24px}.brand b{display:block;font-size:15px}.brand small{color:var(--muted);font-size:11px}
+.hero{background:linear-gradient(120deg,var(--dark),#1c7049);color:#fff;padding:28px;border-radius:22px;position:relative;overflow:hidden}.eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:900;color:#cce3d2}.hero h1{font-size:clamp(27px,6vw,39px);line-height:1.08;letter-spacing:-1.1px;margin:12px 0 9px}.hero p{margin:0;color:#d9e9de;font-size:14px;line-height:1.55;max-width:500px}
+h2{font-size:20px;margin:28px 0 13px}.rates{display:grid;gap:10px}.rate{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 4px 14px #193b2408}.range{font-size:14px;font-weight:800}.hint{font-size:11px;color:var(--muted);margin-top:4px}.price{font-size:22px;font-weight:950;color:var(--green);white-space:nowrap}.free{background:#e9f5e7;border-color:#c6dfc2}.free .price{color:#23733e}.sim{margin-top:25px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:18px}.sim h2{margin:0 0 6px}.sim p{font-size:12px;color:var(--muted);margin:0 0 14px}.field{display:flex;gap:9px}.field span{display:grid;place-items:center;padding:0 13px;background:#f0f4ef;border:1px solid var(--line);border-radius:11px;font-weight:800;color:var(--muted)}input{min-width:0;flex:1;padding:13px;border:1px solid var(--line);border-radius:11px;font:inherit;font-size:16px;outline-color:var(--green)}.result{margin-top:13px;background:#edf5eb;border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}.result small{display:block;color:#55715c;font-size:11px}.result strong{font-size:20px;color:var(--green)}.note{text-align:center;font-size:11px;color:#8a978d;margin:22px 0 0}
+@media(max-width:480px){main{margin-top:16px}.hero{padding:23px 20px}.rate{padding:15px}.range{font-size:13px}.price{font-size:20px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="logo">🌿</div><div class="brand"><b>Hortifruti Sabor Real</b><small>Informações de entrega</small></div></header>
+<section class="hero"><div class="eyebrow">ENTREGA COM TAXA PROGRESSIVA</div><h1>Quanto maior sua compra, menor a taxa!</h1><p>Confira o valor da entrega de acordo com o total dos produtos do seu pedido.</p></section>
+<h2>Confira as taxas de entrega</h2>
+<section class="rates" aria-label="Tabela de taxas">
+<div class="rate"><div><div class="range">Até R$ 30,99</div><div class="hint">Compras de menor valor</div></div><div class="price">R$ 8,00</div></div>
+<div class="rate"><div><div class="range">De R$ 31,00 até R$ 50,99</div><div class="hint">Taxa intermediária</div></div><div class="price">R$ 5,00</div></div>
+<div class="rate"><div><div class="range">De R$ 51,00 até R$ 80,99</div><div class="hint">Taxa reduzida</div></div><div class="price">R$ 3,00</div></div>
+<div class="rate free"><div><div class="range">R$ 81,00 ou mais</div><div class="hint">Aproveite: não paga entrega</div></div><div class="price">Grátis</div></div>
+</section>
+<section class="sim"><h2>Simule sua entrega</h2><p>Digite o valor dos produtos para descobrir a taxa.</p><div class="field"><span>R$</span><input id="amount" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Ex.: 45,00"></div><div class="result" aria-live="polite"><div><small id="label">Sua taxa de entrega</small><strong id="fee">—</strong></div><strong id="total" style="font-size:14px;color:#55715c"> </strong></div></section>
+<p class="note">Hortifruti Sabor Real · Obrigado pela preferência!</p>
+</main>
+<script>
+const amount=document.getElementById('amount'),fee=document.getElementById('fee'),label=document.getElementById('label'),total=document.getElementById('total');
+const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+amount.addEventListener('input',()=>{const v=Number(amount.value);if(amount.value===''||!Number.isFinite(v)||v<0){fee.textContent='—';label.textContent='Sua taxa de entrega';total.textContent='';return;}let f;if(v<=30.99)f=8;else if(v<=50.99)f=5;else if(v<=80.99)f=3;else f=0;label.textContent=f===0?'Entrega grátis!':'Taxa de entrega';fee.textContent=f===0?'Grátis':money(f);total.textContent='Total com entrega: '+money(v+f);});
+</script></body></html>
