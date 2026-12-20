@@ -1,8 +1,8 @@
 {
   "fonte": "Firestore / samuel-frutas / produtos",
-  "atualizadoEm": "2026-12-20T15:57:29.754856+00:00",
-  "totalProdutos": 81,
-  "totalAtivos": 81,
+  "atualizadoEm": "2026-12-20T20:28:30.120054+00:00",
+  "totalProdutos": 82,
+  "totalAtivos": 82,
   "produtos": [
     {
       "nome": "Abacate",
@@ -460,6 +460,14 @@
     },
     {
       "nome": "Água de coco 500 ml",
+      "categoria": "OUTROS",
+      "unidades": [
+        "UN"
+      ],
+      "ativo": true
+    },
+    {
+      "nome": "Mel",
       "categoria": "OUTROS",
       "unidades": [
         "UN"
