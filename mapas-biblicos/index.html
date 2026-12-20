@@ -66,7 +66,7 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 import {CSS2DRenderer,CSS2DObject} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/renderers/CSS2DRenderer.js';
-const host=document.getElementById('scene'),loading=document.getElementById('loading');window.__atlas3dStarted();
+const host=document.getElementById('scene'),loading=document.getElementById('loading');
 const scene=new THREE.Scene();scene.background=new THREE.Color('#c8e0df');scene.fog=new THREE.Fog('#c8e0df',27,54);
 const camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(13,19,22);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.appendChild(renderer.domElement);
@@ -127,6 +127,6 @@ const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();renderer.domElement.
 document.getElementById('close').onclick=()=>document.getElementById('info').classList.remove('show');
 document.getElementById('reset').onclick=()=>{clearRoute();document.getElementById('event').value='';document.getElementById('info').classList.remove('show');selectView('israel')};
 let spin=false;document.getElementById('spin').onclick=e=>{spin=!spin;e.currentTarget.textContent=spin?'Ⅱ Pausar':'▶ Girar maquete'};
-function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);labelRenderer.setSize(w,h);}new ResizeObserver(resize).observe(host);resize();selectView('israel');loading.classList.add('hide');
+function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);labelRenderer.setSize(w,h);}new ResizeObserver(resize).observe(host);resize();selectView('israel');loading.classList.add('hide');window.__atlas3dStarted();
 function animate(){requestAnimationFrame(animate);if(spin)root.rotation.y+=.0012;controls.update();renderer.render(scene,camera);labelRenderer.render(scene,camera);}animate();
 </script></body></html>
