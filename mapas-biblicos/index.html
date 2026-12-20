@@ -4,6 +4,12 @@
 :root{--paper:#f7f2e7;--ink:#293c32;--muted:#718073;--line:#e1d8c7;--green:#557b50;--gold:#bd873e}
 *{box-sizing:border-box}body{margin:0;background:#e9e3d7;color:var(--ink);font:14px/1.45 Inter,system-ui,Arial,sans-serif}.app{min-height:100vh;display:grid;grid-template-rows:68px 1fr}.top{height:68px;background:#fffdf8;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#72956a,#365a42);color:white;display:grid;place-items:center;font-size:22px;box-shadow:0 4px 12px #304b3430}.brand strong{display:block;font:700 14px Georgia,serif;letter-spacing:.1em}.brand small{color:#7b887b;font-size:11px}.topnote{color:#778575;font-size:10px;letter-spacing:.14em}.layout{display:grid;grid-template-columns:295px minmax(0,1fr);min-height:calc(100vh - 68px)}aside{background:var(--paper);border-right:1px solid var(--line);padding:22px 18px;overflow:auto}.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#a47735;font-weight:800}.heading{font:500 27px/1.08 Georgia,serif;margin:8px 0}.intro{font-size:12px;color:#718073;margin:0 0 22px}.section{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#778474;font-weight:800;margin:20px 0 8px}.place{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;border:1px solid transparent;background:transparent;border-radius:10px;padding:10px 11px;margin:3px 0;color:var(--ink);cursor:pointer}.place:hover,.place.active{background:#e5ebdf;border-color:#c9d5c1}.place small{display:block;color:#7b897c;font-size:11px;margin-top:2px}.place b{font-size:16px;color:#a57d42}.select{width:100%;background:#fffdf8;border:1px solid #d8d0c1;border-radius:9px;padding:11px;color:#36483a;font:12px system-ui}.layers{display:grid;grid-template-columns:1fr 1fr;gap:9px}.layer{display:flex;align-items:center;gap:6px;font-size:11px;color:#607061}.layer input{accent-color:#567c50}.tip{margin-top:20px;padding:12px;border-radius:10px;background:#e9ecdf;color:#6b796a;font-size:11px}.stage{position:relative;min-width:0;min-height:calc(100vh - 68px);overflow:hidden;background:radial-gradient(ellipse at 52% 45%,#dce9d4 0,#bcd5d0 62%,#9fc6c9 100%)}.scene{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}.map-svg{width:min(100%,1450px);height:100%;min-height:650px;touch-action:none;filter:drop-shadow(0 24px 22px #3e5a4930)}.hud{position:absolute;z-index:2;pointer-events:none}.maptitle{top:18px;left:20px;padding:11px 15px;background:#fffdf0ed;border:1px solid #fff;border-radius:13px;box-shadow:0 8px 24px #52604b18;max-width:min(430px,calc(100% - 40px))}.maptitle h2{font:500 22px Georgia,serif;margin:0 0 3px;color:#344a38}.maptitle p{font-size:11px;color:#718071;margin:0}.tools{top:20px;right:20px;display:flex;gap:7px}.tools button{pointer-events:auto;border:1px solid #fff;background:#fffdf0ed;color:#465c48;border-radius:9px;padding:9px 12px;font-size:11px;box-shadow:0 4px 14px #4c62421c;cursor:pointer}.tools button:hover{background:#e8efdf}.legend{left:20px;bottom:18px;background:#fffdf0ed;border:1px solid white;border-radius:11px;padding:9px 12px;font-size:10px;color:#657363;line-height:1.9;box-shadow:0 4px 14px #4c62421c}.swatch{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}.compass{position:absolute;right:20px;bottom:20px;width:42px;height:42px;border-radius:50%;background:#fffdf0ed;border:1px solid #fff;display:grid;place-items:center;color:#61795c;font:700 15px Georgia;box-shadow:0 4px 14px #4c62421c}.info{position:absolute;z-index:3;right:18px;bottom:18px;width:270px;background:#fffdf4f2;border:1px solid white;border-radius:13px;padding:14px;box-shadow:0 10px 28px #3d513b26;display:none}.info.show{display:block}.info button{float:right;border:0;background:transparent;color:#738072;font-size:18px;cursor:pointer}.info h3{font:500 19px Georgia;margin:6px 0}.info p{font-size:11px;color:#69776a;margin:0}.info .ref{font-size:10px;color:#a47735;margin-top:10px}.map-svg text{font-family:Inter,system-ui,sans-serif}.city{cursor:pointer}.city:hover .city-mark{filter:brightness(1.12)}.city-label{font-size:16px;font-weight:800;fill:#fff9df;paint-order:stroke;stroke:#43583e;stroke-width:5px;stroke-linejoin:round}.region-label{font-size:18px;font-weight:900;letter-spacing:5px;fill:#fff8d8;opacity:.72;paint-order:stroke;stroke:#75875d;stroke-width:2px}.route-line{fill:none;stroke:#f8e0a3;stroke-width:8;stroke-linecap:round;stroke-dasharray:2 17;filter:url(#shadow)}.city.selected .city-mark{stroke:#fff4be;stroke-width:5}.hide{display:none!important}
 @media(max-width:780px){.app{grid-template-rows:60px 1fr}.top{height:60px;padding:0 13px}.topnote{display:none}.layout{grid-template-columns:1fr;grid-template-rows:auto 1fr}.layout aside{padding:13px;border-right:0;border-bottom:1px solid var(--line)}.heading{font-size:22px}.intro{margin-bottom:8px}.section{margin:11px 0 6px}.places{display:flex;gap:5px;overflow-x:auto}.place{min-width:145px;margin:0}.layers{display:flex;flex-wrap:wrap;gap:12px}.tip{display:none}.stage{min-height:72vh}.maptitle{top:9px;left:9px;padding:8px 11px}.maptitle h2{font-size:17px}.tools{top:auto;left:9px;right:auto;bottom:12px}.tools button{padding:8px 9px}.legend{left:9px;bottom:60px;padding:7px 9px}.compass{right:10px;bottom:12px}.info{right:9px;bottom:60px;width:min(270px,calc(100% - 18px))}.map-svg{min-height:570px;width:115%;max-width:none}}
+
+#threeScene{position:absolute;inset:0;display:none;z-index:1}
+#threeScene canvas{display:block;width:100%;height:100%;touch-action:none}
+.stage:has(#threeScene.ready) .map-svg{display:none}
+#threeScene .loading3d{position:absolute;inset:0;display:grid;place-items:center;color:#465c48;font:600 13px system-ui;background:linear-gradient(135deg,#dce9d4,#9fc6c9)}
+@media(max-width:780px){#threeScene{inset:0}}
 </style></head>
 <body><div class="app"><header class="top"><div class="brand"><div class="logo">✦</div><div><strong>ATLAS BÍBLICO 3D</strong><small>Uma viagem visual pelo mundo das Escrituras</small></div></div><div class="topnote">MAPA ILUSTRADO • ISRAEL NO SÉCULO I</div></header>
 <div class="layout"><aside><div class="eyebrow">Atlas interativo</div><h1 class="heading">A terra onde a Bíblia aconteceu</h1><p class="intro">Uma maquete ilustrada em perspectiva, com relevo, cidades antigas, caminhos e paisagens do mundo bíblico.</p>
@@ -77,7 +83,7 @@
 <g id="routeLayer"></g>
 <!-- Map annotations -->
 <g fill="#fff9df" font-size="14" font-weight="800" paint-order="stroke" stroke="#46758a" stroke-width="4"><text x="42" y="440" transform="rotate(-90 42 440)">MAR MEDITERRÂNEO</text><text x="865" y="270">MAR DA</text><text x="865" y="288">GALILEIA</text><text x="960" y="600">MAR MORTO</text></g>
-</g></svg></div>
+</g></svg><div id="threeScene"><div class="loading3d">Preparando o relevo 3D…</div></div></div>
 <div class="hud maptitle"><h2 id="mapTitle">Israel no século I</h2><p id="mapSub">Galileia • Samaria • Judeia • Vale do Jordão</p></div>
 <div class="hud tools"><button id="zoomIn">＋ Zoom</button><button id="zoomOut">− Zoom</button><button id="reset">⟲ Visão geral</button></div>
 <div class="hud legend"><div><i class="swatch" style="background:#7da66b"></i>Campos e montanhas</div><div><i class="swatch" style="background:#399cbd"></i>Rios e mares</div><div><i class="swatch" style="background:#bd8756"></i>Cidades antigas</div></div><div class="compass">N</div>
@@ -115,4 +121,98 @@ document.getElementById('water').onchange=e=>document.querySelectorAll('#world >
 document.getElementById('towns').onchange=e=>document.querySelectorAll('.city').forEach(el=>el.style.display=e.target.checked?'':'none');
 document.getElementById('names').onchange=e=>{document.getElementById('regionNames').style.display=e.target.checked?'':'none';document.querySelectorAll('.city-label').forEach(el=>el.style.display=e.target.checked?'':'none')};
 document.getElementById('paths').onchange=e=>document.getElementById('routeLayer').style.display=e.target.checked?'':'none';
+</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+const host=document.getElementById('threeScene');
+try{
+ const scene=new THREE.Scene(); scene.background=new THREE.Color('#a9d1d0'); scene.fog=new THREE.Fog('#a9d1d0',1250,2500);
+ const camera=new THREE.PerspectiveCamera(38,1,1,4000); camera.position.set(1050,1050,1250);
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.12;
+ host.innerHTML='';host.appendChild(renderer.domElement);host.classList.add('ready');
+ const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,25,0);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=650;controls.maxDistance=2100;controls.maxPolarAngle=Math.PI*.48;controls.minPolarAngle=.15;
+ scene.add(new THREE.HemisphereLight(0xeaf4df,0x806348,2.0));
+ const sun=new THREE.DirectionalLight(0xffedcf,3.2);sun.position.set(-500,1100,500);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-1000;sun.shadow.camera.right=1000;sun.shadow.camera.top=1000;sun.shadow.camera.bottom=-1000;scene.add(sun);
+ const mat=(color,roughness=.92)=>new THREE.MeshStandardMaterial({color,roughness});
+ const seaMat=new THREE.MeshStandardMaterial({color:'#399bb5',roughness:.28,metalness:.08});
+ const sea=new THREE.Mesh(new THREE.PlaneGeometry(2400,1800),seaMat);sea.rotation.x=-Math.PI/2;sea.position.y=-45;sea.receiveShadow=true;scene.add(sea);
+ // Natural raised landmass with a hand-shaped coastline and smoothly varied elevations.
+ const outline=new THREE.Shape();outline.moveTo(-500,-360);outline.bezierCurveTo(-620,-220,-540,40,-470,180);outline.bezierCurveTo(-390,330,-210,390,15,365);outline.bezierCurveTo(250,350,420,240,500,65);outline.bezierCurveTo(565,-90,440,-300,270,-365);outline.bezierCurveTo(70,-430,-320,-440,-500,-360);
+ const landGeom=new THREE.ShapeGeometry(outline,80);const landPositions=landGeom.attributes.position;
+ // Convert the coastline shape into a dense terrain surface using a height field.
+ const terrainGeom=new THREE.PlaneGeometry(1040,800,150,115);terrainGeom.rotateX(-Math.PI/2);
+ const pos=terrainGeom.attributes.position;const colors=[];
+ const colLow=new THREE.Color('#c7a875'),colMid=new THREE.Color('#87a96b'),colHigh=new THREE.Color('#66875b'),colRock=new THREE.Color('#b8a078');
+ function heightAt(x,z){
+   const gauss=(cx,cz,sx,sz,a)=>a*Math.exp(-(((x-cx)/sx)**2+((z-cz)/sz)**2));
+   return 8+gauss(-110,-190,180,125,105)+gauss(30,10,190,150,90)+gauss(280,110,150,120,60)+gauss(-330,40,110,150,35)+gauss(80,260,210,100,22)+Math.sin(x*.018)*5+Math.cos(z*.022)*4;
+ }
+ for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);const h=heightAt(x,z);pos.setY(i,h);let t=THREE.MathUtils.clamp((h-15)/110,0,1);let cc=colLow.clone().lerp(colMid,t);if(h>80)cc.lerp(colHigh,THREE.MathUtils.clamp((h-80)/100,0,.7));if(Math.abs(x)>420||Math.abs(z)>320)cc.lerp(colRock,.18);colors.push(cc.r,cc.g,cc.b);}
+ terrainGeom.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));terrainGeom.computeVertexNormals();
+ const terrain=new THREE.Mesh(terrainGeom,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));terrain.receiveShadow=true;terrain.castShadow=true;scene.add(terrain);
+ // Layered ridges and rocky escarpments built from sculpted extruded silhouettes.
+ function ridge(points,color,depth=20){const s=new THREE.Shape();s.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)s.lineTo(points[i][0],points[i][1]);s.closePath();const g=new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:12,bevelThickness:8});g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,mat(color));m.position.y=35;m.castShadow=true;m.receiveShadow=true;scene.add(m);}
+ ridge([[-340,-140],[-280,-270],[-205,-195],[-140,-320],[-65,-190],[15,-270],[100,-110],[-20,-55],[-220,-35]],'#8aa36a');
+ ridge([[-170,80],[-100,-80],[-20,-10],[65,-160],[145,-40],[220,-125],[300,40],[185,145],[-20,170]],'#77945e');
+ ridge([[180,190],[255,65],[315,100],[385,-10],[450,80],[475,205],[355,280],[230,260]],'#b49a70');
+ // Lakes and Jordan Rift.
+ function lake(points){const s=new THREE.Shape();s.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)s.lineTo(points[i][0],points[i][1]);s.closePath();const g=new THREE.ShapeGeometry(s,32);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({color:'#399fbd',roughness:.24,clearcoat:.6,side:THREE.DoubleSide}));m.position.y=heightAt(0,0)+5;scene.add(m);return m;}
+ lake([[175,-235],[200,-265],[220,-245],[225,-190],[205,-165],[183,-190]]);
+ lake([[300,150],[320,105],[344,120],[350,205],[328,235],[305,205]]);
+ function river(points){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(p[0],heightAt(p[0],p[2])+9,p[2])));const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,90,5,8,false),seaMat);scene.add(mesh);}
+ river([[210,-170, -170],[235,0,-30],[280,110,80],[325,150,200]]);
+ // Fields, terrace contours and winding footpaths.
+ for(let k=0;k<13;k++){const x=-360+k*54;const pts=[];for(let j=0;j<18;j++){const z=-180+j*25;pts.push(new THREE.Vector3(x+Math.sin(j*.4+k)*15,heightAt(x,z)+2,z));}const curve=new THREE.CatmullRomCurve3(pts);scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve,40,1.6,5,false),mat('#e3d2a1')));}
+ function path(points,color='#d7bc8d',radius=3){const cv=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(p[0],heightAt(p[0],p[1])+5,p[1])));const m=new THREE.Mesh(new THREE.TubeGeometry(cv,100,radius,7,false),mat(color));scene.add(m);return m;}
+ path([[-175,-210],[-70,-120],[30,-50],[170,80],[290,190]]);
+ path([[-175,-210],[-120,-20],[-35,125],[110,255]],'#c4a77b',2.5);
+ // Olive trees with branching trunks and layered irregular canopies.
+ function tree(x,z,s=1){const y=heightAt(x,z);const trunk=new THREE.Mesh(new THREE.CylinderGeometry(2.2*s,3.4*s,20*s,7),mat('#75563a'));trunk.position.set(x,y+10*s,z);trunk.castShadow=true;scene.add(trunk);for(let i=0;i<3;i++){const crown=new THREE.Mesh(new THREE.IcosahedronGeometry((11-i)*s,1),mat(['#527e49','#6c9655','#83a55e'][i]));crown.position.set(x+(i-1)*5*s,y+(22+i*5)*s,z+(i%2?3:-3)*s);crown.scale.set(1.15,.78,1);crown.castShadow=true;scene.add(crown);}}
+ for(let i=0;i<100;i++){const x=-390+(i*71%760),z=-250+(i*113%590);if(Math.abs(x-210)<55&&z< -120)continue;if(Math.abs(x-325)<55&&z>100)continue;tree(x,z,.55+(i%4)*.12);}
+ // Historically inspired village architecture: stone volumes, pitched roofs, towers and city walls.
+ const stone=mat('#d8c39a'),stoneLight=mat('#ead8b2'),roof=mat('#a96d4c'),dark=mat('#73533d');
+ function building(x,z,s=1,variant=0){const y=heightAt(x,z);const w=(17+(variant%3)*4)*s,d=(15+(variant%2)*5)*s,h=(13+(variant%4)*3)*s;
+ const body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),stone);body.position.set(x,y+h/2,z);body.castShadow=true;body.receiveShadow=true;scene.add(body);
+ const roofShape=new THREE.ConeGeometry(w*.78,10*s,4);roofShape.rotateY(Math.PI/4);const r=new THREE.Mesh(roofShape,roof);r.position.set(x,y+h+4*s,z);r.castShadow=true;scene.add(r);
+ const door=new THREE.Mesh(new THREE.BoxGeometry(4*s,8*s,.9),dark);door.position.set(x,y+4*s,z+d/2+.5);scene.add(door);
+ const win=new THREE.Mesh(new THREE.BoxGeometry(3*s,4*s,.8),mat('#7d9b9a'));win.position.set(x-w*.27,y+h*.65,z+d/2+.6);scene.add(win);
+ }
+ function tower(x,z,s=1){const y=heightAt(x,z);const t=new THREE.Mesh(new THREE.CylinderGeometry(9*s,11*s,31*s,8),stoneLight);t.position.set(x,y+15*s,z);t.castShadow=true;scene.add(t);const cap=new THREE.Mesh(new THREE.CylinderGeometry(11*s,9*s,5*s,8),roof);cap.position.set(x,y+32*s,z);scene.add(cap);}
+ const cities=[
+  {id:'cesareia',name:'Cesareia de Filipe',x:105,z:-270,n:12,ref:'Mateus 16:13–20',desc:'Localidade ao norte da Galileia, junto às encostas do Hermom. Jesus perguntou aos discípulos quem diziam que ele era.'},
+  {id:'cafarnaum',name:'Cafarnaum',x:220,z:-205,n:13,ref:'Mateus 4:13; Marcos 2:1',desc:'Cidade à margem do Mar da Galileia, importante base do ministério de Jesus.'},
+  {id:'nazare',name:'Nazaré',x:-170,z:-120,n:9,ref:'Lucas 4:16–30',desc:'Cidade da Galileia onde Jesus cresceu e ensinou na sinagoga.'},
+  {id:'cana',name:'Caná',x:35,z:-80,n:7,ref:'João 2:1–11',desc:'Local associado ao primeiro sinal de Jesus no Evangelho de João.'},
+  {id:'samaria',name:'Samaria',x:-20,z:105,n:15,ref:'João 4:4–5',desc:'Região montanhosa entre a Galileia e a Judeia, atravessada por viajantes.'},
+  {id:'jerusalem',name:'Jerusalém',x:110,z:265,n:24,ref:'Lucas 19–24; Atos 2',desc:'Cidade central da Judeia, cenário da paixão, ressurreição e Pentecostes.'},
+  {id:'belem',name:'Belém',x:35,z:325,n:9,ref:'Mateus 2:1; Lucas 2:4–7',desc:'Cidade da Judeia associada ao nascimento de Jesus.'},
+  {id:'jerico',name:'Jericó',x:325,z:190,n:11,ref:'Lucas 19:1–10',desc:'Oásis no vale do Jordão, próximo ao Mar Morto.'}
+ ];
+ const cityMeshes=[];
+ function labelSprite(text){const cv=document.createElement('canvas');cv.width=512;cv.height=96;const ctx=cv.getContext('2d');ctx.font='bold 34px system-ui';ctx.textAlign='center';ctx.lineWidth=8;ctx.strokeStyle='#465b3d';ctx.strokeText(text,256,59);ctx.fillStyle='#fff4d5';ctx.fillText(text,256,59);const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));sp.scale.set(105,20,1);return sp;}
+ for(const c of cities){for(let i=0;i<c.n;i++){const a=i*2.399,rad=9+Math.sqrt(i)*9;building(c.x+Math.cos(a)*rad,c.z+Math.sin(a)*rad,.62+(i%3)*.12,i);}tower(c.x-17,c.z-12,1);tower(c.x+20,c.z+15,.75);
+ const marker=new THREE.Mesh(new THREE.CylinderGeometry(3,3,32,12),mat('#b87d3e'));marker.position.set(c.x,heightAt(c.x,c.z)+18,c.z);marker.userData.city=c;marker.userData.isMarker=true;scene.add(marker);cityMeshes.push(marker);
+ const sprite=labelSprite(c.name);sprite.position.set(c.x,heightAt(c.x,c.z)+63,c.z);sprite.userData.city=c;scene.add(sprite);cityMeshes.push(sprite);
+ }
+ // Subtle region names in the terrain.
+ function groundText(txt,x,z){const s=labelSprite(txt);s.scale.set(150,24,1);s.position.set(x,heightAt(x,z)+12,z);s.material.opacity=.6;scene.add(s);}
+ groundText('GALILEIA',-50,-300);groundText('SAMARIA',-120,70);groundText('JUDEIA',90,380);
+ const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+ renderer.domElement.addEventListener('click',e=>{const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(cityMeshes,true)[0];if(hit){let c=hit.object.userData.city;if(!c){let p=hit.object;while(p&&!p.userData.city)p=p.parent;c=p?.userData.city;}if(c){document.getElementById('infoTitle').textContent=c.name;document.getElementById('infoText').textContent=c.desc;document.getElementById('infoRef').textContent='Referência bíblica: '+c.ref;document.getElementById('info').classList.add('show');}}});
+ function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}new ResizeObserver(resize).observe(host);resize();
+ let routeObjects=[];function clear3dRoute(){routeObjects.forEach(o=>scene.remove(o));routeObjects=[];}
+ function route3d(key){clear3dRoute();const defs={galileia:{title:'O ministério na Galileia',sub:'Nazaré • Caná • Cafarnaum',ids:['nazare','cana','cafarnaum'],ref:'Mateus 4:13–25; Marcos 1–2'},samaria:{title:'A passagem por Samaria',sub:'Galileia • Samaria • Judeia',ids:['nazare','samaria','jerusalem'],ref:'João 4:3–6'},jerusalem:{title:'A subida para Jerusalém',sub:'Vale do Jordão • Jericó • Jerusalém',ids:['cafarnaum','jerico','jerusalem'],ref:'Lucas 9:51; 18:35–19:10'},pentecostes:{title:'Jerusalém e o Pentecostes',sub:'Jerusalém • Judeia',ids:['belem','jerusalem'],ref:'Lucas 22–24; Atos 1–2'}};const d=defs[key];if(!d)return;const pts=d.ids.map(id=>cities.find(c=>c.id===id)).filter(Boolean).map(c=>new THREE.Vector3(c.x,heightAt(c.x,c.z)+13,c.z));const cv=new THREE.CatmullRomCurve3(pts);const line=new THREE.Mesh(new THREE.TubeGeometry(cv,120,4,8,false),new THREE.MeshStandardMaterial({color:'#e9a94f',emissive:'#9c5720',emissiveIntensity:.4}));scene.add(line);routeObjects.push(line);document.getElementById('mapTitle').textContent=d.title;document.getElementById('mapSub').textContent=d.sub;document.getElementById('infoTitle').textContent=d.title;document.getElementById('infoText').textContent='Traçado didático entre localidades bíblicas. Não representa uma rota arqueológica exata.';document.getElementById('infoRef').textContent='Referência bíblica: '+d.ref;document.getElementById('info').classList.add('show');}
+ const routeSelect=document.getElementById('event');routeSelect.addEventListener('change',()=>{if(routeSelect.value)route3d(routeSelect.value);else clear3dRoute();});
+ document.getElementById('zoomIn').onclick=()=>{camera.position.multiplyScalar(.88);controls.update();};document.getElementById('zoomOut').onclick=()=>{camera.position.multiplyScalar(1.12);controls.update();};
+ document.getElementById('reset').onclick=()=>{camera.position.set(1050,1050,1250);controls.target.set(0,25,0);controls.update();clear3dRoute();routeSelect.value='';document.getElementById('info').classList.remove('show');};
+ const oldSelectPlace=window.selectPlace;
+ document.querySelectorAll('.place').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.place;const views={israel:[1050,1050,1250,[0,25,0]],galileia:[620,650,800,[40,20,-180]],jerusalem:[520,600,650,[110,35,270]],morto:[700,620,720,[270,30,180]]};const v=views[key];if(v){camera.position.set(...v.slice(0,3));controls.target.set(...v[3]);controls.update();}}));
+ function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}animate();
+ document.getElementById('relief').onchange=e=>{terrain.visible=e.target.checked;};
+ document.getElementById('water').onchange=e=>{sea.visible=e.target.checked;scene.children.forEach(o=>{if(o.material&&o.material.color&&(o.material.color.getHexString()==='399fbd'))o.visible=e.target.checked;});};
+ document.getElementById('towns').onchange=e=>{scene.children.forEach(o=>{if(o.userData.city||o.userData.isMarker)o.visible=e.target.checked;});};
+ document.getElementById('names').onchange=e=>{scene.children.forEach(o=>{if(o.isSprite)o.visible=e.target.checked;});};
+ document.getElementById('paths').onchange=e=>{routeObjects.forEach(o=>o.visible=e.target.checked);};
+}catch(err){console.error('Falha no Atlas 3D:',err);host.innerHTML='<div class="loading3d">Não foi possível iniciar o 3D neste navegador. A versão ilustrada continua disponível ao recarregar a página.</div>';host.classList.remove('ready');}
 </script></body></html>
