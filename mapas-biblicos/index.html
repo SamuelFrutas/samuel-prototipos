@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapas Bíblicos 3D | Explorar Israel</title>
+<meta name="description" content="Explore a geografia bíblica em mapas tridimensionais interativos.">
+<style>
+:root{color-scheme:dark;--bg:#101817;--panel:#182321;--line:#34443e;--gold:#d8b879;--muted:#a9b5ad;--ink:#f4f0e7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,Arial,sans-serif}button{font:inherit;cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-rows:auto 1fr}.top{height:68px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#121c19;gap:16px}.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#c6a56a,#7e6137);display:grid;place-items:center;color:#1b211b;font-size:20px}.brand strong{display:block;font-size:15px;letter-spacing:.04em}.brand small{color:var(--muted)}.topright{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}.pill{border:1px solid #526354;border-radius:20px;padding:6px 10px;color:#d8c79e}
+.main{display:grid;grid-template-columns:290px 1fr;min-height:calc(100vh - 68px)}aside{background:var(--panel);border-right:1px solid var(--line);padding:22px 18px;overflow:auto}.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}.h1{font:500 24px/1.15 Georgia,serif;margin:8px 0}.intro{color:var(--muted);font-size:12px;margin:0 0 20px}.section{margin:22px 0 9px;color:#b8c0b8;font-size:10px;letter-spacing:.14em;text-transform:uppercase}.place{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;background:transparent;border:1px solid transparent;border-radius:9px;padding:10px;color:#e9e7de;margin:3px 0}.place:hover,.place.active{background:#26352e;border-color:#56684f}.place span small{display:block;color:#9eaca2;font-size:11px;margin-top:2px}.place b{font-size:12px;color:var(--gold);font-weight:500}.layer{display:flex;align-items:center;gap:9px;padding:7px 2px;color:#cbd1c9;font-size:12px}.layer input{accent-color:#c5a66b}.note{margin-top:20px;padding:12px;border:1px solid var(--line);border-radius:9px;color:#aeb8ae;font-size:11px}
+.stage{position:relative;min-width:0;min-height:650px;background:radial-gradient(ellipse at 50% 40%,#28372e,#111a17 72%);overflow:hidden}#scene{position:absolute;inset:0}#scene canvas{display:block;width:100%;height:100%}.hud{position:absolute;z-index:2;pointer-events:none}.hud>*{pointer-events:auto}.maphead{top:20px;left:22px}.maphead h2{font:500 23px Georgia,serif;margin:0 0 4px}.maphead p{margin:0;color:#bdc7bb;font-size:11px}.tools{top:18px;right:18px;display:flex;gap:7px}.tool,.action{background:#17231fdd;color:#eee9dc;border:1px solid #536354;border-radius:8px;padding:9px 11px;font-size:11px;backdrop-filter:blur(8px)}.tool:hover,.action:hover{background:#334438}.compass{right:22px;bottom:25px;width:48px;height:48px;border:1px solid #637264;border-radius:50%;display:grid;place-items:center;background:#17231fcc;color:var(--gold);font-size:20px}.scale{left:22px;bottom:28px;color:#d8dfd5;font-size:10px}.scale i{display:block;width:90px;border-top:2px solid #e1e3d7;margin-bottom:5px}.legend{position:absolute;left:20px;top:110px;z-index:2;background:#17231fdc;border:1px solid #536354;border-radius:9px;padding:11px 13px;color:#cbd3c8;font-size:10px;line-height:1.9;backdrop-filter:blur(8px)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px}.info{position:absolute;z-index:3;right:18px;bottom:18px;width:260px;background:#17231fee;border:1px solid #536354;border-radius:12px;padding:14px;display:none;backdrop-filter:blur(12px)}.info.show{display:block}.info button{float:right;border:0;background:none;color:#aab5aa}.info h3{font:500 18px Georgia,serif;margin:5px 0}.info p{color:#bdc7bc;font-size:11px;margin:0}.info .ref{color:var(--gold);font-size:10px;margin-top:9px}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:#d6c49b;font:16px Georgia,serif;pointer-events:none}
+@media(max-width:760px){.top{height:60px;padding:0 13px}.topright .pill{display:none}.main{grid-template-columns:1fr;grid-template-rows:auto 1fr}.main aside{border-right:0;border-bottom:1px solid var(--line);padding:15px 14px}.h1{font-size:21px}.intro{margin-bottom:10px}.section{margin-top:12px}.places{display:flex;overflow:auto;gap:6px}.place{min-width:150px;margin:0}.layers{display:flex;gap:14px;flex-wrap:wrap}.note{display:none}.stage{min-height:68vh}.maphead{top:12px;left:13px}.maphead h2{font-size:18px}.tools{top:auto;bottom:15px;left:12px;right:auto}.legend{top:78px;left:12px;padding:7px 9px}.info{right:10px;bottom:65px;width:min(250px,calc(100% - 20px))}.compass{right:13px;bottom:16px}.scale{left:13px;bottom:23px}.topright{display:none}}
+</style>
+</head>
+<body><div class="app">
+<header class="top"><div class="brand"><div class="mark">✦</div><div><strong>MAPAS BÍBLICOS 3D</strong><small>Geografia das Escrituras em três dimensões</small></div></div><div class="topright"><span>PROTÓTIPO INTERATIVO</span><span class="pill">ISRAEL • SÉCULO I</span></div></header>
+<div class="main"><aside>
+<div class="eyebrow">Biblioteca de mapas</div><h1 class="h1">Explore a terra da Bíblia</h1><p class="intro">Navegue pelo relevo, conheça lugares e descubra o cenário dos acontecimentos bíblicos.</p>
+<div class="section">Regiões e lugares</div><div class="places">
+<button class="place active" data-place="israel"><span>Israel no século I<small>Visão geral da região</small></span><b>↗</b></button>
+<button class="place" data-place="galileia"><span>Mar da Galileia<small>Região do ministério de Jesus</small></span><b>↗</b></button>
+<button class="place" data-place="jerusalem"><span>Jerusalém<small>Judeia e arredores</small></span><b>↗</b></button>
+<button class="place" data-place="morto"><span>Mar Morto<small>Vale do Jordão</small></span><b>↗</b></button>
+</div>
+<div class="section">Camadas do mapa</div><div class="layers">
+<label class="layer"><input type="checkbox" id="terrain" checked> Relevo 3D</label>
+<label class="layer"><input type="checkbox" id="water" checked> Rios e mares</label>
+<label class="layer"><input type="checkbox" id="cities" checked> Cidades bíblicas</label>
+<label class="layer"><input type="checkbox" id="regions" checked> Regiões</label>
+</div>
+<div class="note">Use um dedo ou o mouse para girar. Faça pinça ou role para aproximar e afastar. Arraste com o botão direito para deslocar o mapa.</div>
+</aside>
+<main class="stage"><div id="scene"></div><div class="loading" id="loading">Preparando o mapa tridimensional…</div>
+<div class="hud maphead"><h2 id="mapTitle">Israel no século I</h2><p id="mapSubtitle">Galileia • Samaria • Judeia • Vale do Jordão</p></div>
+<div class="hud tools"><button class="tool" id="reset">⟲ Restaurar visão</button><button class="tool" id="auto">▶ Rotação</button></div>
+<div class="legend"><div><span class="dot" style="background:#d8b879"></span>Cidades bíblicas</div><div><span class="dot" style="background:#4c9fbd"></span>Água</div><div><span class="dot" style="background:#9d9877"></span>Terras altas</div></div>
+<div class="hud scale"><i></i>Escala ilustrativa</div><div class="hud compass">N</div>
+<div class="info" id="info"><button id="closeInfo">✕</button><div class="eyebrow">Lugar bíblico</div><h3 id="infoTitle"></h3><p id="infoText"></p><div class="ref" id="infoRef"></div></div>
+</main></div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import {CSS2DRenderer,CSS2DObject} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/renderers/CSS2DRenderer.js';
+const host=document.getElementById('scene'),loading=document.getElementById('loading');
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x17221d,22,48);
+const camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(0,15,22);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;host.appendChild(renderer.domElement);
+const labels=new CSS2DRenderer();labels.setSize(1,1);labels.domElement.style.position='absolute';labels.domElement.style.inset='0';labels.domElement.style.pointerEvents='none';host.appendChild(labels.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=8;controls.maxDistance=34;controls.maxPolarAngle=Math.PI*.48;controls.target.set(0,0,0);
+scene.add(new THREE.HemisphereLight(0xdce7e1,0x5b5945,2.0));
+const sun=new THREE.DirectionalLight(0xffe3b4,3.2);sun.position.set(-8,18,10);sun.castShadow=true;scene.add(sun);
+const group=new THREE.Group();scene.add(group);
+const W=16,D=22,N=150;
+function hills(x,z){const ridge=Math.exp(-Math.pow((x+1.6)/2.5,2))*2.25;const north=Math.exp(-Math.pow((z+7)/5,2))*1.1;const south=Math.exp(-Math.pow((z-7)/5,2))*.6;const west=Math.exp(-Math.pow((x+5)/3,2))*.6;const noise=(Math.sin(x*2.1+z*.7)*.22+Math.cos(z*1.7-x*.8)*.18+Math.sin(x*4+z*3)*.07);const rift=Math.exp(-Math.pow((x-3.2)/1.25,2))*-1.25;return .2+ridge+north+south+west+noise+rift;}
+const verts=[],colors=[],indices=[];const c1=new THREE.Color('#a5a07a'),c2=new THREE.Color('#6d7858'),c3=new THREE.Color('#b9a47a');
+for(let j=0;j<=N;j++){for(let i=0;i<=N;i++){const x=(i/N-.5)*W,z=(j/N-.5)*D,y=hills(x,z);verts.push(x,y,z);const t=THREE.MathUtils.clamp((y+.1)/3.2,0,1);const col=c1.clone().lerp(c2,t);if(y>2.1)col.lerp(c3,(y-2.1)/2);colors.push(col.r,col.g,col.b);}}
+for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+1,c=a+N+1,d=c+1;indices.push(a,c,b,b,c,d);}
+const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geo.setIndex(indices);geo.computeVertexNormals();
+const terrain=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,flatShading:false}));terrain.receiveShadow=true;terrain.castShadow=true;group.add(terrain);
+const base=new THREE.Mesh(new THREE.BoxGeometry(W,.55,D),new THREE.MeshStandardMaterial({color:0x343d31,roughness:1}));base.position.y=-.48;group.add(base);
+function waterShape(x,z,rx,rz,rotation=0,color=0x397f98){const shape=new THREE.Shape();shape.absellipse(0,0,rx,rz,0,Math.PI*2,false,0);const m=new THREE.Mesh(new THREE.ShapeGeometry(shape,48),new THREE.MeshStandardMaterial({color,roughness:.32,metalness:.08,transparent:true,opacity:.92,side:THREE.DoubleSide}));m.rotation.x=-Math.PI/2;m.rotation.z=rotation;m.position.set(x,hills(x,z)+.035,z);group.add(m);return m;}
+const galilee=waterShape(3.05,-6.2,.48,.88,-.3,0x438da7);const dead=waterShape(3.05,5.1,.42,1.55,.13,0x397e9b);
+function curve(points,color,width){const pts=points.map(([x,z])=>new THREE.Vector3(x,hills(x,z)+.07,z));const line=new THREE.CatmullRomCurve3(pts);const mesh=new THREE.Mesh(new THREE.TubeGeometry(line,90,width,7,false),new THREE.MeshStandardMaterial({color,roughness:.3}));group.add(mesh);return mesh;}
+const jordan=curve([[3.05,-5.25],[2.8,-3.5],[3.25,-1.5],[3.15,.5],[3.3,2.5],[3.1,3.7]],0x55a9c5,.045);
+const med=waterShape(-8.2,-.3,1.25,10.4,0,0x285c73);med.position.y=-.25;
+const cityData=[
+{name:'Cafarnaum',x:2.1,z:-6.5,desc:'Cidade junto ao Mar da Galileia, associada ao ministério de Jesus.',ref:'Mateus 4:13; Marcos 2:1'},
+{name:'Nazaré',x:-2.1,z:-4.6,desc:'Cidade da Galileia onde Jesus cresceu.',ref:'Lucas 4:16'},
+{name:'Caná',x:-.1,z:-6.9,desc:'Local tradicional do primeiro sinal de Jesus.',ref:'João 2:1–11'},
+{name:'Samaria',x:-.1,z:1.1,desc:'Região central entre a Galileia e a Judeia.',ref:'João 4:4–5'},
+{name:'Jerusalém',x:1.15,z:5.6,desc:'Cidade central da Judeia e cenário da paixão e ressurreição de Jesus.',ref:'Lucas 19–24'},
+{name:'Belém',x:.2,z:7.2,desc:'Cidade associada ao nascimento de Jesus.',ref:'Mateus 2:1; Lucas 2:4–7'},
+{name:'Jericó',x:3.65,z:3.6,desc:'Cidade do vale do Jordão, próxima ao Mar Morto.',ref:'Lucas 19:1'},
+{name:'Cesareia de Filipe',x:2.6,z:-9.1,desc:'Localidade ao norte da Galileia, perto das fontes do Jordão.',ref:'Mateus 16:13'}
+];
+const cityObjects=[];
+cityData.forEach(c=>{const y=hills(c.x,c.z);const pin=new THREE.Mesh(new THREE.SphereGeometry(.105,16,12),new THREE.MeshStandardMaterial({color:0xe2bd72,emissive:0x6a4214,emissiveIntensity:.5}));pin.position.set(c.x,y+.14,c.z);pin.userData=c;group.add(pin);const glow=new THREE.Mesh(new THREE.SphereGeometry(.19,12,10),new THREE.MeshBasicMaterial({color:0xe0bd79,transparent:true,opacity:.15}));glow.position.copy(pin.position);group.add(glow);const el=document.createElement('div');el.textContent=c.name;el.style.cssText='font:600 10px system-ui;color:#fff1ce;text-shadow:0 1px 4px #101510,0 0 7px #101510;white-space:nowrap;transform:translate(8px,-8px)';const label=new CSS2DObject(el);label.position.set(c.x,y+.28,c.z);group.add(label);cityObjects.push({pin,label,glow,data:c});});
+function regionLabel(name,x,z){const el=document.createElement('div');el.textContent=name;el.style.cssText='font:700 10px system-ui;letter-spacing:2px;color:#e8dfc6aa;text-shadow:0 1px 4px #17221d';const o=new CSS2DObject(el);o.position.set(x,hills(x,z)+.3,z);group.add(o);return o;}
+const regions=[regionLabel('GALILEIA',-2.3,-8),regionLabel('SAMARIA',-2.5,1),regionLabel('JUDEIA',-1.8,6)];
+function focus(x,z,distance=12){const y=hills(x,z);controls.target.set(x,y,z);camera.position.set(x+distance*.55,y+distance*.85,z+distance);controls.update();}
+const views={israel:{title:'Israel no século I',sub:'Galileia • Samaria • Judeia • Vale do Jordão',x:0,z:0,d:23},galileia:{title:'Mar da Galileia',sub:'Cafarnaum • Caná • Nazaré',x:0,z:-6.5,d:10},jerusalem:{title:'Jerusalém e Judeia',sub:'Jerusalém • Belém • Jericó',x:2,z:5.6,d:9},morto:{title:'Mar Morto e Vale do Jordão',sub:'Jericó • Deserto da Judeia',x:3.1,z:4.7,d:9}};
+function selectView(key){const v=views[key];document.getElementById('mapTitle').textContent=v.title;document.getElementById('mapSubtitle').textContent=v.sub;document.querySelectorAll('.place').forEach(b=>b.classList.toggle('active',b.dataset.place===key));focus(v.x,v.z,v.d);}
+document.querySelectorAll('.place').forEach(b=>b.addEventListener('click',()=>selectView(b.dataset.place)));
+document.getElementById('terrain').addEventListener('change',e=>terrain.visible=e.target.checked);
+document.getElementById('water').addEventListener('change',e=>[galilee,dead,jordan,med].forEach(o=>o.visible=e.target.checked));
+document.getElementById('cities').addEventListener('change',e=>cityObjects.forEach(o=>{o.pin.visible=e.target.checked;o.label.visible=e.target.checked;o.glow.visible=e.target.checked}));
+document.getElementById('regions').addEventListener('change',e=>regions.forEach(o=>o.visible=e.target.checked));
+const info=document.getElementById('info');function showInfo(c){document.getElementById('infoTitle').textContent=c.name;document.getElementById('infoText').textContent=c.desc;document.getElementById('infoRef').textContent='Referência: '+c.ref;info.classList.add('show')}
+const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();renderer.domElement.addEventListener('click',e=>{const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(pointer,camera);const hits=ray.intersectObjects(cityObjects.map(o=>o.pin));if(hits.length)showInfo(hits[0].object.userData)});
+document.getElementById('closeInfo').onclick=()=>info.classList.remove('show');document.getElementById('reset').onclick=()=>selectView('israel');
+let rotating=false;document.getElementById('auto').onclick=e=>{rotating=!rotating;e.currentTarget.textContent=rotating?'Ⅱ Pausar rotação':'▶ Rotação'};
+function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);labels.setSize(w,h)}new ResizeObserver(resize).observe(host);resize();selectView('israel');loading.remove();
+function animate(){requestAnimationFrame(animate);if(rotating)group.rotation.y+=.0015;controls.update();renderer.render(scene,camera);labels.render(scene,camera)}animate();
+</script></body></html>
