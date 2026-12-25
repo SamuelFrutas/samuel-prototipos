@@ -72,7 +72,7 @@ body{min-height:100svh}
  .minimap{height:108px}.cmd{height:68px}
  .portrait{height:90px}
 }
-</style></head><body><div class="game">
+\n/* Infantaria vetorial detalhada: sem PNG externo */\n.unit[data-kind="soldier"] .sprite-motion{transform-origin:50% 90%}\n.unit.walking[data-kind="soldier"] #soldier{animation:unitStride .42s ease-in-out infinite}\n.unit.attacking[data-kind="soldier"] #soldier{animation:unitSwordStrike .5s ease-out 1}\n@keyframes unitStride{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-2px) rotate(-3deg)}75%{transform:translateY(-2px) rotate(3deg)}}\n@keyframes unitSwordStrike{0%{transform:translate(0,0) rotate(0)}35%{transform:translate(4px,-2px) rotate(-7deg)}65%{transform:translate(7px,0) rotate(5deg)}100%{transform:translate(0,0) rotate(0)}}\n</style></head><body><div class="game">
 <header class="top"><div class="faction blue"><div class="shield">♌</div><span>Arvendia</span></div><div class="resources"><span class="resource"><b>🪵</b><span id="wood">1.250</span></span><span class="resource"><b>🍖</b><span id="food">980</span></span><span class="resource"><b>🪙</b><span id="gold">750</span></span><span class="resource"><b>🪨</b><span id="stone">420</span></span><span class="resource"><b>♟</b><span id="pop">36/50</span></span></div><div class="title">Guerra das Fronteiras<div class="timer" id="timer">00:00:00</div></div><div class="faction red"><span>Norvak</span><div class="shield">♜</div></div><a class="topbtn" href="laboratorio.html" title="Oficina de unidades" style="text-decoration:none">⚒ Oficina</a><button class="topbtn" id="pause" title="Pausar">Ⅱ</button></header>
 <main class="scene"><svg class="world" id="world" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" aria-label="Campo de batalha medieval">
 <defs>
@@ -129,7 +129,48 @@ body{min-height:100svh}
  <path d="M-52 28q12 8 24 0t24 0 24 0 24 0" fill="none" stroke="#a5d4dc" stroke-width="3" opacity=".9"/>
 </g>
 <g id="redwarship"><use href="#warship"/><path d="M-15 -51q38 6 31 43h-31z" fill="#a6332b"/><path d="M-20 -56l-1 -13 27 8 -26 5" fill="#a6332b"/></g>
-<g id="blue-infantry"><image href="https://gcdn.picsart.com/picsart-mcp/72f6df80-38e5-4639-ba56-0eb32154a5b5.png" x="-32" y="-83" width="64" height="100" preserveAspectRatio="xMidYMax meet"/></g></defs>
+<g id="soldier">
+ <ellipse cx="0" cy="15" rx="13" ry="4" fill="#172116" opacity=".42"/>
+ <!-- botas e pernas -->
+ <path d="M-9 -20L-3 -20 -5 7 -13 13 -18 10 -12 3z" fill="#27313a" stroke="#111820" stroke-width="1.5"/>
+ <path d="M3 -20L10 -20 13 4 19 10 14 14 5 8z" fill="#39434a" stroke="#111820" stroke-width="1.5"/>
+ <path d="M-17 8l8 1 2 5 -13 2 -3 -3zM12 8l7 1 5 5 -13 2 -3 -3z" fill="#493323" stroke="#b08a54" stroke-width="1"/>
+ <path d="M-11 -22L-2 -24 0 -9 -13 -8zM2 -24L12 -22 14 -8 1 -9z" fill="url(#steel)" stroke="#38444a" stroke-width="1.4"/>
+ <path d="M-12 -24L-2 -27 0 -22 -12 -19zM2 -27L12 -24 13 -19 1 -22z" fill="#d8bd7e" stroke="#806039" stroke-width=".8"/>
+ <!-- cota e peitoral -->
+ <path d="M-14 -61Q0 -69 14 -61L17 -34 10 -23H-10L-17 -34z" fill="#27394b" stroke="#111b26" stroke-width="2"/>
+ <path d="M-13 -60Q0 -66 13 -60L12 -36Q0 -29 -12 -36z" fill="url(#steel)" stroke="#4d5a60" stroke-width="1.5"/>
+ <path d="M-8 -55L0 -59 8 -55 6 -39 0 -35 -6 -39z" fill="#c9d0cc" stroke="#657176" stroke-width="1"/>
+ <path d="M0 -55l4 4 -4 9 -4 -9z" fill="#d7b66b"/>
+ <path d="M-13 -39L13 -39 11 -31 -11 -31z" fill="#1a3151" stroke="#d6b66c" stroke-width="1.5"/>
+ <path d="M-10 -37L10 -37" stroke="#e5c779" stroke-width="2"/>
+ <!-- ombros e braços -->
+ <path d="M-14 -59L-23 -53 -21 -40 -14 -35 -9 -42 -13 -49z" fill="url(#steel)" stroke="#414d52" stroke-width="1.5"/>
+ <path d="M14 -59L23 -53 21 -40 14 -35 9 -42 13 -49z" fill="url(#steel)" stroke="#414d52" stroke-width="1.5"/>
+ <path d="M-22 -51L-28 -37 -22 -30 -15 -35 -17 -45z" fill="#9ba7aa" stroke="#3d484e" stroke-width="1.5"/>
+ <path d="M22 -51L28 -37 22 -30 15 -35 17 -45z" fill="#9ba7aa" stroke="#3d484e" stroke-width="1.5"/>
+ <path d="M-23 -31l7 -2 4 5 -7 5 -6 -3zM16 -33l7 2 2 5 -7 3 -6 -5z" fill="#392a20" stroke="#c5a36a" stroke-width="1"/>
+ <!-- capa azul -->
+ <path d="M-12 -59L-18 -55 -16 -31 -12 -13 -3 -18 -5 -39z" fill="#12376b" stroke="#071b39" stroke-width="1.5"/>
+ <path d="M-16 -51L-13 -31 -9 -20" fill="none" stroke="#3975b5" stroke-width="2" opacity=".8"/>
+ <!-- elmo fechado -->
+ <path d="M-12 -68Q-13 -83 0 -85Q14 -83 12 -68L9 -58H-9z" fill="url(#steel)" stroke="#303b42" stroke-width="2"/>
+ <path d="M-10 -73Q0 -80 10 -73L8 -67H-8z" fill="#dce0d9" opacity=".85"/>
+ <path d="M-10 -66L10 -66 8 -59H-8z" fill="#18232b" stroke="#c5a66b" stroke-width="1"/>
+ <path d="M-7 -63H7" stroke="#e3c779" stroke-width="1.5"/>
+ <path d="M0 -84v-5" stroke="#d7b66b" stroke-width="2"/>
+ <!-- escudo heráldico -->
+ <path d="M-28 -45L-12 -41 -12 -23Q-20 -14 -28 -22z" fill="#174a88" stroke="#e0bd68" stroke-width="2"/>
+ <path d="M-25 -39l10 2v13l-5 5 -5 -5z" fill="#245f9e" stroke="#c69d4d" stroke-width=".8"/>
+ <path d="M-20 -37l3 4 -3 5 -3 -5z" fill="#e5c56e"/>
+ <!-- espada longa -->
+ <path d="M21 -35L27 -71 30 -75 31 -69 25 -34z" fill="#dbe3e2" stroke="#65737a" stroke-width="1"/>
+ <path d="M27 -71L30 -82 31 -69z" fill="#f3f1df"/>
+ <path d="M19 -36L29 -34" stroke="#d7b66b" stroke-width="3"/>
+ <path d="M23 -34L21 -25" stroke="#51351f" stroke-width="3"/>
+ <circle cx="21" cy="-24" r="2.5" fill="#d7b66b"/>
+</g>
+<g id="blue-infantry"><use href="#soldier"/></g></defs>
 <rect width="1440" height="700" fill="url(#grass)"/><rect width="1440" height="700" fill="url(#grassDots)"/>
 <!-- fields, paths, rocky hills -->
 <path d="M0 310Q190 270 370 350T690 320" fill="none" stroke="#b7a16b" stroke-width="44" opacity=".55"/><path d="M0 310Q190 270 370 350T690 320" fill="none" stroke="#e0c98e" stroke-width="4" stroke-dasharray="12 10" opacity=".8"/>
