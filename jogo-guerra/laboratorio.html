@@ -31,6 +31,19 @@
   35%{opacity:1;transform:translate(-15%,-20%) rotate(-25deg) scale(1.15)}
   100%{opacity:0;transform:translate(25%,-45%) rotate(8deg) scale(1.35)}
 }
+
+/* Ciclo de passos: pernas em camadas independentes recortadas da mesma arte */
+.knight{clip-path:inset(0 0 28% 0);z-index:2}
+.leg-layer{position:absolute;left:50%;bottom:4px;width:min(82%,420px);height:96%;object-fit:contain;object-position:center bottom;z-index:1;pointer-events:none;filter:drop-shadow(0 10px 12px #0009);transform:translateX(-50%);}
+.leg-layer.left{clip-path:polygon(22% 66%,51% 66%,51% 100%,22% 100%);transform-origin:50% 70%}
+.leg-layer.right{clip-path:polygon(45% 66%,76% 66%,76% 100%,45% 100%);transform-origin:50% 70%}
+.stage.walking .leg-layer.left{animation:legStepLeft .48s ease-in-out infinite alternate}
+.stage.walking .leg-layer.right{animation:legStepRight .48s ease-in-out infinite alternate}
+.stage.walking .knight{animation:upperWalk .48s ease-in-out infinite alternate!important}
+@keyframes legStepLeft{0%{transform:translateX(-50%) rotate(-17deg) translateY(2px)}100%{transform:translateX(-50%) rotate(18deg) translateY(-5px)}}
+@keyframes legStepRight{0%{transform:translateX(-50%) rotate(18deg) translateY(-5px)}100%{transform:translateX(-50%) rotate(-17deg) translateY(2px)}}
+@keyframes upperWalk{0%{translate:0 0}100%{translate:0 -3px}}
+.stage:not(.walking) .leg-layer{display:none}
 </style></head><body><div class="wrap">
 <header class="bar"><div class="brand">⚒ OFICINA DE UNIDADES<small>GUERRA DAS FRONTEIRAS · ESTÚDIO DE CRIAÇÃO</small></div><a class="link" href="index.html">← Voltar ao jogo</a></header>
 <section class="intro"><div class="eyebrow">Unidade 01 · Infantaria de Arvendia</div><h1>Soldado de Espada de Arvendia</h1><p>Infantaria pesada de Arvendia. Este é o modelo visual oficial da unidade: armadura de aço, capa azul, detalhes dourados, espada longa e escudo com o leão coroado. A arte original é usada diretamente como sprite, sem redesenho vetorial.</p></section>
@@ -51,14 +64,16 @@
 <script>
 const knight=document.getElementById('knight');
 const stage=document.getElementById('stage');
+const leftLeg=knight.cloneNode();leftLeg.removeAttribute('id');leftLeg.className='leg-layer left';stage.appendChild(leftLeg);
+const rightLeg=knight.cloneNode();rightLeg.removeAttribute('id');rightLeg.className='leg-layer right';stage.appendChild(rightLeg);
 const buttons=[...document.querySelectorAll('[data-pose]')];
 let attackTimer;
 function pose(name){
  clearTimeout(attackTimer);
  knight.classList.remove('walk','attack');
- stage.classList.remove('attacking');
+ stage.classList.remove('attacking','walking');
  void knight.offsetWidth;
- if(name==='walk') knight.classList.add('walk');
+ if(name==='walk'){knight.classList.add('walk');stage.classList.add('walking');}
  if(name==='attack'){
    knight.classList.add('attack');
    stage.classList.add('attacking');
