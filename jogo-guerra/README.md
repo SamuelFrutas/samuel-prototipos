@@ -1,29 +1,30 @@
-# FRONTEIRAS — Comando Estratégico
+# FRONTEIRAS — Simulador Estratégico Multiteatro
 
-Protótipo jogável de estratégia por turnos, ambientado em um conflito inteiramente fictício.
+Protótipo de estratégia por turnos em cenário inteiramente fictício. O foco é acompanhar visualmente a movimentação das forças e a evolução dos acontecimentos nos teatros terrestre, aéreo e naval.
 
-## Abrir o jogo
-Depois de publicar a branch na raiz do GitHub Pages, abra `/jogo-guerra/`. O protótipo também pode ser executado localmente abrindo `index.html` em um navegador moderno.
+## Abrir
+Abra `index.html` em um navegador moderno ou publique a pasta `jogo-guerra` pelo GitHub Pages.
 
-## Sistemas implementados
-- Mapa em grade com planícies, florestas, colinas, água e cidades.
-- Névoa de guerra e exploração por unidades de reconhecimento.
-- Unidades com funções e atributos distintos.
-- Ordens de movimento, confronto abstrato, ocupação de objetivos, proteção e exploração.
-- Créditos, recrutamento, moral, integridade, experiência e abastecimento territorial.
-- Resposta automatizada da coalizão rival.
-- Vitória por influência ou controle simultâneo de objetivos.
+## Sistemas do protótipo
+- Mapa com terreno, água, cidades, áreas reconhecidas e objetivos.
+- Unidades terrestres: infantaria, blindados, reconhecimento e apoio.
+- Unidades aéreas e navais representadas no mapa.
+- Ordens de movimento, confronto terrestre, ataque aéreo e combate naval abstrato.
+- Postura defensiva com bônus de proteção.
+- Painel de observação do teatro para destacar movimentações e confrontos.
+- Créditos, recrutamento, moral, integridade, experiência e abastecimento.
+- Resposta automatizada da coalizão rival e condições de vitória.
 
-## Filosofia de design
-O jogo combina quatro camadas: estratégia (objetivos de campanha), operações (controle de regiões e abastecimento), tática abstrata (ordens por unidade) e sustentação (economia, moral e recuperação). Informação incompleta força reconhecimento e adaptação. O combate é resolvido por atributos de jogo, terreno e fatores aleatórios; não representa instruções militares reais.
+## Filosofia
+O jogo apresenta operações em três domínios e enfatiza leitura visual do mapa, defesa, reconhecimento, controle territorial e sustentação. Os resultados dos confrontos são resolvidos por atributos abstratos de jogo, terreno e aleatoriedade. Não reproduz procedimentos militares reais nem fornece instruções operacionais.
 
 ## Próximas evoluções
-1. Tutorial interativo e dificuldade configurável.
-2. Campanhas com mapas e objetivos variados.
-3. Diplomacia, negociação e eventos narrativos.
-4. Save/load local e histórico de campanha.
-5. Multiplayer assíncrono e editor de cenários.
-6. Melhorias de acessibilidade e testes em telas pequenas.
+1. Animações contínuas de deslocamento de unidades e trajetórias visuais de aeronaves e navios.
+2. Interceptação e defesa aérea/naval como sistemas próprios.
+3. Campanha com mapas maiores, objetivos dinâmicos e eventos.
+4. Diplomacia, alianças, negociação e cessar-fogo.
+5. Save/load, cenários e dificuldade configurável.
+6. Testes de interface e acessibilidade em dispositivos móveis.
 
 ## Execução
-Sem dependências, servidor ou chaves externas: HTML, CSS e JavaScript puros.
+HTML, CSS e JavaScript puros. Sem dependências ou chaves externas.
