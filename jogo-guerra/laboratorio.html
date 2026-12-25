@@ -8,6 +8,29 @@
 .knight.walk .horse path:nth-of-type(4),.knight.walk .horse path:nth-of-type(5){transform:translateY(-5px)}
 .knight.attack .sword{filter:drop-shadow(0 0 8px #ffe49a)}
 @keyframes horseTrot{to{transform:translateY(-4px) rotate(-.8deg)}}.knight .sword{transform-origin:355px 238px;transition:transform .35s}.knight .arm{transform-origin:310px 215px;transition:transform .35s}.knight .body{transform-origin:245px 260px}.knight.walk{animation:infantryWalk .48s ease-in-out infinite}.knight.walk .cape{animation:cape .55s ease-in-out infinite alternate}.knight.attack .arm{transform:rotate(-42deg)}.knight.attack .sword{transform:rotate(-62deg) translate(-8px,-5px)}.knight.attack{animation:infantryStrike .52s ease-in-out 1}@keyframes bob{to{translate:0 -8px}}@keyframes infantryWalk{0%,100%{transform:translateX(-50%) translateY(0) rotate(0)}25%{transform:translateX(calc(-50% - 5px)) translateY(-7px) rotate(-1deg)}50%{transform:translateX(-50%) translateY(0) rotate(0)}75%{transform:translateX(calc(-50% + 5px)) translateY(-7px) rotate(1deg)}}@keyframes infantryStrike{0%{transform:translateX(-50%) translateY(0) rotate(0)}35%{transform:translateX(calc(-50% + 22px)) translateY(-5px) rotate(-5deg)}65%{transform:translateX(calc(-50% + 8px)) translateY(0) rotate(3deg)}100%{transform:translateX(-50%) translateY(0) rotate(0)}}@keyframes cape{to{transform:skewY(-5deg) scaleX(.94)}}@keyframes lunge{to{translate:18px 0}}.controls{display:flex;gap:8px;flex-wrap:wrap;padding:12px;background:#17120e;border-top:1px solid #6f5230}.btn{border:1px solid #9b7541;background:linear-gradient(#493722,#21180f);color:#f4e3bf;padding:10px 15px;border-radius:5px;font:13px Georgia;cursor:pointer}.btn.active,.btn:hover{background:linear-gradient(#79603b,#342515);border-color:#e7c77e}.side{display:flex;flex-direction:column;gap:14px}.stats{padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:#120f0b;border:1px solid #51402a;padding:12px;border-radius:5px}.stat span{display:block;color:#b8a887;font:11px Arial;text-transform:uppercase;letter-spacing:1px}.stat b{display:block;font-size:22px;color:#f0d28d;margin-top:5px}.details{padding:15px 16px;color:#c9b996;line-height:1.55}.details h3{margin:0 0 8px;color:#f0d28d;font-size:17px}.details ul{padding-left:18px;margin:8px 0}.code{background:#0d0d0c;color:#d8c69e;font:12px/1.6 ui-monospace,monospace;padding:14px;overflow:auto;white-space:pre-wrap;border-top:1px solid #60492e}.footer{color:#887b63;font:11px Arial;padding:15px 2px;text-align:center}@media(max-width:800px){.wrap{padding:10px}.grid{grid-template-columns:1fr}.stage{height:420px}.knight{width:min(100%,620px)}.side{display:grid;grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}}@media(max-width:520px){.bar{align-items:flex-start}.link{font-size:12px;padding:8px}.stage{height:360px}.side{display:flex}.controls{display:grid;grid-template-columns:repeat(3,1fr)}.btn{padding:9px 5px;font-size:12px}.panelhead{padding:11px}.intro{padding:15px 0}.knight{height:90%;width:112%}}
+/* Movimento perceptível do soldado usando a arte original */
+.knight{transform-origin:50% 90%;will-change:transform;backface-visibility:hidden}
+.knight.walk{animation:infantryWalk .42s ease-in-out infinite alternate!important}
+@keyframes infantryWalk{
+  0%{transform:translate(-50%,0) rotate(-2deg) scaleY(.985)}
+  45%{transform:translate(calc(-50% + 5px),-13px) rotate(1.5deg) scaleY(1.015)}
+  100%{transform:translate(calc(-50% - 4px),-2px) rotate(-1deg) scaleY(.99)}
+}
+.knight.attack{animation:infantryStrike .68s cubic-bezier(.2,.8,.25,1) 1!important}
+@keyframes infantryStrike{
+  0%{transform:translate(-50%,0) rotate(0) scale(1)}
+  18%{transform:translate(calc(-50% - 15px),-5px) rotate(-6deg) scale(1.025)}
+  48%{transform:translate(calc(-50% + 26px),-10px) rotate(9deg) scale(1.045)}
+  70%{transform:translate(calc(-50% + 9px),0) rotate(-3deg) scale(1.01)}
+  100%{transform:translate(-50%,0) rotate(0) scale(1)}
+}
+.stage .slash-effect{position:absolute;z-index:4;left:52%;top:34%;width:190px;height:145px;transform:translate(-15%,-20%) rotate(-25deg);border:0;border-top:8px solid #e7f7ff;border-radius:50%;filter:drop-shadow(0 0 8px #65bfff) drop-shadow(0 0 18px #2a8dff);opacity:0;pointer-events:none}
+.stage.attacking .slash-effect{animation:swordSlash .4s ease-out 1}
+@keyframes swordSlash{
+  0%{opacity:0;transform:translate(-65%,-5%) rotate(-55deg) scale(.3)}
+  35%{opacity:1;transform:translate(-15%,-20%) rotate(-25deg) scale(1.15)}
+  100%{opacity:0;transform:translate(25%,-45%) rotate(8deg) scale(1.35)}
+}
 </style></head><body><div class="wrap">
 <header class="bar"><div class="brand">⚒ OFICINA DE UNIDADES<small>GUERRA DAS FRONTEIRAS · ESTÚDIO DE CRIAÇÃO</small></div><a class="link" href="index.html">← Voltar ao jogo</a></header>
 <section class="intro"><div class="eyebrow">Unidade 01 · Infantaria de Arvendia</div><h1>Soldado de Espada de Arvendia</h1><p>Infantaria pesada de Arvendia. Este é o modelo visual oficial da unidade: armadura de aço, capa azul, detalhes dourados, espada longa e escudo com o leão coroado. A arte original é usada diretamente como sprite, sem redesenho vetorial.</p></section>
@@ -26,5 +49,27 @@
 &lt;/g&gt;</pre></section></aside></div>
 <div class="footer">OFICINA DE UNIDADES · PROTÓTIPO DA CAVALARIA DE ARVENDIA · ARVENDIA</div></div>
 <script>
-const knight=document.getElementById('knight');const stage=document.getElementById('stage');const buttons=[...document.querySelectorAll('[data-pose]')];let attackTimer;function pose(name){knight.classList.remove('walk','attack');stage.classList.remove('attacking');clearTimeout(attackTimer);void knight.getBoundingClientRect();if(name==='walk')knight.classList.add('walk');if(name==='attack'){knight.classList.add('attack');stage.classList.add('attacking');attackTimer=setTimeout(()=>{knight.classList.remove('attack');stage.classList.remove('attacking');buttons.forEach(b=>b.classList.toggle('active',b.dataset.pose==='idle'));},560);}buttons.forEach(b=>b.classList.toggle('active',b.dataset.pose===name));}buttons.forEach(b=>b.addEventListener('click',()=>pose(b.dataset.pose)));document.getElementById('reset').addEventListener('click',()=>pose('idle'));
+const knight=document.getElementById('knight');
+const stage=document.getElementById('stage');
+const buttons=[...document.querySelectorAll('[data-pose]')];
+let attackTimer;
+function pose(name){
+ clearTimeout(attackTimer);
+ knight.classList.remove('walk','attack');
+ stage.classList.remove('attacking');
+ void knight.offsetWidth;
+ if(name==='walk') knight.classList.add('walk');
+ if(name==='attack'){
+   knight.classList.add('attack');
+   stage.classList.add('attacking');
+   attackTimer=setTimeout(()=>{
+     knight.classList.remove('attack');
+     stage.classList.remove('attacking');
+     buttons.forEach(b=>b.classList.toggle('active',b.dataset.pose==='idle'));
+   },700);
+ }
+ buttons.forEach(b=>b.classList.toggle('active',b.dataset.pose===name));
+}
+buttons.forEach(b=>b.addEventListener('click',()=>pose(b.dataset.pose)));
+document.getElementById('reset').addEventListener('click',()=>pose('idle'));
 </script></body></html>
