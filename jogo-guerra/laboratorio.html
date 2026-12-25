@@ -44,6 +44,40 @@
 @keyframes legStepRight{0%{transform:translateX(-50%) rotate(18deg) translateY(-5px)}100%{transform:translateX(-50%) rotate(-17deg) translateY(2px)}}
 @keyframes upperWalk{0%{translate:0 0}100%{translate:0 -3px}}
 .stage:not(.walking) .leg-layer{display:none}
+
+/* Rig 2D da caminhada: recortes independentes das duas pernas */
+.leg-layer{
+ position:absolute!important;left:50%!important;bottom:4px!important;
+ width:min(82%,420px)!important;height:96%!important;
+ object-fit:contain!important;object-position:center bottom!important;
+ z-index:2!important;pointer-events:none;display:block;
+ transform-origin:50% 72%!important;
+ filter:drop-shadow(0 3px 2px #0005);
+}
+.leg-layer.left{
+ clip-path:polygon(22% 66%,49% 66%,49% 99%,22% 99%)!important;
+}
+.leg-layer.right{
+ clip-path:polygon(47% 66%,76% 66%,76% 99%,47% 99%)!important;
+}
+.knight{clip-path:inset(0 0 27% 0)!important;z-index:3!important}
+.stage.walking .leg-layer.left{animation:realStepLeft .62s ease-in-out infinite!important}
+.stage.walking .leg-layer.right{animation:realStepRight .62s ease-in-out infinite!important}
+.stage.walking .knight{animation:bodyWalk .62s ease-in-out infinite!important}
+@keyframes realStepLeft{
+ 0%,100%{transform:translateX(-50%) rotate(-22deg) translateY(2px)!important}
+ 50%{transform:translateX(-50%) rotate(24deg) translateY(-7px)!important}
+}
+@keyframes realStepRight{
+ 0%,100%{transform:translateX(-50%) rotate(24deg) translateY(-7px)!important}
+ 50%{transform:translateX(-50%) rotate(-22deg) translateY(2px)!important}
+}
+@keyframes bodyWalk{
+ 0%,100%{transform:translateX(-50%) translateY(0) rotate(-.5deg)!important}
+ 50%{transform:translateX(-50%) translateY(-4px) rotate(.5deg)!important}
+}
+.stage.walking .ground{animation:groundPulse .62s ease-in-out infinite alternate}
+@keyframes groundPulse{to{transform:translateX(-50%) scaleX(.94);opacity:.65}}
 </style></head><body><div class="wrap">
 <header class="bar"><div class="brand">⚒ OFICINA DE UNIDADES<small>GUERRA DAS FRONTEIRAS · ESTÚDIO DE CRIAÇÃO</small></div><a class="link" href="index.html">← Voltar ao jogo</a></header>
 <section class="intro"><div class="eyebrow">Unidade 01 · Infantaria de Arvendia</div><h1>Soldado de Espada de Arvendia</h1><p>Infantaria pesada de Arvendia. Este é o modelo visual oficial da unidade: armadura de aço, capa azul, detalhes dourados, espada longa e escudo com o leão coroado. A arte original é usada diretamente como sprite, sem redesenho vetorial.</p></section>
