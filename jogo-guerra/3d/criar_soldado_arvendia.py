@@ -181,7 +181,15 @@ for f,armang,bodyang in [(1,0,0),(6,-1.05,-.12),(11,.85,.18),(16,.18,.04),(20,0,
     pb=arm.pose.bones['forearm.R']; pb.rotation_euler[1]=-.5*armang; pb.keyframe_insert(data_path='rotation_euler',frame=f,group='forearm.R')
     pb=arm.pose.bones['chest']; pb.rotation_euler[1]=bodyang; pb.keyframe_insert(data_path='rotation_euler',frame=f,group='chest')
 
-# Preserve every clip as its own NLA strip for glTF export.\nfor action in actions_to_export:\n    track=arm.animation_data.nla_tracks.new()\n    track.name=action.name\n    track.strips.new(action.name, 1, action)\narm.animation_data.action=None\n\n# Return to idle and set useful export settings.\nbpy.context.scene.frame_set(1)
+# Preserve every clip as its own NLA strip for glTF export.
+for action in actions_to_export:
+    track=arm.animation_data.nla_tracks.new()
+    track.name=action.name
+    track.strips.new(action.name, 1, action)
+arm.animation_data.action=None
+
+# Return to idle and set useful export settings.
+bpy.context.scene.frame_set(1)
 for obj in bpy.context.scene.objects:
     obj.select_set(False)
 arm.select_set(True)
