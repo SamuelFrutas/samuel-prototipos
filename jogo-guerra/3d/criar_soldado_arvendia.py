@@ -153,11 +153,13 @@ def key_pose(action_name, frames):
 
 # Create named actions one by one, then reset pose between clips.
 arm.animation_data_create()
+actions_to_export=[]
 def new_action(name, end):
     bpy.context.scene.frame_set(1)
     for pb in arm.pose.bones: pb.rotation_euler=(0,0,0)
     bpy.ops.object.mode_set(mode='OBJECT')
     arm.animation_data.action=bpy.data.actions.new(name)
+    actions_to_export.append(arm.animation_data.action)
     bpy.context.scene.frame_end=end
 
 new_action('Idle',48)
@@ -179,8 +181,7 @@ for f,armang,bodyang in [(1,0,0),(6,-1.05,-.12),(11,.85,.18),(16,.18,.04),(20,0,
     pb=arm.pose.bones['forearm.R']; pb.rotation_euler[1]=-.5*armang; pb.keyframe_insert(data_path='rotation_euler',frame=f,group='forearm.R')
     pb=arm.pose.bones['chest']; pb.rotation_euler[1]=bodyang; pb.keyframe_insert(data_path='rotation_euler',frame=f,group='chest')
 
-# Return to idle and set useful export settings.
-bpy.context.scene.frame_set(1)
+# Preserve every clip as its own NLA strip for glTF export.\nfor action in actions_to_export:\n    track=arm.animation_data.nla_tracks.new()\n    track.name=action.name\n    track.strips.new(action.name, 1, action)\narm.animation_data.action=None\n\n# Return to idle and set useful export settings.\nbpy.context.scene.frame_set(1)
 for obj in bpy.context.scene.objects:
     obj.select_set(False)
 arm.select_set(True)
@@ -189,5 +190,5 @@ bpy.ops.object.mode_set(mode='OBJECT')
 bpy.context.scene.render.fps=24
 bpy.context.scene.unit_settings.system='METRIC'
 out=Path(__file__).resolve().parent/'soldado_arvendia.glb'
-bpy.ops.export_scene.gltf(filepath=str(out),export_format='GLB',use_selection=False,export_animations=True,export_skins=True,export_apply=True)
+bpy.ops.export_scene.gltf(filepath=str(out),export_format='GLB',use_selection=False,export_animations=True,export_skins=True,export_apply=True,export_nla_strips=True)
 print('Exportado:',out)
