@@ -1,49 +1,126 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arvendia — protótipos sem imagens</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arvendia — 10 estudos de personagem</title>
 <style>
-:root{color-scheme:dark;--gold:#d9b56e;--line:#765a35}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#3b3021,#100f0d 70%);color:#f4e8ce;font:15px Georgia,serif}.wrap{max-width:1250px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}.top a,.back{color:#f3d79b}.intro{padding:20px 0}.eyebrow{font:11px Arial;letter-spacing:3px;color:var(--gold)}h1{font-size:clamp(26px,4vw,42px);margin:8px 0}p{color:#c7b99d;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#2a2118,#17120e);border:1px solid var(--line);border-radius:9px;overflow:hidden}.head{padding:14px;border-bottom:1px solid #5f482c}.head small{color:var(--gold);font:10px Arial;letter-spacing:2px}.head h2{margin:6px 0;font-size:20px}.stage{height:430px;position:relative;background:radial-gradient(ellipse at 50% 78%,#716345,#252a23 70%,#101612);display:grid;place-items:center;overflow:hidden}.stage:after{content:"";position:absolute;bottom:35px;width:55%;height:20px;background:#0008;filter:blur(10px);border-radius:50%}.stage canvas,.stage svg{width:100%;height:100%;position:relative;z-index:1}.controls{display:flex;gap:8px;padding:12px;flex-wrap:wrap}.btn{background:#3b2c1b;color:#f5e4c1;border:1px solid #967344;border-radius:5px;padding:9px 12px;cursor:pointer;font:13px Georgia}.btn.active,.btn:hover{background:#70552f}.desc{padding:0 14px 15px;color:#c8b99b;font:13px/1.45 Arial}.note{margin:18px 0;padding:14px;border:1px solid #59452b;border-radius:7px;color:#c7b99d;line-height:1.5}@media(max-width:900px){.grid{grid-template-columns:1fr}.stage{height:390px}.wrap{padding:12px}}
-</style></head><body><main class="wrap"><header class="top"><strong>OFICINA DE UNIDADES · ARVENDIA</strong><a href="laboratorio.html">Voltar à oficina</a></header><section class="intro"><div class="eyebrow">TRÊS TECNOLOGIAS · ZERO ARQUIVOS DE IMAGEM</div><h1>Soldado de espada de Arvendia</h1><p>O personagem é construído por código em cada versão. Armadura prateada, capa azul, detalhes dourados, espada longa e escudo com o brasão do leão. Soldado a pé, sem cavalo. Use os controles para testar a caminhada.</p></section>
-<section class="grid">
-<article class="card"><header class="head"><small>VERSÃO 01 · CANVAS 2D</small><h2>Desenho procedural</h2></header><div class="stage"><canvas id="canvas" width="520" height="430"></canvas></div><div class="controls"><button class="btn active" data-target="canvas" data-mode="idle">Parado</button><button class="btn" data-target="canvas" data-mode="walk">Caminhar</button><button class="btn" data-target="canvas" data-mode="attack">Atacar</button></div><p class="desc">Desenhado em tempo real com formas e gradientes. Braços e pernas são articulados por ângulos calculados.</p></article>
-<article class="card"><header class="head"><small>VERSÃO 02 · SVG</small><h2>Armadura vetorial articulada</h2></header><div class="stage"><svg id="svgKnight" viewBox="0 0 520 430" role="img" aria-label="Soldado medieval vetorial"><defs><linearGradient id="steel" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#aab8c4"/><stop offset="1" stop-color="#53616d"/></linearGradient><linearGradient id="blue" x2="1" y2="1"><stop stop-color="#4e91d1"/><stop offset="1" stop-color="#102f5a"/></linearGradient></defs><ellipse cx="260" cy="370" rx="100" ry="17" fill="#080b09" opacity=".55"/><g id="svgCape"><path d="M225 145 Q165 180 180 340 L260 355 292 175Z" fill="url(#blue)" stroke="#d7b66e" stroke-width="5"/><path d="M196 195 Q225 220 248 202" fill="none" stroke="#8db9e4" stroke-width="5"/></g><g id="svgLegL"><path d="M226 260 L215 320 L195 350 L230 359 L250 330 L254 270Z" fill="url(#steel)" stroke="#34414d" stroke-width="4"/><path d="M194 345 L235 347 L240 367 L184 367Z" fill="#26313b" stroke="#d8b66c" stroke-width="3"/></g><g id="svgLegR"><path d="M260 260 L275 320 L286 350 L320 352 L304 315 L296 260Z" fill="url(#steel)" stroke="#34414d" stroke-width="4"/><path d="M280 346 L321 343 L333 365 L280 368Z" fill="#26313b" stroke="#d8b66c" stroke-width="3"/></g><g id="svgBody"><path d="M215 145 L285 145 L310 250 L260 280 L205 250Z" fill="url(#steel)" stroke="#34414d" stroke-width="5"/><path d="M218 160 L282 160 L291 225 L260 242 L210 225Z" fill="#9eacb8" stroke="#e6d3a4" stroke-width="3"/><path d="M235 178 L260 166 L282 178 L260 205Z" fill="#1c4778" stroke="#e3c274" stroke-width="3"/><path d="M260 205 L260 242" stroke="#e7d7b2" stroke-width="3"/></g><g id="svgArmL"><path d="M214 158 L190 190 L202 235" fill="none" stroke="url(#steel)" stroke-width="23" stroke-linecap="round"/><path d="M202 228 L190 247" stroke="#b8c4ce" stroke-width="17" stroke-linecap="round"/></g><g id="svgShield"><path d="M174 202 L215 214 L211 278 Q193 302 168 280 L158 224Z" fill="url(#blue)" stroke="#e0bd70" stroke-width="5"/><path d="M184 226 L193 240 L209 242 L197 254 L200 270 L184 261 L169 270 L173 254 L160 243 L177 240Z" fill="#e5c36e" stroke="#563f20" stroke-width="2"/></g><g id="svgArmR"><path d="M290 160 L319 185 L329 218" fill="none" stroke="url(#steel)" stroke-width="22" stroke-linecap="round"/><path d="M329 218 L339 235" stroke="#b8c4ce" stroke-width="16" stroke-linecap="round"/></g><g id="svgSword" transform="translate(338 235) rotate(-12)"><path d="M0 0 L8 -142 L15 -151 L20 -142 L15 0Z" fill="#dce7ee" stroke="#586775" stroke-width="2"/><path d="M-17 0 L34 0 L29 8 L-12 8Z" fill="#cda85c"/><path d="M7 7 L13 42 L20 42 L17 7Z" fill="#61472b"/><circle cx="16" cy="45" r="5" fill="#d7b66e"/></g><g id="svgHead"><path d="M222 75 Q260 48 294 77 L287 131 Q260 155 229 131Z" fill="url(#steel)" stroke="#384652" stroke-width="5"/><path d="M220 91 Q260 56 297 91 L290 105 L228 105Z" fill="#dbe4ea" stroke="#8d9ba6" stroke-width="3"/><path d="M232 112 L288 112 L282 126 L238 126Z" fill="#263744"/><path d="M257 64 L260 45 L270 64" fill="#d5b36a" stroke="#6b4d22" stroke-width="3"/><path d="M259 112 L270 112" stroke="#e1c174" stroke-width="3"/></g></svg></div><div class="controls"><button class="btn active" data-target="svgKnight" data-mode="idle">Parado</button><button class="btn" data-target="svgKnight" data-mode="walk">Caminhar</button><button class="btn" data-target="svgKnight" data-mode="attack">Atacar</button></div><p class="desc">Peças vetoriais separadas em grupos SVG. Cada membro gira em torno de juntas próprias, sem recortes de imagens.</p></article>
-<article class="card"><header class="head"><small>VERSÃO 03 · THREE.JS 3D</small><h2>Modelo geométrico 3D</h2></header><div class="stage" id="threeStage"><div style="z-index:2;color:#d9b56e;font:12px Arial">Carregando motor 3D…</div></div><div class="controls"><button class="btn active" data-target="three" data-mode="idle">Parado</button><button class="btn" data-target="three" data-mode="walk">Caminhar</button><button class="btn" data-target="three" data-mode="attack">Atacar</button></div><p class="desc">Personagem montado com malhas 3D, materiais metálicos e grupos articulados. Não utiliza modelos ou texturas de imagem.</p></article>
-</section><div class="note"><strong>Observação:</strong> estas são três construções técnicas iniciais para escolher a direção visual. A versão 3D carrega a biblioteca Three.js pela internet. Nenhum dos personagens usa PNG, JPG ou spritesheet.</div><a class="back" href="index.html">← Voltar ao jogo principal</a></main>
+:root{color-scheme:dark;--gold:#d7b56d;--edge:#6e5635;--ink:#e9dfca}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#3b3326,#11120f 68%);color:var(--ink);font:15px Georgia,serif}
+main{max-width:1440px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--edge);padding:0 0 15px}.top a{color:#f0d69d}.eyebrow{font:11px Arial;letter-spacing:3px;color:var(--gold);margin-top:22px}h1{font-size:clamp(27px,4vw,44px);margin:8px 0}p{color:#c8bda7;line-height:1.5}.intro{max-width:850px;margin-bottom:22px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(145deg,#2a251d,#151612);border:1px solid var(--edge);border-radius:10px;overflow:hidden;min-width:0}.head{padding:14px 16px;border-bottom:1px solid #53432e;display:flex;justify-content:space-between;gap:10px;align-items:center}.head small{font:10px Arial;letter-spacing:2px;color:var(--gold)}h2{font-size:20px;margin:5px 0 0}.tag{font:10px Arial;color:#b9aa8b;border:1px solid #685536;border-radius:20px;padding:5px 8px;white-space:nowrap}.stage{height:310px;background:radial-gradient(ellipse at 50% 78%,#77705b,#30362f 67%,#171d19);position:relative}.stage canvas{width:100%;height:100%;display:block}.controls{padding:11px 14px;display:flex;gap:7px;flex-wrap:wrap}.btn{background:#3a3022;color:#f3e4c5;border:1px solid #8a7047;border-radius:5px;padding:8px 12px;font:12px Georgia;cursor:pointer}.btn.active,.btn:hover{background:#75582e}.desc{padding:0 14px 14px;margin:0;font:12px/1.45 Arial;color:#bdb29d}.foot{margin-top:20px;padding:15px;border:1px solid #59472f;border-radius:8px;color:#c7b99e;line-height:1.5}.back{display:inline-block;margin-top:18px;color:#f0d69d}
+@media(max-width:760px){main{padding:12px}.grid{grid-template-columns:1fr}.stage{height:300px}.head{padding:12px}.top{font-size:12px}}
+</style></head><body><main>
+<header class="top"><strong>OFICINA DE UNIDADES · ARVENDIA</strong><a href="laboratorio.html">Voltar à oficina</a></header>
+<section class="intro"><div class="eyebrow">10 CONCEITOS · ANIMAÇÃO PROCEDURAL · SEM IMAGENS</div><h1>Dez caminhos para o soldado de Arvendia</h1>
+<p>Dez interpretações construídas inteiramente por código: nenhuma imagem, textura ou spritesheet. Todas usam o mesmo estudo de movimento com ciclo de caminhada, alternância de apoio dos pés, balanço corporal e antecipação do golpe. Teste cada conceito nos controles.</p></section>
+<section class="grid" id="gallery"></section>
+<div class="foot"><b>Critério técnico:</b> as versões são estudos visuais independentes, não dez arquivos de arte prontos para produção. A etapa seguinte será refinar o conceito escolhido com rig hierárquico, transições suaves entre estados, contato dos pés e animação de ataque em fases. O jogo principal permanece intacto.</div>
+<a class="back" href="index.html">← Voltar ao jogo principal</a>
+</main>
 <script>
-const state={canvas:'idle',svgKnight:'idle',three:'idle'};
-const cv=document.getElementById('canvas'),ctx=cv.getContext('2d');let t0=performance.now();
-function line(x1,y1,x2,y2,w,c){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
-function joint(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
-function poly(points,fill,stroke='#35424e',w=3){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke()}
-function canvasKnight(time){const mode=state.canvas,walk=mode==='walk'?Math.sin(time*8):0,step=mode==='walk'?Math.sin(time*8):0,attack=mode==='attack'?Math.sin(Math.min(1,(time%1.1)/1.1)*Math.PI):0;ctx.clearRect(0,0,520,430);ctx.fillStyle='#080b09';ctx.beginPath();ctx.ellipse(260,370,100,15,0,0,Math.PI*2);ctx.fill();ctx.save();ctx.translate(260,0);ctx.translate(0,Math.abs(walk)*-5);ctx.rotate(walk*.025);ctx.translate(-260,0);
-poly([[222,145],[170,178],[178,342],[250,355],[294,175],[274,145]],'#17477d','#d6b66d',4);
-line(225,262,220+step*28,329,23,'#9eabb6');line(220+step*28,329,202+step*28,358,20,'#647482');line(266,262,270-step*28,329,23,'#d0d9df');line(270-step*28,329,293-step*28,358,20,'#647482');poly([[190+step*28,350],[229+step*28,350],[239+step*28,369],[181+step*28,369]],'#253340','#d8b66e',3);poly([[274-step*28,350],[310-step*28,350],[327-step*28,369],[274-step*28,369]],'#253340','#d8b66e',3);
-poly([[211,145],[288,145],[309,251],[260,278],[202,251]],'#b8c5ce','#43515d',5);poly([[224,159],[279,159],[291,221],[260,241],[211,221]],'#dce4e9','#64727c',3);poly([[239,178],[260,165],[281,178],[260,207]],'#1d4b7c','#d9b66a',3);line(260,205,260,239,4,'#f0d9a0');
-ctx.save();ctx.translate(207,169);ctx.rotate(-.18-walk*.16);line(0,0,-18,45,22,'#b8c5ce');line(-18,45,-23,76,18,'#8797a3');ctx.restore();
-poly([[164,203],[211,214],[208,279],[183,296],[160,275],[151,222]],'#1b4b82','#e0bd70',5);poly([[184,225],[193,240],[208,242],[197,254],[200,270],[184,261],[169,270],[173,254],[160,243],[177,240]],'#e6c777','#684b24',2);
-ctx.save();ctx.translate(294,165);ctx.rotate(.25-walk*.13-attack*.8);line(0,0,27,42,21,'#c4cfd6');line(27,42,40,72,16,'#8796a2');ctx.translate(40,72);ctx.rotate(-.12-attack*.8);line(0,0,0,-143,7,'#dce7ed');line(-18,0,18,0,6,'#d2ad62');line(0,0,0,35,8,'#65492b');ctx.restore();
-ctx.save();ctx.translate(260,0);ctx.rotate(-attack*.12);ctx.translate(-260,0);poly([[224,75],[260,55],[294,77],[288,130],[260,151],[230,130]],'#c8d2d9','#46545f',5);poly([[220,91],[260,64],[297,91],[290,105],[228,105]],'#e4ebef','#77848d',3);line(232,115,288,115,8,'#243441');line(258,65,260,45,6,'#d6b66c');ctx.restore();ctx.restore();requestAnimationFrame(canvasKnight)}
-requestAnimationFrame(canvasKnight);
-function setSvg(mode){const walk=mode==='walk';const attack=mode==='attack';document.getElementById('svgLegL').style.transformOrigin='238px 260px';document.getElementById('svgLegR').style.transformOrigin='278px 260px';document.getElementById('svgLegL').style.animation=walk?'svgLeg .55s ease-in-out infinite alternate':'none';document.getElementById('svgLegR').style.animation=walk?'svgLeg .55s ease-in-out infinite alternate-reverse':'none';document.getElementById('svgBody').style.transformOrigin='260px 250px';document.getElementById('svgBody').style.animation=walk?'svgBody .55s ease-in-out infinite alternate':'none';document.getElementById('svgCape').style.transformOrigin='250px 150px';document.getElementById('svgCape').style.animation=walk?'svgCape .7s ease-in-out infinite alternate':'none';document.getElementById('svgArmR').style.transformOrigin='294px 165px';document.getElementById('svgArmR').style.animation=attack?'svgAttack .55s ease-in-out':'none';document.getElementById('svgSword').style.transformOrigin='338px 235px';document.getElementById('svgSword').style.animation=attack?'svgSword .55s ease-in-out':'none';}
-const style=document.createElement('style');style.textContent='@keyframes svgLeg{to{transform:rotate(22deg) translateY(-4px)}}@keyframes svgBody{to{transform:translateY(-5px) rotate(1deg)}}@keyframes svgCape{to{transform:skewY(-7deg) scaleX(.94)}}@keyframes svgAttack{50%{transform:rotate(-40deg)}}@keyframes svgSword{50%{transform:rotate(-65deg)}}';document.head.appendChild(style);
-document.querySelectorAll('.btn').forEach(b=>b.addEventListener('click',()=>{const target=b.dataset.target,mode=b.dataset.mode;document.querySelectorAll('[data-target="'+target+'"]').forEach(x=>x.classList.toggle('active',x===b));state[target]=mode;if(target==='svgKnight')setSvg(mode);if(target==='three')window.setThreeMode?.(mode)}));
-</script>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';
-const host=document.getElementById('threeStage');host.innerHTML='';const scene=new THREE.Scene();scene.background=new THREE.Color('#252a23');const camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(4.2,3.2,7);camera.lookAt(0,1.55,0);const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));host.appendChild(renderer.domElement);renderer.domElement.style.width='100%';renderer.domElement.style.height='100%';renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-scene.add(new THREE.HemisphereLight(0xe5efff,0x49351f,2));const key=new THREE.DirectionalLight(0xffe3b0,3);key.position.set(4,7,5);key.castShadow=true;scene.add(key);
-const mat=(color,metalness=.25,roughness=.42)=>new THREE.MeshStandardMaterial({color,metalness,roughness});const steel=mat('#b9c7d1',.78,.25),dark=mat('#283847',.55,.35),gold=mat('#d4ad60',.65,.28),blue=mat('#174a83',.25,.5),leather=mat('#50351f');
-const ground=new THREE.Mesh(new THREE.CircleGeometry(2.4,48),mat('#4d4938'));ground.rotation.x=-Math.PI/2;ground.position.y=-.04;ground.receiveShadow=true;scene.add(ground);
-const root=new THREE.Group();scene.add(root);
-function box(parent,w,h,d,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-function sphere(parent,r,m,x,y,z,sx=1,sy=1,sz=1){const o=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;parent.add(o);return o}
-function limb(parent,upper,lower,material){const g=new THREE.Group();parent.add(g);box(g,.19,upper,.2,material,0,-upper/2,0);const knee=new THREE.Group();knee.position.y=-upper;g.add(knee);sphere(knee,.115,steel,0,0,0);box(knee,.16,lower,.18,material,0,-lower/2,0);box(knee,.3,.13,.34,dark,0,-lower+.02,.03);return {group:g,knee}}
-const hips=new THREE.Group();hips.position.y=1.08;root.add(hips);const left=limb(hips,.48,.48,steel);left.group.position.set(-.17,0,0);const right=limb(hips,.48,.48,steel);right.group.position.set(.17,0,0);
-const torso=new THREE.Group();torso.position.y=1.08;root.add(torso);box(torso,.78,.86,.42,steel,0,.35,0);box(torso,.64,.22,.45,dark,0,.18,.02);box(torso,.62,.12,.46,gold,0,-.12,0);box(torso,.34,.28,.08,blue,0,.42,.235);sphere(torso,.11,gold,0,.42,.29);
-const cape=box(torso,.78,1.15,.08,blue,0,.12,-.3);cape.rotation.x=-.08;box(torso,.84,.08,.12,gold,0,.65,-.29);
-const head=new THREE.Group();head.position.y=.88;torso.add(head);sphere(head,.28,steel,0,.02,0,1,.95,.88);box(head,.46,.13,.48,steel,0,.17,0);box(head,.42,.1,.45,gold,0,.25,0);box(head,.32,.1,.08,dark,0,-.05,.25);box(head,.12,.3,.12,gold,0,.34,0);
-const shield=box(torso,.46,.68,.13,blue,-.58,.02,.18);shield.rotation.z=-.08;box(shield,.25,.35,.035,gold,-.58,.04,.26);sphere(torso,.09,gold,-.58,.05,.3);
-const armL=new THREE.Group();armL.position.set(-.45,.65,0);torso.add(armL);box(armL,.2,.5,.22,steel,0,-.25,0);sphere(armL,.13,steel,0,-.52,.02);
-const armR=new THREE.Group();armR.position.set(.45,.65,0);torso.add(armR);box(armR,.2,.5,.22,steel,0,-.25,0);sphere(armR,.13,steel,0,-.52,.02);const sword=new THREE.Group();sword.position.set(0,-.55,.02);armR.add(sword);box(sword,.07,.95,.045,steel,0,.52,0);box(sword,.42,.07,.09,gold,0,.06,0);box(sword,.08,.25,.08,leather,0,-.1,0);sphere(sword,.07,gold,0,-.24,0);
-const setMode=mode=>{root.userData.mode=mode};window.setThreeMode=setMode;let last=0;function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(host);resize();
-function animate(ms){requestAnimationFrame(animate);const t=ms/1000,mode=root.userData.mode||'idle',walk=mode==='walk'?Math.sin(t*8):0,attack=mode==='attack'?Math.sin((t%1.1)/1.1*Math.PI):0;left.group.rotation.x=walk*.65;right.group.rotation.x=-walk*.65;left.knee.rotation.x=Math.max(0,-walk)*.8;right.knee.rotation.x=Math.max(0,walk)*.8;armL.rotation.x=-walk*.28;armR.rotation.x=walk*.28-attack*.9;sword.rotation.x=-attack*.35;hips.position.y=1.08+Math.abs(walk)*.07;torso.rotation.z=walk*.035-attack*.12;cape.rotation.z=walk*.07;root.rotation.y=Math.sin(t*.35)*.08;renderer.render(scene,camera)}requestAnimationFrame(animate);
+const concepts=[
+{name:"Heráldico clássico",kind:"Pintura vetorial",desc:"Armadura detalhada, brasão real e capa com recorte nobre.",style:0},
+{name:"Low-poly tático",kind:"Polígonos",desc:"Volumes facetados, leitura clara em câmera distante de RTS.",style:1},
+{name:"Miniatura de estratégia",kind:"Isométrico",desc:"Silhueta compacta, proporções legíveis e base de unidade.",style:2},
+{name:"Cavaleiro de aço",kind:"Metal escovado",desc:"Placas sobrepostas, rebites, elmo fechado e espada longa.",style:3},
+{name:"Crônica ilustrada",kind:"Traço gráfico",desc:"Contorno forte, volumes simplificados e contraste de brasão.",style:4},
+{name:"Guarda real",kind:"Ornamental",desc:"Ouro, azul profundo, ombreiras e detalhes cerimoniais.",style:5},
+{name:"Infantaria robusta",kind:"Proporção forte",desc:"Peito largo, pernas estáveis e leitura de combate.",style:6},
+{name:"Batedor medieval",kind:"Leve e ágil",desc:"Armadura leve, capa curta e postura inclinada.",style:7},
+{name:"Sentinela de muralha",kind:"Defensivo",desc:"Escudo maior, postura firme e espada de guarda.",style:8},
+{name:"Protótipo técnico",kind:"Esqueleto visível",desc:"Articulações expostas para avaliar rig, pivôs e amplitude.",style:9}
+];
+const gallery=document.getElementById('gallery');
+gallery.innerHTML=concepts.map((c,i)=>'<article class="card"><header class="head"><div><small>CONCEITO '+String(i+1).padStart(2,'0')+'</small><h2>'+c.name+'</h2></div><span class="tag">'+c.kind+'</span></header><div class="stage"><canvas id="c'+i+'" width="600" height="420"></canvas></div><div class="controls"><button class="btn active" data-i="'+i+'" data-m="idle">Parado</button><button class="btn" data-i="'+i+'" data-m="walk">Caminhar</button><button class="btn" data-i="'+i+'" data-m="attack">Atacar</button></div><p class="desc">'+c.desc+'</p></article>').join('');
+const modes=concepts.map(()=>({mode:'idle',start:0}));
+document.querySelectorAll('.btn').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i; modes[i].mode=b.dataset.m;modes[i].start=performance.now()/1000;document.querySelectorAll('[data-i="'+i+'"]').forEach(x=>x.classList.toggle('active',x===b));}));
+const palettes=[
+{steel:'#c6d0d8',dark:'#485867',blue:'#174a83',gold:'#d8b56a',cape:'#123b70',leather:'#49301d',edge:'#263440'},
+{steel:'#aebbc1',dark:'#58616a',blue:'#24517c',gold:'#c6a25b',cape:'#1b4268',leather:'#493a2b',edge:'#25313a'},
+{steel:'#d4d7d0',dark:'#64716d',blue:'#245c91',gold:'#e1bd72',cape:'#164b7e',leather:'#65452b',edge:'#303a3c'},
+{steel:'#d8e0e4',dark:'#65727c',blue:'#153f78',gold:'#e0b95f',cape:'#103767',leather:'#36261d',edge:'#1d2934'},
+{steel:'#d2c7ad',dark:'#665c4b',blue:'#234d78',gold:'#e3c47a',cape:'#1b3f66',leather:'#60412a',edge:'#352b22'},
+{steel:'#c4d0db',dark:'#42576b',blue:'#123c77',gold:'#f0c76d',cape:'#0e3268',leather:'#50341f',edge:'#263447'},
+{steel:'#9faeb8',dark:'#48515c',blue:'#1d4771',gold:'#c7a15c',cape:'#15395f',leather:'#4b3426',edge:'#222b35'},
+{steel:'#b8c7c9',dark:'#5d7074',blue:'#28608a',gold:'#c9a967',cape:'#1d4c72',leather:'#513d2c',edge:'#2c3d40'},
+{steel:'#c7d0d5',dark:'#3f5260',blue:'#16457c',gold:'#e2bd70',cape:'#123967',leather:'#3e2b20',edge:'#243341'},
+{steel:'#b8c8d3',dark:'#657581',blue:'#2b5a83',gold:'#d9b86f',cape:'#1a456e',leather:'#493b2a',edge:'#283744'}
+];
+function rr(ctx,x,y,w,h,r,fill,stroke,line=3){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=line;ctx.stroke()}}
+function path(ctx,pts,fill,stroke,line=3){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=line;ctx.lineJoin='round';ctx.stroke()}}
+function ellipse(ctx,x,y,rx,ry,fill,stroke){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=3;ctx.stroke()}}
+function segment(ctx,a,b,w,color,edge){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineWidth=w;ctx.lineCap='round';ctx.strokeStyle=edge;ctx.stroke();ctx.lineWidth=w-4;ctx.strokeStyle=color;ctx.stroke()}
+function drawKnight(ctx,style,t,mode){
+ const p=palettes[style], walk=mode==='walk',attack=mode==='attack',phase=t*2*Math.PI*1.55,step=walk?Math.sin(phase):0;
+ const swing=walk?Math.cos(phase):0,atk=attack?Math.sin(Math.min(1,((t%1.05)/1.05))*Math.PI):0;
+ const stance=walk?(Math.sin(phase)>0?1:-1):0, lift=walk?Math.pow(Math.max(0,Math.cos(phase)),1.6)*18:0;
+ const cx=300,base=355,scale=style===2?.78:style===6?1.08:style===7?.92:1;
+ ctx.save();ctx.translate(cx,base);ctx.scale(scale,scale);
+ // ground contact shadow
+ ellipse(ctx,0,4,82,13,'#080b09aa');
+ // cape with wind lag
+ ctx.save();ctx.rotate(walk?-.035*swing:attack?-.08*atk:0);
+ path(ctx,[[-30,-238],[-80,-210],[-74,-38],[-15,-25],[55,-44],[43,-215],[25,-242]],p.cape,p.gold,style===4?5:3);
+ if(style===5||style===0){path(ctx,[[-45,-208],[0,-190],[38,-210],[28,-60],[0,-45],[-42,-62]],'#1d4c7d',p.gold,2);for(let y=-175;y<-65;y+=32)ellipse(ctx,-3,y,3,3,p.gold)}
+ ctx.restore();
+ // legs with planted foot points; upper/lower joints follow articulated arcs
+ const legs=[-1,1];legs.forEach(side=>{const s=side,hipX=s*17,hipY=-112;
+ const stride=walk?step*s:0,footX=walk?stride*26: s*19,footY=-lift*(s===stance?1:0)-3;
+ const kneeX=hipX+stride*14+s*3,kneeY=-62-(walk?Math.abs(stride)*9:0);
+ segment(ctx,[hipX,hipY],[kneeX,kneeY],style===6?25:21,p.steel,p.edge);
+ ellipse(ctx,kneeX,kneeY,11,10,p.dark,p.gold);
+ segment(ctx,[kneeX,kneeY],[footX,footY-15],17,p.steel,p.edge);
+ rr(ctx,footX-18,footY-13,39,15,5,p.dark,p.gold,2);
+ if(style!==9){rr(ctx,hipX-11,-120,22,13,4,p.dark,p.gold,1)}
+ });
+ // torso sway
+ ctx.save();ctx.translate(0,-160);ctx.rotate(walk?step*.035:attack?-.07*atk:0);
+ // back/waist armor
+ path(ctx,[[-34,-75],[-42,-25],[-30,6],[0,16],[32,4],[43,-25],[34,-75],[0,-88]],p.dark,p.edge,4);
+ rr(ctx,-34,-76,68,78,12,p.steel,p.edge,4);
+ path(ctx,[[-28,-70],[0,-82],[28,-70],[24,-20],[0,-7],[-24,-20]],style===9?'#26333d':p.steel,p.gold,2);
+ // breastplate contours
+ path(ctx,[[-22,-62],[0,-70],[22,-62],[17,-28],[0,-17],[-17,-28]],style===9?'#334451':'#dce3e4',p.edge,2);
+ path(ctx,[[-10,-57],[0,-65],[10,-57],[0,-39]],p.blue,p.gold,2);
+ ellipse(ctx,0,-46,4,5,p.gold);
+ // belt
+ rr(ctx,-36,-13,72,12,3,p.leather,p.gold,2);rr(ctx,-5,-14,10,13,2,p.gold,p.edge,1);
+ // shoulder plates
+ [-1,1].forEach(s=>{ellipse(ctx,s*39,-67,17,15,p.steel,p.edge);ellipse(ctx,s*39,-67,7,6,p.dark,p.gold)});
+ // left arm shield
+ ctx.save();ctx.translate(-43,-60);ctx.rotate(walk?-step*.18:0);
+ segment(ctx,[0,0],[-10,31],19,p.steel,p.edge);ellipse(ctx,-10,31,9,9,p.dark,p.gold);
+ ctx.save();ctx.translate(-22,12);ctx.rotate(-.12);path(ctx,[[-17,-25],[17,-20],[15,30],[0,44],[-18,28]],p.blue,p.gold,4);
+ if(style===9){path(ctx,[[-10,-12],[0,-4],[10,-12],[7,13],[0,24],[-7,13]],'transparent','#e5c26e',2)}
+ else {path(ctx,[[-3,-12],[3,-12],[7,-2],[16,0],[8,8],[10,20],[0,14],[-10,20],[-8,8],[-16,0],[-7,-2]],p.gold,p.edge,1)}
+ ctx.restore();ctx.restore();
+ // right arm + sword; attack windup and follow-through
+ ctx.save();ctx.translate(43,-65);ctx.rotate(walk?step*.18:attack?-.85*atk:0);
+ segment(ctx,[0,0],[8,31],19,p.steel,p.edge);ellipse(ctx,8,31,9,9,p.dark,p.gold);
+ ctx.save();ctx.translate(8,37);ctx.rotate(attack?-.85*atk:walk?-.12*swing:-.18);
+ segment(ctx,[0,0],[0,-22],10,p.leather,p.gold);
+ // blade and fuller
+ path(ctx,[[-5,-24],[-4,-145],[0,-160],[5,-145],[5,-24]],p.steel,p.edge,2);
+ segment(ctx,[0,-34],[0,-137],2,'#f4f2e9','#f4f2e9');
+ segment(ctx,[-17,-25],[17,-25],8,p.gold,p.edge);ellipse(ctx,0,-17,5,5,p.gold,p.edge);
+ ctx.restore();ctx.restore();
+ // neck + head + helmet
+ rr(ctx,-9,-101,18,24,5,p.dark,p.edge,2);
+ ellipse(ctx,0,-119,25,29,p.steel,p.edge);
+ path(ctx,[[-27,-132],[-20,-150],[0,-160],[20,-150],[27,-132],[20,-126],[-20,-126]],p.steel,p.edge,3);
+ rr(ctx,-23,-130,46,8,2,p.dark,p.gold,2);
+ rr(ctx,-19,-119,38,5,2,p.dark,p.edge,1);
+ path(ctx,[[-7,-151],[0,-171],[8,-151]],p.gold,p.edge,2);
+ if(style===0||style===5){ellipse(ctx,0,-138,4,4,p.gold);path(ctx,[[-19,-126],[0,-121],[19,-126]],'transparent',p.gold,2)}
+ if(style===9){ellipse(ctx,-17,-120,3,3,'#ef6458');ellipse(ctx,17,-120,3,3,'#ef6458');}
+ ctx.restore();
+ // decorative base for miniatures
+ if(style===2){ellipse(ctx,0,9,57,8,'#9b8352',p.gold);ellipse(ctx,0,8,43,5,'#59634a')}
+ if(style===9){ctx.strokeStyle='#63d6d0';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-65,-165);ctx.lineTo(65,-165);ctx.moveTo(0,-300);ctx.lineTo(0,15);ctx.stroke()}
+ ctx.restore();
+}
+function frame(now){const time=now/1000;concepts.forEach((c,i)=>{const cv=document.getElementById('c'+i),ctx=cv.getContext('2d'),m=modes[i];ctx.clearRect(0,0,600,420);
+ // subtle studio guide
+ ctx.strokeStyle='#d7c9a01c';ctx.lineWidth=1;for(let y=70;y<390;y+=40){ctx.beginPath();ctx.moveTo(35,y);ctx.lineTo(565,y);ctx.stroke()}
+ const elapsed=m.mode==='attack'?time-m.start:time;
+ drawKnight(ctx,c.style,elapsed,m.mode);
+ });requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
 </script></body></html>
