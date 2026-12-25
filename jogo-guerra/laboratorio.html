@@ -1,48 +1,246 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Campo de Batalha 3D</title>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campo de batalha 3D</title>
+<meta name="claude:search" content="Campo de batalha em 3D com soldados, tanque, caça, helicóptero e navio de guerra. Dá para girar a câmera, escolher o que ver e atacar.">
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9aabb4;font-family:system-ui;color:white}canvas{display:block;touch-action:none}#hud{position:fixed;inset:12px 12px auto;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}#title{background:#14251dcc;padding:10px 14px;border:1px solid #ffffff35;border-radius:9px;font-weight:800;letter-spacing:1px}#help{font-size:11px;font-weight:500;color:#d7e0d5;letter-spacing:0}#menu{position:fixed;left:0;right:0;bottom:0;padding:10px 8px calc(10px + env(safe-area-inset-bottom));display:flex;gap:6px;justify-content:center;flex-wrap:wrap;background:linear-gradient(transparent,#101b1ddd);pointer-events:auto}button{border:1px solid #82917b;border-radius:8px;background:#1d3028;color:white;padding:10px 13px;font-weight:700;font-size:13px}button.active{background:#697b4b;border-color:#e1d2a0}#fire{background:#a83221;border-color:#e58a68}
+:root{color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;height:100%;background:#a9bccb}
+canvas{display:block;touch-action:none}
+div{position:fixed;left:0;right:0;bottom:0;text-align:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+button{font:15px system-ui,sans-serif;padding:10px 14px;margin:3px;border:0;border-radius:8px;background:#1d2a30;color:#fff}
+#atacar{background:#a3301f}
 </style>
-</head><body><div id="hud"><div id="title">CAMPO DE BATALHA <span id="help"><br>3D · ARRASTE PARA GIRAR A CÂMERA</span></div></div><div id="menu"><button data-view="all" class="active">Campo inteiro</button><button data-view="soldier">Soldados</button><button data-view="tank">Tanque</button><button data-view="jet">Caça</button><button data-view="heli">Helicóptero</button><button data-view="ship">Navio</button><button id="fire">ATACAR</button></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>
-(()=>{const T=THREE,scene=new T.Scene();scene.background=new T.Color('#9bb0bc');scene.fog=new T.Fog('#9bb0bc',65,190);
-const camera=new T.PerspectiveCamera(43,innerWidth/innerHeight,.1,400);camera.position.set(30,24,37);
-const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;document.body.prepend(renderer.domElement);
-scene.add(new T.HemisphereLight(0xdceaff,0x514532,.9));const sun=new T.DirectionalLight(0xffe0b5,2.4);sun.position.set(-25,40,25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-65;sun.shadow.camera.right=65;sun.shadow.camera.top=65;sun.shadow.camera.bottom=-65;scene.add(sun);
-const mat=(c,r=.8,m=.15)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const green=mat('#626c43'),green2=mat('#414a31'),sand=mat('#817454'),steel=mat('#59646a',.45,.65),black=mat('#202522',.6,.4),glass=mat('#23485b',.18,.65),skin=mat('#b58a6c'),red=mat('#a83a24');
-function mesh(g,m,p,x=0,y=0,z=0){let o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o}
-function box(p,m,x,y,z,a,b,c){return mesh(new T.BoxGeometry(a,b,c),m,p,x,y,z)}
-function cyl(p,m,x,y,z,a,b,h,n=20,rx=0,rz=0){let o=mesh(new T.CylinderGeometry(a,b,h,n),m,p,x,y,z);o.rotation.x=rx;o.rotation.z=rz;return o}
-function ball(p,m,x,y,z,a,b,c){let o=mesh(new T.SphereGeometry(1,20,14),m,p,x,y,z);o.scale.set(a,b,c);return o}
-function link(p,m,a,b,r){let A=new T.Vector3(...a),B=new T.Vector3(...b),d=B.clone().sub(A),o=mesh(new T.CylinderGeometry(r*.8,r,d.length(),12),m,p,...A.clone().add(B).multiplyScalar(.5).toArray());o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return o}
-// Ground, coast, sea, shoreline and terrain
-const land=mesh(new T.PlaneGeometry(145,92),mat('#8a7958',1),scene,0,-.25,12);land.rotation.x=-Math.PI/2;
-const sea=mesh(new T.PlaneGeometry(180,105,70,45),mat('#285c75',.28,.55),scene,0,-.55,-75);sea.rotation.x=-Math.PI/2;
-const shore=mesh(new T.PlaneGeometry(145,18),mat('#c0aa7b',1),scene,0,-.18,-39);shore.rotation.x=-Math.PI/2;
-for(let i=0;i<180;i++){let x=Math.random()*125-62,z=Math.random()*82-27;if(Math.abs(x)<10&&z<13&&z>-15)continue;let rock=mesh(new T.DodecahedronGeometry(.3+Math.random()*1.2,0),mat(i%2?'#6e6958':'#77715e'),scene,x,-.1,z);rock.scale.y=.35+Math.random()*.6}
-for(let i=0;i<35;i++){let x=Math.random()*110-55,z=Math.random()*55-15;let shrub=mesh(new T.IcosahedronGeometry(.55,1),mat('#45543a'),scene,x,.25,z);shrub.scale.set(1.5,.7,1)}
-// Soldier with articulated limbs and rifle
-function soldier(x,z){let g=new T.Group();scene.add(g);g.position.set(x,0,z);let body=new T.Group();g.add(body);ball(body,green2,0,1.35,0,.34,.43,.23);box(body,green,0,1.37,0,.55,.58,.4);box(body,sand,0,1.4,.22,.43,.34,.07);box(body,black,-.25,1.42,-.22,.2,.34,.17);box(body,black,.25,1.42,-.22,.2,.34,.17);cyl(body,skin,0,1.77,0,.12,.13,.18);ball(body,skin,0,1.96,.02,.17,.2,.16);ball(body,green2,0,2.1,0,.2,.12,.2);let legs=[];for(let s of[-1,1]){let l=new T.Group();l.position.set(s*.16,1,0);body.add(l);link(l,green2,[0,0,0],[0,-.52,0],.12);box(l,black,0,-.57,.08,.2,.13,.3);legs.push(l);let a=new T.Group();a.position.set(s*.3,1.6,0);body.add(a);link(a,green,[0,0,0],[s*.04,-.32,.12],.085);legs.push(a)}let rifle=new T.Group();rifle.position.set(.05,1.48,.34);body.add(rifle);box(rifle,black,0,0,.1,.09,.1,.65);box(rifle,steel,0,0,.43,.045,.045,.28);box(rifle,black,0,-.12,.03,.08,.2,.14);return {g,body,legs}}
-const soldiers=[soldier(2,5),soldier(5,7),soldier(8,4),soldier(11,8)];
-// Main battle tank with tracks, wheels and rotating turret
-function tank(){let g=new T.Group();scene.add(g);g.position.set(-7,0,3);box(g,green2,0,.65,0,5,.8,2.7);box(g,green,0,1.12,-.05,3.9,.65,2.35);for(let s of[-1,1]){let track=mesh(new T.BoxGeometry(5.2,.65,.48),black,g,0,.42,s*1.42);for(let i=0;i<7;i++){cyl(g,steel,-2.05+i*.68,.43,s*1.7,.32,.32,.12,20,Math.PI/2);cyl(g,green2,-2.05+i*.68,.43,s*1.78,.19,.19,.05,16,Math.PI/2)}}let turret=new T.Group();g.add(turret);box(turret,green2,0,1.55,0,2.25,.75,1.8);box(turret,green,0,1.85,-.1,1.55,.25,1.4);cyl(turret,green2,1.35,1.65,0,.18,.18,2.5,20,0,Math.PI/2);cyl(turret,steel,2.65,1.65,0,.21,.21,.18,20,0,Math.PI/2);for(let s of[-1,1]){cyl(turret,black,-.55,2.0,s*.55,.13,.13,.15);box(turret,sand,-.8,1.98,s*.8,.28,.12,.25)}return {g,turret}}
-const tankUnit=tank();
-// Fighter jet, oriented nose toward right
-function jet(){let g=new T.Group();scene.add(g);g.position.set(7,9,-9);let fus=cyl(g,steel,0,0,0,.36,.48,6,24,Math.PI/2);fus.rotation.z=0;let nose=mesh(new T.ConeGeometry(.36,1.5,20),green,g,3.65,0,0);nose.rotation.z=-Math.PI/2;ball(g,glass,.8,.32,0,.9,.24,.32);for(let s of[-1,1]){let w=box(g,green,-.15,0,s*1.5,2.8,.12,2.6);w.rotation.x=s*.08;box(g,green2,-2.35,.05,s*.75,1.1,.12,1.4);cyl(g,black,-2.6,-.02,s*.85,.22,.22,.85,16,Math.PI/2)}box(g,green2,-2.3,.55,0,.18,1.15,.85);return g}
-const plane=jet();
-// Attack helicopter
-function heli(){let g=new T.Group();scene.add(g);g.position.set(13,7,-2);ball(g,green,0,0,0,1.8,.7,.75);ball(g,glass,.9,.16,.05,.9,.55,.62);link(g,green2,[-1,.1,0],[-4,.25,0],.15);ball(g,green2,-4,.25,0,.25,.22,.22);box(g,green2,-3.8,.6,0,.65,.1,1.4);for(let s of[-1,1]){box(g,green2,-.2,-.55,s*.8,2.4,.12,.18);cyl(g,black,-.2,-.72,s*.8,.08,.08,1.3,12,Math.PI/2)}let rotor=new T.Group();rotor.position.y=.85;g.add(rotor);cyl(rotor,steel,0,0,0,.15,.15,.2);box(rotor,black,0,.08,0,5,.06,.18);box(rotor,black,0,.08,0,.18,.06,5);let tail=new T.Group();tail.position.set(-4,.3,0);g.add(tail);box(tail,black,0,0,0,.08,1.2,.08);box(tail,black,0,0,0,1.2,.08,.08);return {g,rotor,tail}}
-const helicopter=heli();
-// Warship in the sea with bridge, radar and turrets
-function ship(){let g=new T.Group();scene.add(g);g.position.set(-7,0,-69);let hull=mesh(new T.BoxGeometry(5,1.4,20),green2,g,0,.4,0);hull.scale.set(.8,1,1);let bow=mesh(new T.ConeGeometry(3.1,5,4),green2,g,0,.4,11);bow.rotation.x=Math.PI/2;box(g,steel,0,1.35,-1,3.5,.65,9);box(g,green,0,2.0,-2,2.7,1.1,4);box(g,green,0,2.8,-2,2.0,.65,2.5);box(g,glass,0,2.85,-.65,2.05,.35,.12);cyl(g,steel,0,3.6,-2,.08,.08,2.1);box(g,black,0,4.6,-2,.08,.08,1.6);let radar=box(g,black,0,4.8,-2,1.3,.08,.08);for(let z of[-7,6]){let t=new T.Group();t.position.set(0,1.9,z);g.add(t);cyl(t,steel,0,0,0,.6,.6,.35);box(t,green,0,.3,0,.85,.35,.85);for(let s of[-1,1])cyl(t,black,.65,.38,s*.18,.08,.08,1.8,12,0,Math.PI/2)}return {g,radar}}
-const vessel=ship();
-// Smoke / firing effects
-let effects=[];function burst(pos){for(let i=0;i<18;i++){let o=mesh(new T.SphereGeometry(.18+Math.random()*.22,10,8),mat(i%3?'#77766e':'#e6a24b',1),scene,pos.x,pos.y,pos.z);effects.push({o,life:0,v:new T.Vector3(Math.random()-.5,Math.random()*.8+.2,Math.random()-.5)})}}
-let target=new T.Vector3(0,2,0),yaw=.72,pitch=.38,distance=52,drag=null,clock=new T.Clock(),view='all',time=0;
-function focus(k){view=k;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===k));let obj={soldier:soldiers[0].g,tank:tankUnit.g,jet:plane,heli:helicopter.g,ship:vessel.g}[k];if(k==='all'){target.set(0,2,-20);distance=65}else if(obj){target.copy(obj.position);target.y+=k==='soldier'?1.2:1;distance=k==='ship'?27:k==='jet'?18:13}}
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>focus(b.dataset.view));document.getElementById('fire').onclick=()=>{let p=new T.Vector3();tankUnit.turret.getWorldPosition(p);p.y+=1.7;burst(p);let q=new T.Vector3();vessel.g.getWorldPosition(q);q.y+=2.5;burst(q)};
-renderer.domElement.onpointerdown=e=>{drag=[e.clientX,e.clientY];renderer.domElement.setPointerCapture(e.pointerId)};renderer.domElement.onpointerup=renderer.domElement.onpointercancel=()=>drag=null;renderer.domElement.onpointermove=e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.006;pitch=Math.max(.08,Math.min(1.25,pitch+(e.clientY-drag[1])*.005));drag=[e.clientX,e.clientY]};renderer.domElement.onwheel=e=>{distance=Math.max(10,Math.min(100,distance+e.deltaY*.04))};
-function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}addEventListener('resize',resize);
-function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.05);time+=dt;helicopter.rotor.rotation.y+=dt*19;helicopter.tail.rotation.x+=dt*16;helicopter.g.position.y=7+Math.sin(time*1.5)*.3;plane.position.x=7+Math.sin(time*.25)*5;plane.position.z=-9+Math.cos(time*.25)*8;plane.rotation.y=Math.atan2(-Math.sin(time*.25)*8,Math.cos(time*.25)*5);tankUnit.turret.rotation.y=Math.sin(time*.35)*.12;vessel.radar.rotation.y+=dt*2;vessel.g.position.y=Math.sin(time)*.08;soldiers.forEach((s,i)=>{s.legs[0].rotation.x=Math.sin(time*3+i)*.22;s.legs[1].rotation.x=-Math.sin(time*3+i)*.22});for(let i=effects.length-1;i>=0;i--){let f=effects[i];f.life+=dt;f.o.position.addScaledVector(f.v,dt*3);f.o.scale.multiplyScalar(1+dt*.8);f.o.material.opacity=Math.max(0,1-f.life/2);if(f.life>2){scene.remove(f.o);effects.splice(i,1)}}camera.position.set(target.x+Math.cos(yaw)*Math.cos(pitch)*distance,target.y+Math.sin(pitch)*distance,target.z+Math.sin(yaw)*Math.cos(pitch)*distance);camera.lookAt(target);renderer.render(scene,camera)}focus('all');animate();
-})();</script></body></html>
+</head>
+<body>
+<div id="menu"><button id="atacar">Atacar</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const T=THREE;
+function Tanque(S){
+function textura(base,cores,n,r,rep){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,256,256);
+for(let i=0;i<n;i++){x.fillStyle=cores[i%cores.length];x.beginPath();x.ellipse(Math.random()*256,Math.random()*256,Math.random()*r+2,Math.random()*r/2+2,Math.random()*3,0,7);x.fill()}
+const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rep,rep);return t}
+const mat=(o)=>new T.MeshStandardMaterial(o);
+const camu=mat({map:textura('#65693f',['#414a2b','#7d6b45','#2f3323'],45,45,1),roughness:.75,metalness:.25});
+const ferro=mat({color:'#25272a',roughness:.55,metalness:.7});
+const chao=textura('#8a7656',['#7a6648','#9b8864','#6c5a40'],900,7,14);
+function peca(g,m,x,y,z,pai){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;pai.add(o);return o}
+const caixa=(a,b,c)=>new T.BoxGeometry(a,b,c),cil=(a,b,h,n=24)=>new T.CylinderGeometry(a,b,h,n);
+function perfil(pts,larg,m,pai){const s=new T.Shape();pts.forEach((p,i)=>i?s.lineTo(...p):s.moveTo(...p));
+const g=new T.ExtrudeGeometry(s,{depth:larg,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:1});g.scale(1,1,1);
+const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*.3,uv.getY(i)*.3);
+return peca(g,m,0,0,-larg/2,pai)}
+
+const tanque=new T.Group();S.add(tanque);
+perfil([[-3,.75],[-2.6,.55],[2.4,.55],[3.2,1.05],[2.2,1.45],[-2.9,1.45]],2,camu,tanque);
+const rodas=[],elos=[];
+for(const z of[-1.3,1.3]){
+ for(let i=0;i<6;i++){const g=new T.Group();g.position.set(-2.35+i*.94,.52,z);tanque.add(g);
+  peca(cil(.4,.4,.42),ferro,0,0,0,g).rotation.x=Math.PI/2;
+  peca(cil(.24,.24,.48),camu,0,0,0,g).rotation.x=Math.PI/2;
+  for(let k=0;k<6;k++)peca(new T.SphereGeometry(.035,6,6),ferro,Math.cos(k)*.15,Math.sin(k)*.15,z>0?.26:-.26,g);
+  rodas.push(g)}
+ for(let i=0;i<64;i++){const e=peca(caixa(.17,.08,.6),ferro,0,0,z,tanque);elos.push([e,i/64])}
+ perfil([[-3.1,1.05],[-3,1.35],[2.9,1.35],[3.2,1.05]],.7,camu,tanque).position.z=z-.35;
+}
+const L=4.7,r=.47,P=2*L+2*Math.PI*r;
+function lagarta(d){for(const[e,f]of elos){let s=((f*P+d)%P+P)%P,x,y,a;
+ if(s<L){x=L/2-s;y=.52-r;a=0}else if((s-=L)<Math.PI*r){const t=s/r;x=-L/2-Math.sin(t)*r;y=.52-Math.cos(t)*r;a=-t}
+ else if((s-=Math.PI*r)<L){x=-L/2+s;y=.52+r;a=0}else{const t=(s-L)/r;x=L/2+Math.sin(t)*r;y=.52+Math.cos(t)*r;a=-t}
+ e.position.x=x;e.position.y=y;e.rotation.z=a}}
+
+const torre=new T.Group();torre.position.y=1.5;tanque.add(torre);
+perfil([[-1.7,0],[1.3,0],[.7,.75],[-1.5,.75]],1.7,camu,torre);
+peca(cil(.36,.4,.22),camu,-.6,.88,.35,torre);
+peca(cil(.28,.28,.06),ferro,-.6,1.02,.35,torre);
+peca(cil(.012,.02,1.6,6),ferro,-1.4,1.5,-.6,torre);
+const canhao=new T.Group();canhao.position.set(1,.38,0);torre.add(canhao);
+[[.2,1,.4],[.11,2.8,1.9],[.16,.55,2],[.15,.3,3.3]].forEach(([raio,h,x])=>peca(cil(raio,raio,h),x<1?camu:ferro,x,0,0,canhao).rotation.z=Math.PI/2);
+const fogo=peca(new T.SphereGeometry(.35,12,12),new T.MeshBasicMaterial({color:'#ffb52e'}),3.8,0,0,canhao);
+const luz=new T.PointLight('#ff9a2e',0,12);fogo.add(luz);fogo.visible=false;
+return {g:tanque,rodas,lagarta,canhao,fogo,torre}}
+function Caca(S){
+const mat=o=>new T.MeshStandardMaterial(o);
+const cinza=mat({color:'#8d99a5',roughness:.45,metalness:.5}),escuro=mat({color:'#4b5560',roughness:.5,metalness:.5}),
+ preto=mat({color:'#17191c',metalness:.7,roughness:.4}),vidro=mat({color:'#1d4a66',metalness:.9,roughness:.08}),
+ branco=mat({color:'#e8ebee'}),verm=mat({color:'#b3362c'}),chama=new T.MeshBasicMaterial({color:'#ffa033',transparent:true,opacity:.85});
+function peca(g,m,x,y,z,p){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o}
+const eixoX=g=>g.rotateZ(-Math.PI/2);
+const cil=(frente,tras,h,n=24)=>eixoX(new T.CylinderGeometry(frente,tras,h,n));
+function placa(pts,esp,m,p){const s=new T.Shape();pts.forEach((q,i)=>i?s.lineTo(...q):s.moveTo(...q));
+ return peca(new T.ExtrudeGeometry(s,{depth:esp,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:1}),m,0,0,0,p)}
+const jato=new T.Group();S.add(jato);
+peca(cil(.5,.55,4),cinza,-.3,0,0,jato).scale.z=1.25;
+peca(cil(.22,.5,1.6),cinza,2.5,0,0,jato);
+peca(cil(0,.22,.9),escuro,3.75,0,0,jato);
+const cab=peca(new T.SphereGeometry(.4,24,16),vidro,1.5,.38,0,jato);cab.scale.set(2.3,.85,.8);
+const chamas=[];
+for(const l of[-1,1]){
+ const asa=placa([[1.2,.4*l],[-1.3,3.4*l],[-2,3.4*l],[-1.8,.4*l]],.08,cinza,jato);asa.rotation.x=Math.PI/2;
+ const cauda=placa([[-1.9,.4*l],[-2.9,1.8*l],[-3.3,1.8*l],[-3,.4*l]],.06,escuro,jato);cauda.rotation.x=Math.PI/2;
+ const deriva=placa([[-1.1,0],[-2.4,1.5],[-2.95,1.5],[-2.6,0]],.07,cinza,jato);deriva.position.set(0,.35,.45*l);deriva.rotation.x=.3*l;
+ peca(cil(.3,.36,2.4),escuro,-1,-.18,.55*l,jato);
+ peca(new T.CircleGeometry(.29,20),preto,.21,-.18,.55*l,jato).rotation.y=Math.PI/2;
+ peca(cil(.3,.22,.45),preto,-2.4,-.1,.33*l,jato);
+ const f=peca(cil(.2,0,1.6,16),chama,-3.4,-.1,.33*l,jato);f.castShadow=false;chamas.push(f);
+}
+function missil(x,y,z,p){const g=new T.Group();g.position.set(x,y,z);p.add(g);
+ peca(cil(.09,.09,1.3,12),branco,0,0,0,g);peca(cil(0,.09,.3,12),verm,.8,0,0,g);
+ for(const a of[0,Math.PI/2])peca(new T.BoxGeometry(.25,.36,.02),escuro,-.55,0,0,g).rotation.x=a;
+ return g}
+const armas=[];
+for(const z of[-2.1,2.1,-1.3,1.3])armas.push(missil(-.7,-.25,z,jato));
+return {g:jato,chamas}}
+function Heli(S){
+const mat=o=>new T.MeshStandardMaterial(o);
+const verde=mat({color:'#586040',roughness:.65,metalness:.3}),escuro=mat({color:'#343b27',roughness:.6,metalness:.4}),
+ preto=mat({color:'#1b1d1f',roughness:.5,metalness:.7}),vidro=mat({color:'#1d4256',metalness:.9,roughness:.08}),
+ fogoM=new T.MeshBasicMaterial({color:'#ffa033'});
+function peca(g,m,x,y,z,p){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o}
+const caixa=(a,b,c)=>new T.BoxGeometry(a,b,c),cil=(a,b,h,n=20)=>new T.CylinderGeometry(a,b,h,n);
+const deitado=(a,b,h)=>cil(a,b,h).rotateZ(-Math.PI/2),bola=r=>new T.SphereGeometry(r,28,20);
+const h=new T.Group();S.add(h);
+peca(bola(1),verde,.3,0,0,h).scale.set(2,.85,.75);
+peca(bola(.55),vidro,1.55,.3,0,h).scale.set(1.5,.9,.95);
+peca(bola(.55),vidro,.6,.62,0,h).scale.set(1.3,.9,.9);
+peca(deitado(.32,.14,3.6),verde,-3,.2,0,h);
+peca(caixa(.55,1.4,.1),escuro,-4.75,.7,0,h).rotation.z=.45;
+peca(caixa(.5,.07,1.6),escuro,-4.2,.2,0,h);
+peca(caixa(1.6,.45,.8),escuro,-.1,.85,0,h);
+for(const l of[-1,1]){
+ peca(deitado(.24,.24,1.3),escuro,-.2,.6,.6*l,h);
+ peca(caixa(.7,.1,1.3),verde,0,-.2,1.2*l,h);
+ peca(deitado(.24,.24,1),preto,.1,-.45,1.5*l,h);
+ for(let i=0;i<6;i++){const a=i*Math.PI/3;peca(new T.CircleGeometry(.055,10),fogoM,.61,-.45+Math.sin(a)*.14,1.5*l+Math.cos(a)*.14,h).rotation.y=Math.PI/2}
+ peca(deitado(.07,.07,.9),escuro,.9,-.55,1.85*l,h);
+ peca(deitado(.07,.07,3),preto,.2,-1.45,.8*l,h);
+ for(const x of[-.5,.9])peca(cil(.05,.05,.9,8),preto,x,-1.05,.65*l,h).rotation.x=-.35*l;
+}
+peca(bola(.2),preto,1.7,-.75,0,h);
+peca(deitado(.06,.06,1.1),preto,2.3,-.82,0,h);
+peca(cil(.1,.14,.55),preto,0,1.25,0,h);
+const rotor=new T.Group();rotor.position.set(0,1.52,0);h.add(rotor);
+peca(cil(.22,.22,.12),preto,0,0,0,rotor);
+for(let i=0;i<4;i++){const g=new T.Group();g.rotation.y=i*Math.PI/2;rotor.add(g);peca(caixa(3.6,.03,.24),preto,1.95,0,0,g)}
+const cauda=new T.Group();cauda.position.set(-4.85,.75,.2);h.add(cauda);
+for(let i=0;i<2;i++)peca(caixa(1.3,.11,.03),preto,0,0,0,cauda).rotation.z=i*Math.PI/2;
+return {g:h,rotor,cauda}}
+function Navio(S){
+const mat=o=>new T.MeshStandardMaterial(o);
+const casco=mat({color:'#76828d',roughness:.6,metalness:.4}),claro=mat({color:'#9aa5ae',roughness:.6,metalness:.3}),
+ convés=mat({color:'#4f575e',roughness:.85}),verm=mat({color:'#7e2a24'}),preto=mat({color:'#1c2024',metalness:.6,roughness:.4}),
+ espuma=mat({color:'#f2f7fa',transparent:true,opacity:.75});
+function peca(g,m,x,y,z,p){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o}
+const caixa=(a,b,c)=>new T.BoxGeometry(a,b,c),cil=(a,b,h,n=20)=>new T.CylinderGeometry(a,b,h,n);
+const n=new T.Group();S.add(n);
+function lamina(e,y,alt,m){const s=new T.Shape();s.moveTo(-7*e,-1.1*e);s.lineTo(3.5*e,-1.2*e);s.quadraticCurveTo(6.5*e,-.8*e,8.3*e,0);s.quadraticCurveTo(6.5*e,.8*e,3.5*e,1.2*e);s.lineTo(-7*e,1.1*e);
+ const o=peca(new T.ExtrudeGeometry(s,{depth:alt,bevelEnabled:false}),m,0,y,0,n);o.rotation.x=-Math.PI/2}
+lamina(.95,-.3,.4,verm);lamina(1,.1,.9,casco);lamina(.98,1,.06,convés);
+peca(caixa(4.6,.8,1.7),claro,-.6,1.45,0,n);
+peca(caixa(2.2,.8,1.4),claro,0,2.25,0,n);
+peca(caixa(1.1,.6,1.1),claro,.5,2.95,0,n);
+peca(caixa(.06,.22,1),preto,1.07,3,0,n);
+for(const x of[-1,-2.4])peca(cil(.3,.42,1.3),casco,x,2.4,0,n).rotation.z=.12;
+peca(cil(.05,.12,2.2,8),preto,.3,4.3,0,n);
+peca(caixa(.06,.06,1.6),preto,.3,4.6,0,n);
+const radar=peca(caixa(.15,.45,1.3),preto,.3,5.5,0,n);
+for(const z of[-1,1])for(let x=-6;x<4;x+=.8){peca(cil(.015,.015,.3,6),preto,x,1.2,z*1.02,n);peca(caixa(.8,.025,.025),preto,x+.4,1.34,z*1.02,n)}
+const torres=[];
+function torre(x,y,dir){const g=new T.Group();g.position.set(x,y,0);g.rotation.y=dir;n.add(g);
+ peca(cil(.65,.75,.25),casco,0,0,0,g);peca(cil(.45,.65,.5,8),claro,0,.35,0,g);
+ const canos=new T.Group();canos.position.y=.4;g.add(canos);
+ const flashes=[];
+ for(const z of[-.18,.18]){peca(cil(.06,.09,1.7,10),preto,1.2,0,z,canos).rotation.z=-Math.PI/2;
+  const f=peca(new T.SphereGeometry(.22,10,10),new T.MeshBasicMaterial({color:'#ffb52e'}),2.2,0,z,canos);f.visible=false;flashes.push(f)}
+ torres.push({canos,flashes})}
+torre(5,1.18,0);torre(3,1.55,0);torre(-4.8,1.18,Math.PI);
+peca(cil(.7,.85,.4),casco,3,1.2,0,n);
+return {g:n,radar,torres}}
+const R=new T.WebGLRenderer({antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.1;document.body.prepend(R.domElement);
+const S=new T.Scene();S.fog=new T.Fog(new T.Color('#c9b9a0').convertSRGBToLinear(),50,150);
+const C=new T.PerspectiveCamera(40,1,.1,500);
+const ceu=document.createElement('canvas');ceu.width=4;ceu.height=256;const cx=ceu.getContext('2d'),gr=cx.createLinearGradient(0,0,0,256);
+[[0,'#3f6391'],[.35,'#8fabc4'],[.5,'#e3c9a0'],[1,'#c9b9a0']].forEach(a=>gr.addColorStop(...a));cx.fillStyle=gr;cx.fillRect(0,0,4,256);
+const dome=new T.Mesh(new T.SphereGeometry(300,24,24),new T.MeshBasicMaterial({map:new T.CanvasTexture(ceu),side:T.BackSide,fog:false,toneMapped:false}));
+dome.material.map.encoding=T.sRGBEncoding;S.add(dome);
+S.add(new T.HemisphereLight('#cfe2ff','#6a5238',.7));
+const sol=new T.DirectionalLight('#ffe2b8',2);sol.position.set(20,25,15);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);sol.shadow.bias=-.0005;
+Object.assign(sol.shadow.camera,{left:-25,right:25,top:25,bottom:-25,far:90});S.add(sol);
+function Soldado(P){const g=new T.Group();P.add(g);
+ const m=c=>new T.MeshStandardMaterial({color:c,roughness:.85});
+ const farda=m('#5c6140'),colete=m('#776846'),pele=m('#b98463'),bota=m('#3b2d20'),arma=m('#1d2023');
+ function p(ge,ma,x,y,z,pai){const o=new T.Mesh(ge,ma);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;pai.add(o);return o}
+ const b=(x,y,z)=>new T.BoxGeometry(x,y,z),c=(a,d,h)=>new T.CylinderGeometry(a,d,h,14),e=r=>new T.SphereGeometry(r,20,16);
+ const pernas=[-.13,.13].map(z=>{const q=new T.Group();q.position.set(0,1,z);g.add(q);
+  p(c(.12,.095,.5),farda,0,-.24,0,q);const j=new T.Group();j.position.y=-.49;q.add(j);
+  p(e(.1),colete,.03,0,0,j);p(c(.09,.075,.42),farda,0,-.22,0,j);p(b(.28,.13,.17),bota,.06,-.45,0,j);return{q,j}});
+ const t=new T.Group();g.add(t);
+ p(c(.23,.19,.62),farda,0,1.32,0,t).scale.x=.75;p(b(.38,.4,.46),colete,.02,1.38,0,t);p(b(.2,.44,.38),colete,-.27,1.38,0,t);
+ p(c(.2,.2,.09),bota,0,1.03,0,t).scale.x=.8;
+ for(const z of[-.13,0,.13])p(b(.08,.16,.1),farda,.23,1.24,z,t);
+ p(c(.065,.075,.14),pele,.02,1.68,0,t);p(e(.14),pele,.04,1.82,0,t);
+ p(new T.SphereGeometry(.175,24,14,0,7,0,1.75),farda,.02,1.86,0,t);p(b(.05,.06,.24),arma,.17,1.88,0,t);
+ function membro(a,d,r){const v=new T.Vector3(...d).sub(new T.Vector3(...a)),o=p(c(r*.8,r,v.length()),farda,0,0,0,t);
+  o.position.set(...a).addScaledVector(v,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());p(e(r),farda,...d,t)}
+ membro([0,1.55,.28],[.08,1.24,.3],.085);membro([.08,1.24,.3],[.28,1.3,.1],.07);
+ membro([0,1.55,-.28],[.3,1.3,-.25],.085);membro([.3,1.3,-.25],[.58,1.4,0],.07);
+ p(e(.06),bota,.3,1.3,.08,t);p(e(.06),bota,.58,1.39,0,t);
+ const f=new T.Group();f.position.set(0,1.42,.06);t.add(f);
+ p(b(.3,.12,.07),arma,.14,-.02,0,f);p(b(.4,.13,.08),arma,.45,0,0,f);p(c(.022,.022,.45),arma,.86,.02,0,f).rotation.z=Math.PI/2;
+ p(b(.09,.24,.05),arma,.47,-.17,0,f).rotation.z=.25;p(b(.18,.06,.04),arma,.45,.1,0,f);
+ const flash=p(e(.09),new T.MeshBasicMaterial({color:'#ffc04a'}),1.14,.02,0,f);flash.visible=false;
+ return{g,pernas,f,flash}}
+const tex=textura('#7d6a4b',['#6b5a3f','#8f7d5a','#5d6038','#4f4432'],2600,5,9);tex.encoding=T.sRGBEncoding;
+function textura(base,cores,n,r,rep){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,512,512);
+ for(let i=0;i<n;i++){x.fillStyle=cores[i%cores.length];x.beginPath();x.ellipse(Math.random()*512,Math.random()*512,Math.random()*r+1,Math.random()*r/2+1,Math.random()*3,0,7);x.fill()}
+ const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rep,rep);return t}
+const chao=new T.Mesh(new T.PlaneGeometry(160,80),new T.MeshStandardMaterial({map:tex,roughness:1}));chao.rotation.x=-Math.PI/2;chao.position.z=28;chao.receiveShadow=true;S.add(chao);
+const mar=new T.Mesh(new T.PlaneGeometry(300,150,120,60),new T.MeshStandardMaterial({color:'#245670',roughness:.25,metalness:.5,flatShading:true}));
+mar.rotation.x=-Math.PI/2;mar.position.set(0,-.15,-87);S.add(mar);
+for(let i=0;i<140;i++){const o=new T.Mesh(new T.DodecahedronGeometry(.15+Math.random()*.45),new T.MeshStandardMaterial({color:'#736a5c',roughness:1,flatShading:true}));
+ o.position.set(Math.random()*60-30,0,i<60?-12+Math.random()*2:Math.random()*34-9);if(Math.abs(o.position.z-3)<5&&Math.abs(o.position.x)<9)o.position.z+=12;o.castShadow=o.receiveShadow=true;S.add(o)}
+const tq=Tanque(S);tq.g.position.set(-4,0,0);
+const s1=Soldado(S),s2=Soldado(S),s3=Soldado(S);[[s1,3,4],[s2,1,6],[s3,4.5,1.5]].forEach(([s,x,z])=>{s.g.position.set(x,0,z);s.g.scale.setScalar(1.25)});
+const jt=Caca(S),he=Heli(S),nv=Navio(S);
+he.g.position.set(8,6,-4);he.g.scale.setScalar(.85);nv.g.position.set(-2,0,-28);nv.g.scale.setScalar(1.6);
+const vistos=new Set();S.traverse(o=>{const m=o.material;if(m&&m!==dome.material&&!vistos.has(m)){vistos.add(m);if(m!==chao.material)m.color.convertSRGBToLinear();if(m.map&&m!==chao.material){m.map.encoding=T.sRGBEncoding}}});
+const fumo=[];
+function fumaca(pos,tam,n){for(let i=0;i<n;i++){const o=new T.Mesh(new T.IcosahedronGeometry(tam,1),new T.MeshStandardMaterial({color:'#8d877d',transparent:true,opacity:.6,depthWrite:false}));
+ o.position.copy(pos);S.add(o);fumo.push({o,t:0,v:new T.Vector3(Math.random()-.5,Math.random()*.8+.3,Math.random()-.5)})}}
+const vistas={Tudo:[null,32],Soldado:[s1.g,6],Tanque:[tq.g,12],Caça:[jt.g,14],Helicóptero:[he.g,13],Navio:[nv.g,32]};
+let vista=vistas.Tudo,ang=1.3,alt=.3,arr=null,t=0,tiro=9;const alvo=new T.Vector3(0,2,-3);
+for(const k in vistas){const b=document.createElement('button');b.textContent=k;b.onclick=()=>vista=vistas[k];document.getElementById('menu').append(b)}
+document.getElementById('atacar').onclick=()=>{tiro=0;const v=new T.Vector3();
+ tq.fogo.getWorldPosition(v);fumaca(v,.35,9);nv.torres.forEach(q=>{q.flashes[0].getWorldPosition(v);fumaca(v,.7,6)})};
+const cv=R.domElement;
+cv.onpointerdown=e=>{arr=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+cv.onpointerup=cv.onpointercancel=()=>arr=null;
+cv.onpointermove=e=>{if(!arr)return;ang-=(e.clientX-arr[0])*.01;alt=Math.max(.04,Math.min(1.2,alt+(e.clientY-arr[1])*.006));arr=[e.clientX,e.clientY]};
+function ajusta(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}
+addEventListener('resize',ajusta);ajusta();
+const rel=new T.Clock(),p=mar.geometry.attributes.position;
+R.setAnimationLoop(()=>{const dt=Math.min(rel.getDelta(),.05);t+=dt;tiro+=dt;
+ for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getX(i)*.5+t*1.4)*.12+Math.cos(p.getY(i)*.7+t)*.1);p.needsUpdate=true;
+ tq.lagarta(0);const rec=Math.max(0,1-tiro*3);tq.canhao.position.x=1-.5*rec;tq.fogo.visible=tiro<.14;tq.fogo.scale.setScalar(1+tiro*12);
+ tq.torre.rotation.y=Math.sin(t*.4)*.3;
+ nv.radar.rotation.y+=dt*3;nv.g.position.y=Math.sin(t)*.1;
+ nv.torres.forEach(q=>{q.canos.position.x=-.35*rec;q.flashes.forEach(f=>{f.visible=tiro<.16;f.scale.setScalar(1+tiro*14)})});
+ he.rotor.rotation.y+=dt*22;he.cauda.rotation.z+=dt*30;he.g.position.y=6+Math.sin(t*1.3)*.3;
+ const a=t*.25;jt.g.position.set(Math.cos(a)*24,12,-8+Math.sin(a)*16);jt.g.rotation.set(0,Math.atan2(-Math.cos(a)*16,-Math.sin(a)*24),0);jt.g.rotateX(-.3);
+ jt.chamas.forEach(f=>f.scale.x=.85+Math.random()*.3);
+ [s1,s2,s3].forEach((s,i)=>{const atira=tiro<1.2;s.flash.visible=atira&&Math.sin(t*60+i)>0;s.f.position.x=s.flash.visible?-.04:0;
+  const anda=i==1&&!atira,w=t*5;if(anda){s.g.position.x=1+((t*.9)%7)-3}
+  s.pernas.forEach((l,k)=>{const q=w+k*Math.PI;l.q.rotation.z=anda?Math.sin(q)*.5:(k?.18:-.18);l.j.rotation.z=anda?-Math.max(0,Math.cos(q))*.9:-.08})});
+ for(let i=fumo.length;i--;){const f=fumo[i];f.t+=dt;f.o.position.addScaledVector(f.v,dt*1.5);f.o.scale.setScalar(1+f.t*1.5);f.o.material.opacity=.6*(1-f.t/2.5);if(f.t>2.5){S.remove(f.o);fumo.splice(i,1)}}
+ const[o,d]=vista,m=o?o.position:new T.Vector3(0,2,-4);alvo.lerp(new T.Vector3(m.x,m.y+(o===s1.g?1.4:1),m.z),Math.min(1,dt*5));
+ const dist=d*Math.max(1,(o?.9:1.3)/C.aspect);
+ C.position.set(alvo.x+Math.cos(ang)*Math.cos(alt)*dist,alvo.y+Math.sin(alt)*dist,alvo.z+Math.sin(ang)*Math.cos(alt)*dist);
+ dome.position.copy(C.position);C.lookAt(alvo);R.render(S,C)});
+</script>
+</body>
+</html>
