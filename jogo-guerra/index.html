@@ -44,9 +44,19 @@ for(let p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}particles=particles
 if(elapsed>180){finish(territory>=2)}if(units.filter(u=>u.team==='blue').length===0)finish(false);if(territory===3)finish(true)}
 function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#71805a';ctx.fillRect(0,0,W,H);
 for(let y=0;y<H;y+=36)for(let x=0;x<W;x+=36){let t=terrain(x+18,y+18);ctx.fillStyle=t==='water'?'#315f70':t==='forest'?'#345640':t==='hill'?'#827b55':((x+y)/36%2<1?'#75845b':'#6e8056');ctx.fillRect(x,y,36,36);if(t==='forest'){ctx.fillStyle='#244633';ctx.beginPath();ctx.arc(x+12,y+16,9,0,7);ctx.arc(x+25,y+23,8,0,7);ctx.fill()}if(t==='hill'){ctx.fillStyle='#a39a6a';ctx.beginPath();ctx.moveTo(x+4,y+30);ctx.lineTo(x+19,y+5);ctx.lineTo(x+32,y+30);ctx.fill()}} 
-// Rivers, roads and shore details
-ctx.strokeStyle='#a9a77a';ctx.lineWidth=14;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(50,680);ctx.bezierCurveTo(350,570,420,700,700,500);ctx.bezierCurveTo(930,340,1080,540,1390,120);ctx.stroke();ctx.strokeStyle='#d4c99a';ctx.lineWidth=3;ctx.setLineDash([14,12]);ctx.stroke();ctx.setLineDash([]);
-ctx.strokeStyle='#8ab1b8';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(300,20);ctx.bezierCurveTo(500,130,720,40,930,155);ctx.stroke();
+// Grande rio internacional: separa os dois países como nos mapas clássicos de RTS
+ctx.save();ctx.lineCap='round';
+// margens de areia e vegetação
+ctx.beginPath();ctx.moveTo(735,-35);ctx.bezierCurveTo(700,150,790,245,715,370);ctx.bezierCurveTo(655,500,760,640,690,845);ctx.strokeStyle='#b7a477';ctx.lineWidth=104;ctx.stroke();
+// água profunda e corrente
+ctx.beginPath();ctx.moveTo(735,-35);ctx.bezierCurveTo(700,150,790,245,715,370);ctx.bezierCurveTo(655,500,760,640,690,845);ctx.strokeStyle='#285b70';ctx.lineWidth=82;ctx.stroke();
+// faixas de água iluminadas
+ctx.beginPath();ctx.moveTo(720,-30);ctx.bezierCurveTo(685,150,775,245,700,370);ctx.bezierCurveTo(640,500,745,640,675,840);ctx.strokeStyle='#397d91';ctx.lineWidth=48;ctx.stroke();
+ctx.beginPath();ctx.moveTo(708,-20);ctx.bezierCurveTo(675,150,760,245,687,370);ctx.bezierCurveTo(630,500,730,640,663,830);ctx.strokeStyle='#6ca4a5';ctx.lineWidth=4;ctx.setLineDash([20,30]);ctx.stroke();ctx.setLineDash([]);
+// pontes de pedra ligando as margens
+function bridge(x,y,angle){ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.fillStyle='#6c604b';ctx.fillRect(-66,-13,132,26);ctx.fillStyle='#b6a27a';ctx.fillRect(-66,-9,132,18);ctx.strokeStyle='#574d3e';ctx.lineWidth=4;for(let i=-52;i<=52;i+=26){ctx.beginPath();ctx.moveTo(i,-12);ctx.lineTo(i,12);ctx.stroke()}ctx.restore()}
+bridge(720,180,-.18);bridge(698,555,-.22);
+ctx.restore();
 // Dois países soberanos, separados por uma fronteira internacional visível.
 ctx.save();
 ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(735,0);ctx.bezierCurveTo(700,150,790,245,715,370);ctx.bezierCurveTo(655,500,760,640,690,810);ctx.lineTo(0,810);ctx.closePath();ctx.fillStyle='rgba(53,112,170,.20)';ctx.fill();
