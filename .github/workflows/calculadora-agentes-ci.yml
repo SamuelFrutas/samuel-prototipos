@@ -5,13 +5,11 @@ on:
     paths:
       - "calculadora-agentes/**"
       - ".github/workflows/calculadora-agentes-ci.yml"
-  push:
-    branches:
-      - "setup/calculadora-agentes-architecture"
-    paths:
-      - "calculadora-agentes/**"
-      - ".github/workflows/calculadora-agentes-ci.yml"
   workflow_dispatch:
+
+concurrency:
+  group: calculadora-agentes-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
