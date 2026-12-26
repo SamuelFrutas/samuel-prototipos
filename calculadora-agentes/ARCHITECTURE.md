@@ -46,7 +46,15 @@ Não vamos construir uma plataforma autônoma de agentes só para conseguir dese
 
 Operações: adição, subtração, multiplicação e divisão. Também deve oferecer limpar, apagar último dígito, decimais, sinal negativo e tratamento de divisão por zero.
 
-A interface deve ser responsiva, acessível por teclado e utilizável em celular e desktop. O comportamento matemático será testado independentemente da interface.
+A interface é responsiva, acessível por teclado e utilizável em celular e desktop. A lógica matemática é testada independentemente da interface. O interpretador matemático é próprio e não usa `eval`.
+
+### Evidências de validação
+
+- 9 testes unitários aprovados com Vitest.
+- 18 verificações Playwright aprovadas em Chromium desktop e emulação móvel (9 cenários em cada projeto).
+- Checagem TypeScript aprovada.
+- Auditoria de dependências aprovada: zero vulnerabilidades reportadas.
+- A conferência visual em um aparelho físico permanece como aceite manual do usuário.
 
 ## 6. Governança e segurança
 

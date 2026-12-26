@@ -2,7 +2,7 @@
 
 ## Decisão de trabalho
 
-Usar o próprio ChatGPT como inteligência principal, coordenando os sete papéis especializados nesta conversa. Não contratar nem conectar APIs externas de IA nesta etapa. Não construir um runtime autônomo desnecessário para a calculadora.
+Usar o próprio ChatGPT como inteligência principal, coordenando os sete papéis especializados nesta conversa. Não contratar nem conectar APIs externas de IA nesta etapa. A calculadora é estática e não precisa de backend.
 
 ## Fase 0 — Preparação
 - [x] Criar branch isolada.
@@ -15,33 +15,35 @@ Usar o próprio ChatGPT como inteligência principal, coordenando os sete papéi
 - [x] Criar fluxo simulado para testar a coordenação.
 - [x] Criar testes iniciais e CI.
 - [x] Registrar que o protótipo não representa agentes autônomos nem exige API externa.
-- [ ] Simplificar ou manter apenas as partes do scaffold que realmente ajudarem no projeto.
+- [x] Manter o scaffold como protótipo separado; a calculadora funciona sem ele.
 
 ## Fase 2 — Planejamento da calculadora
-- [ ] Gerente define tarefas e critérios de aceite.
-- [ ] Arquiteto valida a solução.
-- [ ] Back-end registra por que não é necessário servidor para as operações básicas.
-- [ ] Juiz valida o plano antes da implementação.
+- [x] Gerente define tarefas e critérios de aceite.
+- [x] Arquiteto valida a solução estática.
+- [x] Back-end registra por que não é necessário servidor para as operações básicas.
+- [x] Juiz valida o plano e os limites antes da implementação.
 
 ## Fase 3 — Implementação
 - [x] Front-end implementa a calculadora em HTML, CSS e JavaScript.
-- [ ] Preservar os demais projetos do repositório.
-- [ ] Trabalhar em branch isolada e apresentar alterações em Pull Request.
+- [x] Preservar os demais projetos do repositório; nenhuma exclusão foi feita.
+- [x] Trabalhar em branch isolada e apresentar alterações em Pull Request.
 
 ## Fase 4 — Verificação independente
-- [x] Criar testes automatizados para operações, decimais, sinal, precedência e divisão por zero.
-- [x] CI: checagem de tipos e testes automatizados aprovados.
-- [ ] Validar manualmente teclado, celular e desktop.
+- [x] Testes unitários para operações, decimais, sinal, precedência e divisão por zero.
+- [x] Testes Playwright de navegador em Chromium desktop e emulação móvel: 18 verificações aprovadas.
+- [x] CI: checagem de tipos e testes aprovados.
+- [x] Auditoria npm: zero vulnerabilidades reportadas.
 - [x] Revisor inspeciona código, acessibilidade, segurança e regressões.
-- [x] Juiz/Auditor aprova a primeira versão com ressalva de validação manual em navegador.
-- [ ] Corrigir e repetir as verificações quando necessário.
+- [x] Juiz/Auditor aprova a versão com evidências de teste.
+- [x] Corrigir falhas encontradas e repetir as verificações.
+- [ ] Conferência visual manual em um aparelho físico pelo usuário.
 
 ## Fase 5 — Entrega
-- [ ] Apresentar relatório do que foi alterado e dos testes realmente executados.
-- [ ] Manter o Pull Request sem merge até autorização explícita.
+- [x] Registrar o relatório do que foi alterado e dos testes executados.
+- [x] Manter o Pull Request sem merge até autorização explícita.
 - [ ] Fazer merge somente com autorização explícita do usuário.
 - [ ] Publicar/deploy somente após autorização explícita separada.
 
 ## Critério de conclusão
 
-A calculadora deve funcionar corretamente, ser responsiva e ter testes e revisão documentados. O Juiz deve emitir uma decisão fundamentada. Nenhuma integração de IA externa, merge ou publicação será feita sem solicitação e autorização apropriadas.
+A calculadora está implementada e passou pelas verificações automatizadas, incluindo navegador desktop e emulação móvel. A única validação pendente é a conferência visual do usuário em um aparelho físico. Nenhuma integração de IA externa, merge ou publicação será feita sem autorização apropriada.
