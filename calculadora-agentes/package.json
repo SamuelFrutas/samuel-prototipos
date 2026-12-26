@@ -5,7 +5,7 @@
   "description": "Orquestrador experimental de sete agentes para desenvolver uma calculadora web.",
   "scripts": {
     "dev": "tsx src/index.ts",
-    "test": "vitest run",
+    "test": "vitest run tests/*.test.ts",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test"
