@@ -1,13 +1,8 @@
 import { z } from "zod";
 
 export const agentIds = [
-  "project-manager",
-  "architect",
-  "frontend-developer",
-  "backend-developer",
-  "tester",
-  "code-reviewer",
-  "judge",
+  "project-manager", "architect", "frontend-developer", "backend-developer",
+  "tester", "code-reviewer", "judge",
 ] as const;
 
 export const AgentIdSchema = z.enum(agentIds);
@@ -52,7 +47,8 @@ export type Task = z.infer<typeof TaskSchema>;
 
 export const RunConfigSchema = z.object({
   maxCorrectionCycles: z.number().int().min(0).max(3).default(3),
-  maxAgentCalls: z.number().int().positive().max(30).default(12),
+  // 3 preparatory calls + 4 calls for each of up to 4 implementation attempts.
+  maxAgentCalls: z.number().int().positive().max(30).default(20),
   dryRun: z.boolean().default(true),
 });
 export type RunConfig = z.infer<typeof RunConfigSchema>;
