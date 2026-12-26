@@ -107,6 +107,7 @@ function appendDecimal() {
 }
 function appendOperator(operator) {
   if (errorState) return;
+  if (justEvaluated) storedExpression = "";
   justEvaluated = false;
   if (/[+*/-]$/.test(current)) current = current.slice(0, -1) + operator;
   else current += operator;
