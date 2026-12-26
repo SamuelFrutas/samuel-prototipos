@@ -1,3 +1,4 @@
+if (typeof document !== "undefined") {
 const resultView = document.querySelector("#result");
 const expressionView = document.querySelector("#expression");
 const keypad = document.querySelector(".keypad");
@@ -176,3 +177,5 @@ document.addEventListener("keydown", (event) => {
   else if (event.key === "Escape" || event.key === "Delete") clear();
 });
 render();
+
+}
