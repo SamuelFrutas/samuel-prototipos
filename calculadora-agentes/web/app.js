@@ -80,6 +80,10 @@ if (typeof document !== "undefined") {
   const resultView = document.querySelector("#result");
   const expressionView = document.querySelector("#expression");
   const keypad = document.querySelector(".keypad");
+  let current = "0";
+  let storedExpression = "";
+  let justEvaluated = false;
+  let errorState = false;
 function format(value) {
   return new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 10 }).format(value);
 }
