@@ -1,125 +1,63 @@
-# Arquitetura inicial
+# Arquitetura — equipe coordenada pelo ChatGPT
 
-## 1. Visão geral
+## 1. Decisão de arquitetura
 
-O projeto tem dois produtos separados:
+A equipe de sete funções será coordenada pelo próprio ChatGPT durante esta conversa. Não haverá integração com Groq, Gemini, OpenAI API ou outro provedor externo nesta etapa. Não precisamos pagar por chamadas de API para desenvolver a calculadora aqui.
 
-- **Calculadora:** aplicação estática executada no navegador, sem backend próprio.
-- **Plataforma multiagente:** aplicação Node.js + TypeScript que coordena modelos de IA, ferramentas de desenvolvimento, testes e auditorias.
+É importante distinguir:
+- Equipe de trabalho nesta conversa: o ChatGPT assume cada papel, executa as tarefas com as ferramentas disponíveis e registra decisões e evidências.
+- Agentes autônomos em software: seriam processos que chamam modelos por API e continuam executando fora da conversa. Isso não faz parte do escopo atual.
 
-A calculadora não depende do orquestrador para funcionar. O orquestrador é uma ferramenta de desenvolvimento e operação.
+Os sete papéis não são sete modelos independentes, não trabalham em segundo plano e não continuam executando quando a conversa termina. São responsabilidades especializadas aplicadas pelo ChatGPT, com revisões separadas por etapa.
 
-## 2. Componentes
+## 2. Os sete papéis
 
-### Orquestrador
+1. Gerente de Projeto: recebe o objetivo, divide em tarefas, define ordem, dependências e critérios de aceite.
+2. Arquiteto: escolhe a solução mais simples, define estrutura e registra decisões técnicas.
+3. Front-end: implementa HTML, CSS e JavaScript da calculadora.
+4. Back-end: avalia se existe necessidade real de servidor, API ou persistência. Não cria backend sem justificativa aprovada.
+5. Testador: executa testes independentes e apresenta resultados e falhas reproduzíveis.
+6. Revisor de Código: inspeciona código, segurança, acessibilidade, manutenção e possíveis regressões.
+7. Juiz/Auditor: confronta a entrega com os critérios e evidências; aprova ou reprova com justificativa e encaminha correções.
 
-Responsável por:
-- receber um objetivo e convertê-lo em tarefas verificáveis;
-- manter estado e histórico de execução;
-- selecionar o agente responsável por cada etapa;
-- fornecer contexto e ferramentas com permissões mínimas;
-- controlar orçamento, tentativas, tempo limite e cancelamento;
-- validar saídas estruturadas;
-- coordenar correções e produzir relatório final.
+## 3. Fluxo de trabalho
 
-### Adaptador de modelos
+1. Gerente planeja e define critérios verificáveis.
+2. Arquiteto valida ou corrige o plano.
+3. Back-end avalia a necessidade de serviços; a decisão inicial é manter a calculadora estática.
+4. Front-end implementa em branch isolada.
+5. Testador executa verificações.
+6. Revisor faz análise independente.
+7. Juiz decide com base nas evidências.
+8. Se houver reprovação, o Gerente abre tarefas de correção e o ciclo é repetido.
+9. A entrega aprovada é apresentada ao usuário em Pull Request.
+10. O usuário decide separadamente sobre merge e publicação.
 
-Interface independente do fornecedor de IA. Deve permitir trocar o provedor/modelo por configuração, sem alterar a lógica dos agentes. Chaves e endpoints privados são carregados exclusivamente do ambiente.
+O ChatGPT pode usar ferramentas de programação e GitHub disponíveis nesta conversa, mas deve relatar o que realmente executou e não afirmar que testes passaram sem executá-los.
 
-### Agentes
+## 4. Produtos separados
 
-1. **Gerente de Projeto:** transforma objetivos em tarefas, define dependências e acompanha progresso.
-2. **Arquiteto:** define componentes, contratos, padrões e decisões técnicas.
-3. **Front-end:** implementa a interface da calculadora.
-4. **Back-end:** avalia necessidades de serviços, integrações e persistência; não cria backend sem justificativa aprovada pelo Arquiteto.
-5. **Testador:** cria e executa testes independentes e relata falhas reproduzíveis.
-6. **Revisor de Código:** analisa legibilidade, manutenção, regressões e riscos.
-7. **Juiz/Auditor:** avalia evidências e critérios de aceite; aprova, reprova ou devolve com justificativa.
+- Calculadora: aplicação estática HTML/CSS/JavaScript, executada no navegador. Não precisa de backend para as operações básicas.
+- Ferramentas de apoio: o TypeScript existente é um protótipo de contratos, estados e fluxo simulado. Não é obrigatório para desenvolver a calculadora nem chama modelos reais.
 
-### Integração GitHub
+Não vamos construir uma plataforma autônoma de agentes só para conseguir desenvolver este protótipo. Isso adicionaria complexidade e custo sem benefício necessário.
 
-- Todo trabalho ocorre em branch isolada.
-- Alterações são aplicadas em workspace temporário e verificadas antes de commit.
-- O orquestrador pode abrir Pull Request após aprovação do Juiz.
-- Não há merge automático, deploy ou escrita na branch principal.
-- O token do GitHub deve ter somente permissões necessárias.
+## 5. Escopo da calculadora
 
-## 3. Fluxo de execução
+Operações: adição, subtração, multiplicação e divisão. Também deve oferecer limpar, apagar último dígito, decimais, sinal negativo e tratamento de divisão por zero.
 
-1. Entrada do objetivo.
-2. Gerente cria plano, tarefas, dependências e critérios de aceite.
-3. Arquiteto revisa o plano e registra decisões.
-4. Gerente libera tarefas para os agentes de implementação.
-5. Agente implementador trabalha em branch isolada.
-6. Testador executa verificações automatizadas e testes funcionais.
-7. Revisor realiza análise independente.
-8. Juiz avalia código, testes, revisão, critérios e riscos.
-9. Em caso de reprovação, gera tarefas de correção e retorna ao agente responsável.
-10. Ao atingir limite de tentativas ou orçamento, interrompe e solicita intervenção.
-11. Quando aprovado, prepara Pull Request para revisão humana.
-12. O usuário decide se integra e publica.
+A interface deve ser responsiva, acessível por teclado e utilizável em celular e desktop. O comportamento matemático será testado independentemente da interface.
 
-## 4. Estado das tarefas
+## 6. Governança e segurança
 
-Estados iniciais:
-`pending`, `planned`, `in_progress`, `testing`, `review`, `judge`, `rework`, `approved`, `blocked`, `cancelled`.
+- Trabalhar em branch isolada.
+- Preservar os outros projetos e arquivos do repositório.
+- Nunca gravar segredos ou chaves no código.
+- Não fazer merge na main sem autorização explícita.
+- Não publicar ou fazer deploy sem autorização explícita separada.
+- O Juiz pode reprovar qualquer entrega sem evidências suficientes.
+- O usuário mantém a decisão final.
 
-Toda transição deve registrar data, agente, motivo e evidências. Estados finais não podem ser alterados sem nova execução ou reabertura explícita.
+## 7. Futuro
 
-## 5. Contratos entre agentes
-
-As respostas dos agentes devem seguir schemas validados, não texto livre como única fonte de controle. Cada entrega deve incluir:
-- resumo;
-- arquivos afetados;
-- decisões e premissas;
-- testes executados e resultados;
-- riscos ou limitações;
-- próxima ação recomendada.
-
-O orquestrador valida os schemas e nunca executa comandos arbitrários sugeridos em texto livre.
-
-## 6. Stack proposta
-
-- Node.js LTS + TypeScript.
-- Zod para validação de entradas e saídas.
-- Vitest para testes unitários do orquestrador e da calculadora.
-- Playwright para testes de navegador.
-- GitHub Actions para execução sob demanda no MVP.
-- GitHub Pull Requests para revisão humana.
-- HTML, CSS e JavaScript para a calculadora.
-
-Dependências definitivas serão confirmadas na implementação, após verificar versões atuais e compatibilidade.
-
-## 7. Persistência e execução
-
-O primeiro MVP deve manter o estado em arquivos JSON versionáveis como artefatos de execução, sem adicionar banco de dados prematuramente. A arquitetura deve isolar a camada de persistência para permitir SQLite ou banco gerenciado caso execuções longas e concorrentes exijam isso.
-
-GitHub Actions será acionado manualmente no início. Não haverá execução contínua ou agendada até que limites de custo, cancelamento e segurança estejam comprovados.
-
-## 8. Observabilidade
-
-Cada execução terá identificador único e log estruturado contendo:
-- tarefa e agente;
-- modelo/provedor utilizado;
-- duração e tentativas;
-- tokens/custo estimado, quando disponível;
-- arquivos alterados;
-- resultados dos testes;
-- decisão do Juiz e justificativa.
-
-Nunca registrar chaves, tokens, dados privados ou conteúdo sensível desnecessário.
-
-## 9. Escopo funcional da calculadora
-
-Operações básicas: adição, subtração, multiplicação e divisão. Também deverá oferecer limpar, apagar último dígito, números decimais, sinal negativo e tratamento de divisão por zero.
-
-A interface será responsiva, acessível por teclado e utilizável em celular e desktop. O comportamento matemático será testado independentemente da interface.
-
-## 10. Fora do escopo inicial
-
-- Backend de produção para a calculadora.
-- Banco de dados remoto.
-- Agentes com acesso irrestrito ao repositório ou à infraestrutura.
-- Merge ou deploy automático.
-- Treinamento de modelo próprio.
-- Execução permanente em servidor.
+Somente se o usuário pedir execução autônoma fora do ChatGPT, avaliar uma plataforma de agentes com modelo/API, ferramentas restritas, persistência, limites e controles de custo. Essa decisão não deve ser antecipada nem presumida.
