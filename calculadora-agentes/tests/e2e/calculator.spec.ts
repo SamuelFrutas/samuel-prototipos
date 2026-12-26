@@ -12,7 +12,7 @@ test("calcula operações básicas pela tela", async ({ page }) => {
   await expect(page.locator("#result")).toHaveText("56");
 });
 
-test("aceita decimal com vírgula e divide corretamente", async ({ page }) => {
+test("aceita decimal com vírgula", async ({ page }) => {
   await page.getByRole("button", { name: "1", exact: true }).click();
   await page.getByRole("button", { name: ",", exact: true }).click();
   await page.getByRole("button", { name: "5", exact: true }).click();
@@ -22,6 +22,24 @@ test("aceita decimal com vírgula e divide corretamente", async ({ page }) => {
   await page.getByRole("button", { name: "5", exact: true }).click();
   await page.getByRole("button", { name: "Calcular resultado" }).click();
   await expect(page.locator("#result")).toHaveText("4");
+});
+
+
+test("divide números corretamente", async ({ page }) => {
+  await page.getByRole("button", { name: "9", exact: true }).click();
+  await page.getByRole("button", { name: "Dividir" }).click();
+  await page.getByRole("button", { name: "2", exact: true }).click();
+  await page.getByRole("button", { name: "Calcular resultado" }).click();
+  await expect(page.locator("#result")).toHaveText("4,5");
+});
+
+test("realiza subtração", async ({ page }) => {
+  await page.getByRole("button", { name: "9", exact: true }).click();
+  await page.getByRole("button", { name: "Subtrair" }).click();
+  await page.getByRole("button", { name: "1", exact: true }).click();
+  await page.getByRole("button", { name: "2", exact: true }).click();
+  await page.getByRole("button", { name: "Calcular resultado" }).click();
+  await expect(page.locator("#result")).toHaveText("-3");
 });
 
 test("mostra mensagem ao tentar dividir por zero", async ({ page }) => {
