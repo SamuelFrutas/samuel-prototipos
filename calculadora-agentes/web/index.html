@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <meta name="description" content="Calculadora simples, rápida e gratuita.">
+  <title>Calculadora</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="page">
+    <section class="calculator" aria-label="Calculadora">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">＋</span><div><strong>Calculadora</strong><small>Simples e prática</small></div></div>
+        <span class="status" aria-label="Pronta para usar"><i></i> Pronta</span>
+      </header>
+
+      <div class="display" aria-live="polite" aria-atomic="true">
+        <div class="expression" id="expression">&nbsp;</div>
+        <output class="result" id="result" aria-label="Visor" aria-live="off">0</output>
+      </div>
+
+      <div class="keypad" aria-label="Teclas da calculadora">
+        <button class="key utility" data-action="clear" type="button">AC</button>
+        <button class="key utility" data-action="sign" type="button" aria-label="Trocar sinal">+/−</button>
+        <button class="key utility" data-action="backspace" type="button" aria-label="Apagar último dígito">⌫</button>
+        <button class="key operator" data-operator="/" type="button" aria-label="Dividir">÷</button>
+
+        <button class="key" data-number="7" type="button">7</button>
+        <button class="key" data-number="8" type="button">8</button>
+        <button class="key" data-number="9" type="button">9</button>
+        <button class="key operator" data-operator="*" type="button" aria-label="Multiplicar">×</button>
+
+        <button class="key" data-number="4" type="button">4</button>
+        <button class="key" data-number="5" type="button">5</button>
+        <button class="key" data-number="6" type="button">6</button>
+        <button class="key operator" data-operator="-" type="button" aria-label="Subtrair">−</button>
+
+        <button class="key" data-number="1" type="button">1</button>
+        <button class="key" data-number="2" type="button">2</button>
+        <button class="key" data-number="3" type="button">3</button>
+        <button class="key operator" data-operator="+" type="button" aria-label="Somar">+</button>
+
+        <button class="key zero" data-number="0" type="button">0</button>
+        <button class="key" data-action="decimal" type="button">,</button>
+        <button class="key equals" data-action="equals" type="button" aria-label="Calcular resultado">=</button>
+      </div>
+      <footer class="footer">Feita para facilitar seu dia.</footer>
+    </section>
+    <p class="page-note">Calculadora gratuita · Funciona direto no navegador</p>
+  </main>
+</body>
+</html>

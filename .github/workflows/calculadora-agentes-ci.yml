@@ -1,0 +1,45 @@
+name: Calculadora Agentes CI
+
+on:
+  pull_request:
+    paths:
+      - "calculadora-agentes/**"
+      - ".github/workflows/calculadora-agentes-ci.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: calculadora-agentes-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: calculadora-agentes
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Dependency audit report
+        run: |
+          npm audit --json > /tmp/npm-audit.json || true
+          node -e 'const a=require("/tmp/npm-audit.json"); for (const [name,v] of Object.entries(a.vulnerabilities || {})) { console.log(name+" | "+v.severity+" | "+v.range+" | fix="+JSON.stringify(v.fixAvailable)); for (const x of v.via || []) if (typeof x === "object") console.log("  "+x.title+" "+x.url); }'
+      - name: Enforce dependency security
+        run: npm audit --audit-level=high
+      - name: Type check
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser tests
+        run: npm run test:e2e
