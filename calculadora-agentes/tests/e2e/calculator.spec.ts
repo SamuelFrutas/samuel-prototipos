@@ -16,7 +16,7 @@ test("aceita decimal com vírgula e divide corretamente", async ({ page }) => {
   await page.getByRole("button", { name: "1", exact: true }).click();
   await page.getByRole("button", { name: ",", exact: true }).click();
   await page.getByRole("button", { name: "5", exact: true }).click();
-  await page.getByRole("button", { name: "+", exact: true }).click();
+  await page.getByRole("button", { name: "Somar" }).click();
   await page.getByRole("button", { name: "2", exact: true }).click();
   await page.getByRole("button", { name: ",", exact: true }).click();
   await page.getByRole("button", { name: "5", exact: true }).click();
@@ -39,7 +39,7 @@ test("limpa, apaga e continua a partir do resultado", async ({ page }) => {
   await expect(page.locator("#result")).toHaveText("0");
   await page.getByRole("button", { name: "6", exact: true }).click();
   await page.getByRole("button", { name: "Calcular resultado" }).click();
-  await page.getByRole("button", { name: "+" }).click();
+  await page.getByRole("button", { name: "Somar" }).click();
   await page.getByRole("button", { name: "4", exact: true }).click();
   await page.getByRole("button", { name: "Calcular resultado" }).click();
   await expect(page.locator("#result")).toHaveText("10");
@@ -63,7 +63,7 @@ test("não cria rolagem horizontal em uma tela estreita", async ({ page }) => {
   }));
   expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
   await page.getByRole("button", { name: "2", exact: true }).click();
-  await page.getByRole("button", { name: "+", exact: true }).click();
+  await page.getByRole("button", { name: "Somar" }).click();
   await page.getByRole("button", { name: "3", exact: true }).click();
   await page.getByRole("button", { name: "Calcular resultado" }).click();
   await expect(page.locator("#result")).toHaveText("5");
