@@ -106,7 +106,8 @@ function appendNumber(number) {
 }
 function appendDecimal() {
   resetIfNeeded();
-  if (!current.includes(".")) current += ".";
+  const lastNumber = current.split(/[+*/-]/).pop() ?? "";
+  if (!lastNumber.includes(".")) current += lastNumber === "" ? "0." : ".";
   render();
 }
 function appendOperator(operator) {
