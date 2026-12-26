@@ -1,37 +1,47 @@
 # Calculadora com Agentes
 
-Projeto experimental para validar uma equipe de sete agentes de IA que planeja, implementa, testa, revisa e audita uma calculadora web simples.
-
-## Objetivo
-
-Construir uma calculadora funcional e, principalmente, um orquestrador reutilizável que coordene agentes especializados com autonomia controlada.
+Laboratório para construir uma calculadora web simples usando uma equipe de sete agentes especializados e um orquestrador reutilizável.
 
 ## Estado atual
 
-- [x] Planejamento inicial aprovado pelo usuário.
-- [x] Branch de trabalho criada: `setup/calculadora-agentes-architecture`.
-- [ ] Arquitetura e regras de governança documentadas.
-- [ ] Orquestrador implementado.
-- [ ] Agentes implementados e integrados.
-- [ ] Calculadora desenvolvida pelos agentes.
-- [ ] Testes e auditoria concluídos.
+- [x] Documentação inicial de arquitetura e governança.
+- [x] Branch isolada `setup/calculadora-agentes-architecture`.
+- [x] Projeto Node.js + TypeScript inicializado.
+- [x] Contratos Zod para tarefas e respostas dos agentes.
+- [x] Registro dos sete papéis especializados.
+- [x] Máquina de estados e fluxo inicial de coordenação.
+- [x] Provedor simulado para testar sem chave de API ou custo.
+- [x] Testes unitários iniciais.
+- [x] Workflow de CI para checagem de tipos e testes.
+- [ ] Adaptador de modelo real.
+- [ ] Ferramentas de código em workspace isolado.
+- [ ] Persistência e cancelamento de execuções.
+- [ ] Calculadora implementada e validada pelos agentes.
 
-## Estrutura planejada
+## Estrutura
 
-- `orquestrador/`: ciclo de execução, fila de tarefas, estado e integração com GitHub.
-- `agentes/`: instruções, contratos e responsabilidades dos sete agentes.
-- `calculadora/`: aplicação web independente.
-- `tarefas/`: especificações e critérios de aceite.
-- `testes/`: testes automatizados e cenários de validação.
-- `docs/`: decisões técnicas, segurança e operação.
+- `src/agents/`: papéis e instruções dos agentes.
+- `src/core/`: orquestração e máquina de estados.
+- `src/domain/`: schemas e contratos.
+- `src/providers/`: adaptadores de modelos (atualmente, somente mock).
+- `tests/`: testes automatizados.
+- `ARCHITECTURE.md`: desenho técnico.
+- `GOVERNANCE.md`: autonomia e limites.
+- `ROADMAP.md`: etapas e critérios de conclusão.
 
-## Princípios
+## Executar localmente
 
-1. Autonomia para planejar, programar, testar e corrigir dentro dos limites definidos.
-2. Nenhum agente pode publicar em produção, fazer deploy ou integrar alterações à branch principal.
-3. Toda mudança deve passar por testes, revisão e auditoria.
-4. O Juiz pode reprovar e devolver tarefas, com limite de tentativas.
-5. Segredos nunca podem ser gravados no repositório ou exibidos nos logs.
-6. Cada execução deve registrar decisões, alterações, testes, custos e motivo de aprovação/reprovação.
+Requer Node.js 20 ou superior.
 
-Consulte [ARCHITECTURE.md](./ARCHITECTURE.md), [ROADMAP.md](./ROADMAP.md) e [GOVERNANCE.md](./GOVERNANCE.md).
+```bash
+npm install
+npm run typecheck
+npm test
+npm run dev
+```
+
+A execução atual usa `MockProvider`: ela valida o encadeamento dos sete agentes com respostas simuladas. **Ainda não chama modelos de IA, não altera arquivos com agentes e não publica nada.**
+
+## Segurança
+
+Os agentes não têm acesso direto ao GitHub, shell ou deploy nesta etapa. Não há merge ou publicação automática. A integração real só será adicionada com permissões mínimas, workspace isolado, limites de custo e aprovação humana para merge/deploy.
