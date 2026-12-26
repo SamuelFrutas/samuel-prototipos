@@ -30,9 +30,10 @@ Usar o próprio ChatGPT como inteligência principal, coordenando os sete papéi
 
 ## Fase 4 — Verificação independente
 - [x] Criar testes automatizados para operações, decimais, sinal, precedência e divisão por zero.
-- [ ] Executar CI e validar teclado, celular e desktop.
-- [ ] Revisor inspeciona código, acessibilidade, segurança e regressões.
-- [ ] Juiz aprova ou reprova com justificativas e evidências.
+- [x] CI: checagem de tipos e testes automatizados aprovados.
+- [ ] Validar manualmente teclado, celular e desktop.
+- [x] Revisor inspeciona código, acessibilidade, segurança e regressões.
+- [x] Juiz/Auditor aprova a primeira versão com ressalva de validação manual em navegador.
 - [ ] Corrigir e repetir as verificações quando necessário.
 
 ## Fase 5 — Entrega
