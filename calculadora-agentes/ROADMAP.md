@@ -24,13 +24,13 @@ Usar o próprio ChatGPT como inteligência principal, coordenando os sete papéi
 - [ ] Juiz valida o plano antes da implementação.
 
 ## Fase 3 — Implementação
-- [ ] Front-end implementa a calculadora em HTML, CSS e JavaScript.
+- [x] Front-end implementa a calculadora em HTML, CSS e JavaScript.
 - [ ] Preservar os demais projetos do repositório.
 - [ ] Trabalhar em branch isolada e apresentar alterações em Pull Request.
 
 ## Fase 4 — Verificação independente
-- [ ] Testador verifica operações, decimais, sinal, limpar, apagar e divisão por zero.
-- [ ] Testar teclado, celular e desktop.
+- [x] Criar testes automatizados para operações, decimais, sinal, precedência e divisão por zero.
+- [ ] Executar CI e validar teclado, celular e desktop.
 - [ ] Revisor inspeciona código, acessibilidade, segurança e regressões.
 - [ ] Juiz aprova ou reprova com justificativas e evidências.
 - [ ] Corrigir e repetir as verificações quando necessário.
