@@ -41,7 +41,7 @@ test("limpa, apaga e continua a partir do resultado", async ({ page }) => {
   await page.getByRole("button", { name: "Calcular resultado" }).click();
   await page.getByRole("button", { name: "+" }).click();
   await page.getByRole("button", { name: "4", exact: true }).click();
-  await page.getByRole("button", { name: "=" }).click();
+  await page.getByRole("button", { name: "Calcular resultado" }).click();
   await expect(page.locator("#result")).toHaveText("10");
   await page.getByRole("button", { name: "AC" }).click();
   await expect(page.locator("#result")).toHaveText("0");
