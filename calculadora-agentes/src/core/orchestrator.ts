@@ -65,7 +65,7 @@ export class Orchestrator {
 
       let feedback: string | undefined;
       for (let cycle = 0; cycle <= this.config.maxCorrectionCycles; cycle += 1) {
-        task.attempts = cycle;
+        task.attempts = cycle + 1;
         await invoke("frontend-developer", feedback);
         status = transitionTask(status, "testing");
         const test = await invoke("tester");
