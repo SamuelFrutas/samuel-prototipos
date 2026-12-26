@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => {
 
 test("calcula operações básicas pela tela", async ({ page }) => {
   await page.getByRole("button", { name: "7", exact: true }).click();
-  await page.getByRole("button", { name: "×" }).click();
+  await page.getByRole("button", { name: "Multiplicar" }).click();
   await page.getByRole("button", { name: "8", exact: true }).click();
   await page.getByRole("button", { name: "=", exact: true }).click();
   await expect(page.locator("#result")).toHaveText("56");
@@ -26,7 +26,7 @@ test("aceita decimal com vírgula e divide corretamente", async ({ page }) => {
 
 test("mostra mensagem ao tentar dividir por zero", async ({ page }) => {
   await page.getByRole("button", { name: "8", exact: true }).click();
-  await page.getByRole("button", { name: "÷" }).click();
+  await page.getByRole("button", { name: "Dividir" }).click();
   await page.getByRole("button", { name: "0", exact: true }).click();
   await page.getByRole("button", { name: "=", exact: true }).click();
   await expect(page.locator("#result")).toHaveText("Erro");
@@ -55,7 +55,8 @@ test("responde ao teclado físico", async ({ page }) => {
   await expect(page.locator("#result")).toHaveText("0");
 });
 
-test("não cria rolagem horizontal no celular", async ({ page }) => {
+test("não cria rolagem horizontal em uma tela estreita", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
     content: document.documentElement.scrollWidth
@@ -66,4 +67,11 @@ test("não cria rolagem horizontal no celular", async ({ page }) => {
   await page.getByRole("button", { name: "3", exact: true }).click();
   await page.getByRole("button", { name: "=", exact: true }).click();
   await expect(page.locator("#result")).toHaveText("5");
+});
+
+test("permite resultado negativo", async ({ page }) => {
+  await page.getByRole("button", { name: "5", exact: true }).click();
+  await page.getByRole("button", { name: "Trocar sinal" }).click();
+  await page.getByRole("button", { name: "=", exact: true }).click();
+  await expect(page.locator("#result")).toHaveText("-5");
 });
