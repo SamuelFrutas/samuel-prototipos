@@ -4,7 +4,7 @@ import { MockProvider } from "./providers/mock-provider";
 async function main() {
   const orchestrator = new Orchestrator(new MockProvider(), {
     maxCorrectionCycles: 2,
-    maxAgentCalls: 12,
+    maxAgentCalls: 20,
     dryRun: true,
   });
 
