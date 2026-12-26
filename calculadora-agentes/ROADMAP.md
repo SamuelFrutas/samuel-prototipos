@@ -2,32 +2,36 @@
 
 ## Fase 0 — Preparação
 - [x] Criar branch de trabalho isolada.
-- [ ] Registrar arquitetura, governança e roadmap.
-- [ ] Definir estrutura inicial de pastas e convenções.
-- [ ] Confirmar estratégia de execução e segredos.
+- [x] Registrar arquitetura, governança e roadmap.
+- [x] Definir estrutura inicial de pastas e convenções.
+- [x] Definir stack e regras de proteção.
 
 ## Fase 1 — Fundação do orquestrador
-- [ ] Inicializar Node.js + TypeScript.
-- [ ] Criar configuração validada e variáveis de ambiente.
-- [ ] Definir contratos Zod para tarefas, mensagens e entregas.
-- [ ] Implementar máquina de estados e persistência inicial.
-- [ ] Implementar logs, timeout, cancelamento e limites de execução.
-- [ ] Criar testes unitários do núcleo.
+- [x] Inicializar Node.js + TypeScript.
+- [x] Definir contratos Zod para tarefas e respostas.
+- [x] Registrar os sete agentes e suas responsabilidades.
+- [x] Implementar máquina de estados.
+- [x] Implementar fluxo inicial de coordenação.
+- [x] Criar provedor simulado para testes sem API.
+- [x] Criar testes unitários iniciais.
+- [x] Criar CI para checagem de tipos e testes.
+- [ ] Adicionar persistência de execuções.
+- [ ] Adicionar timeout, cancelamento e limites de orçamento por execução.
+- [ ] Validar configuração por variáveis de ambiente.
 
-## Fase 2 — Agentes e coordenação
+## Fase 2 — Agentes e coordenação real
 - [ ] Implementar adaptador de provedor de IA.
-- [ ] Criar instruções e contratos para os sete agentes.
-- [ ] Implementar delegação, contexto e histórico.
-- [ ] Implementar revisão cruzada e Juiz.
-- [ ] Implementar ciclos limitados de correção.
-- [ ] Criar testes com provedor simulado, sem custo de API.
+- [ ] Implementar delegação com contexto e histórico persistente.
+- [ ] Implementar ciclos de correção com evidências.
+- [ ] Implementar limites de custo e telemetria.
+- [ ] Testar falhas de provedor, respostas inválidas e interrupções.
 
 ## Fase 3 — Ferramentas de desenvolvimento seguras
 - [ ] Criar workspace isolado por execução.
 - [ ] Definir allowlist de ferramentas e comandos.
 - [ ] Implementar leitura e alteração de arquivos com validação de caminhos.
-- [ ] Criar integração GitHub com permissões mínimas.
-- [ ] Garantir branch exclusiva e bloqueio de escrita em main.
+- [ ] Integrar GitHub com permissões mínimas e branch exclusiva.
+- [ ] Bloquear escrita em main, merge e deploy automáticos.
 - [ ] Preparar Pull Request sem merge automático.
 
 ## Fase 4 — Calculadora desenvolvida pelos agentes
@@ -52,4 +56,4 @@
 
 ## Critério de conclusão
 
-O MVP estará concluído quando a equipe conseguir receber uma tarefa, planejar, produzir uma calculadora funcional, executar testes, revisar, corrigir falhas limitadas, justificar a decisão do Juiz e preparar uma entrega auditável sem realizar publicação ou merge automático.
+A equipe deve receber uma tarefa, planejar, produzir uma calculadora funcional, executar testes independentes, revisar, corrigir falhas dentro dos limites, justificar a decisão do Juiz e preparar uma entrega auditável sem realizar merge ou publicação automática.
