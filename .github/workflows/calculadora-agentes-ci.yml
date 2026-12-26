@@ -33,6 +33,8 @@ jobs:
         run: |
           npm audit --json > /tmp/npm-audit.json || true
           node -e 'const a=require("/tmp/npm-audit.json"); for (const [name,v] of Object.entries(a.vulnerabilities || {})) { console.log(name+" | "+v.severity+" | "+v.range+" | fix="+JSON.stringify(v.fixAvailable)); for (const x of v.via || []) if (typeof x === "object") console.log("  "+x.title+" "+x.url); }'
+      - name: Enforce dependency security
+        run: npm audit --audit-level=high
       - name: Type check
         run: npm run typecheck
       - name: Unit tests
