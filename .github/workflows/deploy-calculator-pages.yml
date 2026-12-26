@@ -1,0 +1,38 @@
+name: Deploy calculator preview to GitHub Pages
+
+on:
+  push:
+    branches:
+      - preview/calculadora-github-pages
+    paths:
+      - 'calculadora-agentes/web/**'
+      - '.github/workflows/deploy-calculator-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-calculator-preview
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload calculator only
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: calculadora-agentes/web
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
