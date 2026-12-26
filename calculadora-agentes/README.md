@@ -1,47 +1,47 @@
-# Calculadora com Agentes
+# Calculadora com Equipe de Agentes
 
-Laboratório para construir uma calculadora web simples usando uma equipe de sete agentes especializados e um orquestrador reutilizável.
+Projeto para desenvolver uma calculadora web simples com sete funções especializadas, coordenadas pelo próprio ChatGPT durante o trabalho.
+
+## Decisão principal
+
+Não vamos contratar nem conectar APIs de IA externas nesta etapa. O ChatGPT será a inteligência usada nesta conversa para planejar, programar, testar, revisar e auditar o projeto.
+
+Isso é uma equipe de trabalho por funções, não sete modelos independentes executando em segundo plano. Os papéis não ficam ativos sozinhos quando a conversa termina. Se no futuro quisermos execução autônoma fora do ChatGPT, reavaliaremos essa necessidade separadamente.
+
+## Os sete papéis
+
+1. Gerente de Projeto: divide o objetivo em tarefas e acompanha o plano.
+2. Arquiteto: define a solução técnica e verifica se ela é simples e adequada.
+3. Front-end: implementa a interface e o comportamento da calculadora.
+4. Back-end: avalia integrações e serviços; para esta calculadora, deve justificar qualquer proposta de backend.
+5. Testador: verifica o funcionamento e registra falhas reproduzíveis.
+6. Revisor de Código: procura erros, regressões e problemas de manutenção.
+7. Juiz/Auditor: avalia as evidências, aprova ou reprova e exige correções.
 
 ## Estado atual
 
-- [x] Documentação inicial de arquitetura e governança.
-- [x] Branch isolada `setup/calculadora-agentes-architecture`.
-- [x] Projeto Node.js + TypeScript inicializado.
-- [x] Contratos Zod para tarefas e respostas dos agentes.
-- [x] Registro dos sete papéis especializados.
-- [x] Máquina de estados e fluxo inicial de coordenação.
-- [x] Provedor simulado para testar sem chave de API ou custo.
-- [x] Testes unitários iniciais.
-- [x] Workflow de CI para checagem de tipos e testes.
-- [ ] Adaptador de modelo real.
-- [ ] Ferramentas de código em workspace isolado.
-- [ ] Persistência e cancelamento de execuções.
-- [ ] Calculadora implementada e validada pelos agentes.
+- [x] Estrutura inicial em branch isolada.
+- [x] Documentação inicial e governança.
+- [x] Projeto Node.js + TypeScript de apoio.
+- [x] Contratos e fluxo simulado dos sete papéis.
+- [x] Testes iniciais e CI.
+- [ ] Ajustar o scaffold para deixar explícito que ele não precisa chamar APIs externas.
+- [ ] Especificar e implementar a calculadora web.
+- [ ] Testar, revisar e auditar a entrega.
+
+O código de orquestração existente é apenas um protótipo de fluxo e testes. Não representa sete IAs reais nem é necessário para o ChatGPT coordenar o trabalho nesta conversa.
+
+## Regra de segurança
+
+Todo trabalho no GitHub permanece em branch isolada e em Pull Request. Não fazer merge na main nem publicar/deploy sem autorização explícita do usuário. Nunca colocar chaves ou segredos no repositório.
 
 ## Estrutura
 
-- `src/agents/`: papéis e instruções dos agentes.
-- `src/core/`: orquestração e máquina de estados.
-- `src/domain/`: schemas e contratos.
-- `src/providers/`: adaptadores de modelos (atualmente, somente mock).
-- `tests/`: testes automatizados.
-- `ARCHITECTURE.md`: desenho técnico.
-- `GOVERNANCE.md`: autonomia e limites.
-- `ROADMAP.md`: etapas e critérios de conclusão.
-
-## Executar localmente
-
-Requer Node.js 20 ou superior.
-
-```bash
-npm install
-npm run typecheck
-npm test
-npm run dev
-```
-
-A execução atual usa `MockProvider`: ela valida o encadeamento dos sete agentes com respostas simuladas. **Ainda não chama modelos de IA, não altera arquivos com agentes e não publica nada.**
-
-## Segurança
-
-Os agentes não têm acesso direto ao GitHub, shell ou deploy nesta etapa. Não há merge ou publicação automática. A integração real só será adicionada com permissões mínimas, workspace isolado, limites de custo e aprovação humana para merge/deploy.
+- src/agents/: definição dos papéis.
+- src/core/: protótipo de fluxo.
+- src/domain/: contratos.
+- src/providers/: provedor simulado usado somente nos testes.
+- tests/: testes automatizados.
+- ARCHITECTURE.md: decisões técnicas.
+- GOVERNANCE.md: limites e aprovações.
+- ROADMAP.md: etapas do trabalho.
