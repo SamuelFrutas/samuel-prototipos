@@ -8,7 +8,7 @@ test("calcula operações básicas pela tela", async ({ page }) => {
   await page.getByRole("button", { name: "7", exact: true }).click();
   await page.getByRole("button", { name: "Multiplicar" }).click();
   await page.getByRole("button", { name: "8", exact: true }).click();
-  await page.getByRole("button", { name: "=", exact: true }).click();
+  await page.getByRole("button", { name: "Calcular resultado" }).click();
   await expect(page.locator("#result")).toHaveText("56");
 });
 
@@ -20,7 +20,7 @@ test("aceita decimal com vírgula e divide corretamente", async ({ page }) => {
   await page.getByRole("button", { name: "2", exact: true }).click();
   await page.getByRole("button", { name: ",", exact: true }).click();
   await page.getByRole("button", { name: "5", exact: true }).click();
-  await page.getByRole("button", { name: "=", exact: true }).click();
+  await page.getByRole("button", { name: "Calcular resultado" }).click();
   await expect(page.locator("#result")).toHaveText("4");
 });
 
@@ -28,17 +28,17 @@ test("mostra mensagem ao tentar dividir por zero", async ({ page }) => {
   await page.getByRole("button", { name: "8", exact: true }).click();
   await page.getByRole("button", { name: "Dividir" }).click();
   await page.getByRole("button", { name: "0", exact: true }).click();
-  await page.getByRole("button", { name: "=", exact: true }).click();
+  await page.getByRole("button", { name: "Calcular resultado" }).click();
   await expect(page.locator("#result")).toHaveText("Erro");
   await expect(page.locator("#expression")).toContainText("zero");
 });
 
 test("limpa, apaga e continua a partir do resultado", async ({ page }) => {
   await page.getByRole("button", { name: "9", exact: true }).click();
-  await page.getByRole("button", { name: "⌫" }).click();
+  await page.getByRole("button", { name: "Apagar último dígito" }).click();
   await expect(page.locator("#result")).toHaveText("0");
   await page.getByRole("button", { name: "6", exact: true }).click();
-  await page.getByRole("button", { name: "=", exact: true }).click();
+  await page.getByRole("button", { name: "Calcular resultado" }).click();
   await page.getByRole("button", { name: "+" }).click();
   await page.getByRole("button", { name: "4", exact: true }).click();
   await page.getByRole("button", { name: "=" }).click();
@@ -65,13 +65,13 @@ test("não cria rolagem horizontal em uma tela estreita", async ({ page }) => {
   await page.getByRole("button", { name: "2", exact: true }).click();
   await page.getByRole("button", { name: "+", exact: true }).click();
   await page.getByRole("button", { name: "3", exact: true }).click();
-  await page.getByRole("button", { name: "=", exact: true }).click();
+  await page.getByRole("button", { name: "Calcular resultado" }).click();
   await expect(page.locator("#result")).toHaveText("5");
 });
 
 test("permite resultado negativo", async ({ page }) => {
   await page.getByRole("button", { name: "5", exact: true }).click();
   await page.getByRole("button", { name: "Trocar sinal" }).click();
-  await page.getByRole("button", { name: "=", exact: true }).click();
+  await page.getByRole("button", { name: "Calcular resultado" }).click();
   await expect(page.locator("#result")).toHaveText("-5");
 });
