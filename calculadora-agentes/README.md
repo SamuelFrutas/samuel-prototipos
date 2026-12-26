@@ -26,14 +26,19 @@ Isso é uma equipe de trabalho por funções, não sete modelos independentes ex
 - [x] Contratos e fluxo simulado dos sete papéis.
 - [x] Testes iniciais e CI.
 - [ ] Ajustar o scaffold para deixar explícito que ele não precisa chamar APIs externas.
-- [ ] Especificar e implementar a calculadora web.
-- [ ] Testar, revisar e auditar a entrega.
+- [x] Implementar calculadora web responsiva em HTML, CSS e JavaScript.
+- [x] Adicionar testes automatizados do motor matemático.
+- [ ] Executar CI e concluir revisão independente do Juiz.
 
 O código de orquestração existente é apenas um protótipo de fluxo e testes. Não representa sete IAs reais nem é necessário para o ChatGPT coordenar o trabalho nesta conversa.
 
 ## Regra de segurança
 
 Todo trabalho no GitHub permanece em branch isolada e em Pull Request. Não fazer merge na main nem publicar/deploy sem autorização explícita do usuário. Nunca colocar chaves ou segredos no repositório.
+
+## Abrir a calculadora
+
+Abra `web/index.html` no navegador. A aplicação é estática e não precisa de servidor, instalação de dependências ou chave de API. Suporta mouse/toque e teclado, operações básicas, prioridade matemática, decimais, sinal negativo, apagar e divisão por zero.
 
 ## Estrutura
 
