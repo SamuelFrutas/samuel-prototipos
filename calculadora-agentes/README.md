@@ -28,7 +28,9 @@ Isso é uma equipe de trabalho por funções, não sete modelos independentes ex
 - [ ] Ajustar o scaffold para deixar explícito que ele não precisa chamar APIs externas.
 - [x] Implementar calculadora web responsiva em HTML, CSS e JavaScript.
 - [x] Adicionar testes automatizados do motor matemático.
-- [ ] Executar CI e concluir revisão independente do Juiz.
+- [x] CI aprovada: typecheck e testes automatizados passaram.
+- [x] Revisão de código e auditoria estática concluídas.
+- [ ] Validação manual em navegador e dispositivos reais.
 
 O código de orquestração existente é apenas um protótipo de fluxo e testes. Não representa sete IAs reais nem é necessário para o ChatGPT coordenar o trabalho nesta conversa.
 
