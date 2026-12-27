@@ -10,18 +10,19 @@ main{max-width:760px;margin:30px auto}.brand{color:#9db5d2;font-size:12px;letter
 </style>
 </head>
 <body><main><div class="brand">FERRAMENTA DE MIGRAÇÃO</div><section class="card">
-<h1>Clonador Firebase</h1><p>Copie documentos do Firestore do projeto Samuel Frutas e importe no Hortifruti Sabor Real.</p>
+<h1>Clonador Firebase</h1><p>Copie as coleções produtos e fazerpedido do Firestore do projeto Samuel Frutas e importe no Hortifruti Sabor Real.</p>
 <div class="flow"><div class="project"><small>ORIGEM</small><b>Samuel Frutas</b><small>samuel-frutas</small></div><div class="arrow">→</div><div class="project"><small>DESTINO</small><b>Hortifruti Sabor Real</b><small>hortifruti-sabor-real</small></div></div>
-<label for="collections">Coleções do Firestore para copiar (uma por linha ou separadas por vírgula)</label><textarea id="collections">produtos</textarea><div class="hint">Você pode acrescentar outras coleções conhecidas. O Firestore Web SDK não permite descobrir automaticamente todos os nomes das coleções.</div>
+<label for="collections">Coleções do Firestore para copiar (uma por linha ou separadas por vírgula)</label><textarea id="collections">produtos
+fazerpedido</textarea><div class="hint">Você pode acrescentar outras coleções conhecidas. O Firestore Web SDK não permite descobrir automaticamente todos os nomes das coleções.</div>
 <label for="destKey">Chave pública (apiKey) do novo projeto</label><input id="destKey" autocomplete="off" placeholder="Cole aqui a apiKey do app Web Hortifruti Sabor Real">
 <div class="hint">O ID do projeto de destino já está configurado. A chave fica somente nesta página, no seu navegador.</div>
 <div class="actions"><button id="copyBtn">1 · COPIAR DADOS</button><button id="sendBtn" class="secondary">2 · ENVIAR DADOS</button></div>
 <input id="fileInput" class="hidden" type="file" accept=".json,application/json">
 <div id="status" class="status">Aguardando. Primeiro copie os dados; depois selecione o arquivo exportado para enviar.</div>
-<div class="warning">Limites desta versão simples: migra documentos das coleções informadas no Firestore. Não migra usuários do Authentication, regras, índices, Hosting, Functions nem arquivos do Storage. As regras de segurança dos dois bancos precisam permitir leitura na origem e gravação no destino. A importação substitui documentos que tenham o mesmo ID no destino.</div>
+<div class="warning">Esta ferramenta copia os documentos das coleções produtos e fazerpedido (ou de outras coleções que você informar) no Firestore. Não migra usuários do Authentication, regras, índices, Hosting, Functions nem arquivos do Storage. As regras de segurança dos dois bancos precisam permitir leitura na origem e gravação no destino. A importação substitui documentos que tenham o mesmo ID no destino.</div>
 </section></main>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { initializeApp, getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getFirestore, collection, getDocs, doc, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 const sourceConfig={apiKey:"AIzaSyBLU3UNXuPGUFrpmV6syI80ynUHppupeNA",authDomain:"samuel-frutas.firebaseapp.com",projectId:"samuel-frutas",storageBucket:"samuel-frutas.firebasestorage.app",messagingSenderId:"475005081261",appId:"1:475005081261:web:314ac91f8b0578b995824"};
 const sourceApp=initializeApp(sourceConfig,"source-samuel-frutas");
@@ -55,7 +56,7 @@ $("fileInput").addEventListener("change",async e=>{
   const parsed=JSON.parse(await file.text());
   if(parsed.format!=="sabor-real-firestore-export-v1"||!parsed.collections)throw new Error("Arquivo inválido. Use o JSON gerado pelo botão COPIAR DADOS.");
   const destConfig={apiKey,authDomain:"hortifruti-sabor-real.firebaseapp.com",projectId:"hortifruti-sabor-real",appId:"1:474792135018:web:b72d6f7e707b27786b7d13"};
-  const destApp=initializeApp(destConfig,"destination-hortifruti-sabor-real");
+  let destApp;\n  try{destApp=getApp("destination-hortifruti-sabor-real");}\n  catch{destApp=initializeApp(destConfig,"destination-hortifruti-sabor-real");}
   const destDb=getFirestore(destApp);let total=0;
   const entries=Object.entries(parsed.collections);
   for(const [name,docs] of entries){
