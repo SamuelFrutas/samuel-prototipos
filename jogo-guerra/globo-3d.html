@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101923">
+<title>Guerra sem Fronteiras — Globo 3D</title>
+<link rel="stylesheet" href="https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Widgets/widgets.css">
+<style>
+:root{color-scheme:dark;--gold:#d9b66d;--panel:rgba(12,20,29,.91);--line:rgba(217,182,109,.45)}
+*{box-sizing:border-box}html,body,#app,#globe{width:100%;height:100%;margin:0;overflow:hidden}body{font:14px system-ui,Arial,sans-serif;background:#08121d;color:#f3ead7}
+#globe{position:absolute;inset:0}.cesium-viewer-bottom{display:none}.cesium-viewer-toolbar{top:76px;right:12px}
+.topbar{position:absolute;z-index:5;top:0;left:0;right:0;min-height:58px;padding:9px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(180deg,rgba(5,12,20,.96),rgba(5,12,20,.72));border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.brand{font-weight:800;letter-spacing:.08em;color:#f3d99e}.brand small{display:block;font-weight:500;letter-spacing:.16em;font-size:9px;color:#aebccc;margin-top:2px}
+.status{color:#b8c8d7;font-size:12px;text-align:right}.status strong{color:#e9cb86}
+.panel{position:absolute;z-index:5;top:78px;left:14px;width:min(310px,calc(100vw - 28px));padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 35px #0008;backdrop-filter:blur(12px)}
+.panel h1{font-size:16px;margin:0 0 8px;color:#f2dba9}.panel p{font-size:12px;line-height:1.5;color:#c0cbd5;margin:0 0 12px}
+#country{font-size:20px;font-weight:750;color:#fff;margin:5px 0 4px}.muted{font-size:11px;color:#9eafbe}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.actions button{border:1px solid #9d804d;border-radius:7px;padding:8px 10px;background:#273444;color:#f6e4bf;font-weight:650;cursor:pointer}.actions button:hover{background:#3a4c60}
+.legend{position:absolute;z-index:4;right:14px;bottom:16px;padding:9px 12px;border-radius:9px;background:var(--panel);border:1px solid var(--line);font-size:11px;color:#c7d2dc}
+#loading{position:absolute;z-index:8;inset:0;display:grid;place-items:center;background:#08121d;transition:opacity .4s}.loadbox{text-align:center;color:#e9d4a8}.spinner{width:34px;height:34px;border:3px solid #455361;border-top-color:#d9b66d;border-radius:50%;margin:0 auto 12px;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+#error{color:#ffb5a7;font-size:11px;line-height:1.4}
+@media(max-width:600px){.topbar{min-height:52px;padding:8px 11px}.brand{font-size:12px}.status{font-size:10px}.panel{top:65px;left:9px;padding:12px;width:min(265px,calc(100vw - 18px))}.panel h1{font-size:14px}#country{font-size:17px}.legend{right:9px;bottom:9px;font-size:10px}}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="globe"></div>
+ <header class="topbar"><div class="brand">GUERRA SEM FRONTEIRAS<small>SIMULAÇÃO GEOPOLÍTICA GLOBAL</small></div><div class="status"><strong>PROTÓTIPO 01</strong><br>Globo terrestre 3D</div></header>
+ <aside class="panel">
+  <h1>Centro de comando</h1>
+  <p>Explore o planeta, aproxime-se de uma região e selecione um país para consultar sua área geográfica.</p>
+  <div class="muted">PAÍS SELECIONADO</div><div id="country">Nenhum</div><div id="countryInfo" class="muted">Toque ou clique em um país no globo.</div>
+  <div class="actions"><button id="home">Visão mundial</button><button id="borders">Fronteiras: ligadas</button><button id="unit">Mostrar unidade</button></div>
+  <p id="error"></p>
+ </aside>
+ <div class="legend">● Unidade de demonstração &nbsp;|&nbsp; Contornos: países</div>
+ <div id="loading"><div class="loadbox"><div class="spinner"></div><strong>Preparando o planeta</strong><div class="muted">Carregando imagens e fronteiras geográficas…</div></div></div>
+</div>
+<script src="https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Cesium.js"></script>
+<script>
+(() => {
+ const $=id=>document.getElementById(id);
+ const viewer=new Cesium.Viewer('globe',{
+  animation:false,timeline:false,baseLayerPicker:false,geocoder:false,homeButton:false,
+  sceneModePicker:false,navigationHelpButton:false,fullscreenButton:false,infoBox:false,
+  selectionIndicator:false, shouldAnimate:true,
+  imageryProvider:new Cesium.UrlTemplateImageryProvider({
+   url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+   credit:'Imagery © Esri, Maxar, Earthstar Geographics'
+  })
+ });
+ viewer.scene.globe.enableLighting=true;
+ viewer.scene.globe.showGroundAtmosphere=true;
+ viewer.scene.skyAtmosphere.show=true;
+ viewer.scene.globe.depthTestAgainstTerrain=false;
+ viewer.scene.screenSpaceCameraController.minimumZoomDistance=120000;
+ viewer.scene.screenSpaceCameraController.maximumZoomDistance=35000000;
+ viewer.camera.setView({destination:Cesium.Cartesian3.fromDegrees(-35,-8,22000000)});
+ let countries=null,bordersVisible=true,unitVisible=false,selected=null;
+ const clearLoading=()=>{$('loading').style.opacity='0';setTimeout(()=>$('loading').remove(),450)};
+ const unit=viewer.entities.add({
+  id:'demo-unit',name:'Unidade militar demonstrativa',
+  position:Cesium.Cartesian3.fromDegrees(-43.2,-22.9,1200),
+  point:{pixelSize:13,color:Cesium.Color.fromCssColorString('#e4b84e'),outlineColor:Cesium.Color.BLACK,outlineWidth:2,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND},
+  label:{text:'UNIDADE DEMO',font:'bold 11px sans-serif',fillColor:Cesium.Color.WHITE,outlineColor:Cesium.Color.BLACK,outlineWidth:3,style:Cesium.LabelStyle.FILL_AND_OUTLINE,pixelOffset:new Cesium.Cartesian2(0,-22),distanceDisplayCondition:new Cesium.DistanceDisplayCondition(0,5000000)}
+ });
+ unit.show=false;
+ const handler=new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
+ handler.setInputAction(evt=>{
+  const picked=viewer.scene.pick(evt.position);
+  const entity=picked&&picked.id;
+  if(entity&&entity.properties&&entity.properties.countryName){
+   selected=entity;
+   const name=entity.properties.countryName.getValue();
+   $('country').textContent=name;
+   $('countryInfo').textContent='País identificado no mapa político. A próxima etapa adicionará dados, territórios e seleção militar.';
+   viewer.selectedEntity=entity;
+  }else if(!picked){viewer.selectedEntity=undefined;}
+ },Cesium.ScreenSpaceEventType.LEFT_CLICK);
+ $('home').onclick=()=>viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(-35,-8,22000000),duration:1.5});
+ $('borders').onclick=()=>{
+  bordersVisible=!bordersVisible;
+  if(countries)countries.show=bordersVisible;
+  $('borders').textContent='Fronteiras: '+(bordersVisible?'ligadas':'desligadas');
+ };
+ $('unit').onclick=()=>{
+  unitVisible=!unitVisible;unit.show=unitVisible;
+  $('unit').textContent=unitVisible?'Ocultar unidade':'Mostrar unidade';
+  if(unitVisible)viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(-43.2,-22.9,1800000),duration:1.5});
+ };
+ const geoUrl='https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson';
+ Cesium.GeoJsonDataSource.load(geoUrl,{stroke:Cesium.Color.fromCssColorString('#f1d28b').withAlpha(.9),strokeWidth:1.15,fill:Cesium.Color.fromCssColorString('#e6c77a').withAlpha(.035),clampToGround:true})
+ .then(ds=>{
+  countries=ds;viewer.dataSources.add(ds);
+  for(const e of ds.entities.values){
+   const p=e.properties||{};
+   const name=p.ADMIN||p.name||p.NAME||p.name_en;
+   if(name)e.properties.countryName=name;
+   if(e.polygon){e.polygon.material=Cesium.Color.fromCssColorString('#d8b66e').withAlpha(.035);e.polygon.outline=true;e.polygon.outlineColor=Cesium.Color.fromCssColorString('#e7d5a8');}
+  }
+  clearLoading();
+ }).catch(err=>{
+  clearLoading();$('error').textContent='Não foi possível carregar as fronteiras agora. O globo continua disponível. Verifique a conexão e recarregue a página.';
+  console.error(err);
+ });
+ window.addEventListener('resize',()=>viewer.resize());
+})();
+</script>
+</body>
+</html>
