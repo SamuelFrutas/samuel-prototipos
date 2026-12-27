@@ -34,7 +34,7 @@ const d3=await import('https://cdn.jsdelivr.net/npm/d3-geo@3/+esm');
 const topojson=await import('https://cdn.jsdelivr.net/npm/topojson-client@3/+esm');
 const feature=topojson.feature;
 progress(43,'Montando terreno','Gerando relevo e superfície do mapa');
-const loading=document.getElementById('loading');function progress(p,stage,detail){document.getElementById('loadPercent').textContent=p+'%';document.getElementById('loadRemaining').textContent='Faltam '+(100-p)+'%';document.getElementById('loadBar').style.width=p+'%';document.getElementById('loadStage').textContent=stage;document.getElementById('loadDetail').textContent=detail||'';}progress(8,'Iniciando motor 3D','Preparando câmera, iluminação e controles');
+progress(46,'Preparando motor de renderização','Configurando câmera, iluminação e controles');
 const host=document.getElementById('scene');const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc5d0);scene.fog=new THREE.Fog(0x9bc5d0,42,100);
 const camera=new THREE.PerspectiveCamera(43,innerWidth/innerHeight,.1,300);camera.position.set(0,26,28);
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;host.appendChild(renderer.domElement);
