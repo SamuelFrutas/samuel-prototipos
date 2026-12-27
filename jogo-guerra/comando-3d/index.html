@@ -50,10 +50,18 @@ const names={32:'ARGENTINA',68:'BOLÍVIA',76:'BRASIL',152:'CHILE',170:'COLÔMBIA
 const colors={32:0x6489b7,68:0xc19a53,76:0x3d8950,152:0xb75b4c,170:0xd3b34d,218:0x9871a8,328:0x5c9e85,600:0x9671a9,604:0xc17c43,740:0x65a78b,858:0x72a65d,862:0xb34d50,254:0x9c8cbb};
 const proj=d3.geoMercator().center([-60,-18]).scale(17.5).translate([0,0]);
 function xy(lon,lat){const p=proj([lon,lat]);return new THREE.Vector3(p[0],0,-p[1])}
-function terrainHeight(x,z){return .12+Math.max(0,Math.sin(x*.72+z*.31)*.12+Math.cos(z*.8-x*.22)*.10)+Math.max(0,(Math.sin(x*.25+z*.4)+Math.cos(z*.32))*0.16)}
+function terrainHeight(x,z){
+ const broad=Math.sin(x*.19+z*.11)*.34+Math.cos(z*.23-x*.13)*.26;
+ const detail=Math.sin(x*.73+z*.51)*.075+Math.cos(z*.91-x*.42)*.055+Math.sin((x+z)*1.65)*.025;
+ const ridge=Math.exp(-Math.pow((x+10.2)/2.35,2))*(.55+.32*Math.sin(z*.32)+.13*Math.cos(z*.71));
+ const foothills=Math.exp(-Math.pow((x+6.7)/3.4,2))*.19;
+ const plateau=Math.exp(-Math.pow((x-4.5)/5.8,2))*Math.max(0,Math.sin(z*.17+1))*.12;
+ return .08+broad+detail+ridge+foothills+plateau;
+}
 progress(22,'Construindo o terreno','Gerando relevo, solo e superfície do mapa');
 const groundGeo=new THREE.PlaneGeometry(46,43,150,140);groundGeo.rotateX(-Math.PI/2);const pos=groundGeo.attributes.position;for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);pos.setY(i,terrainHeight(x,z)-.1)}groundGeo.computeVertexNormals();
-const groundMat=new THREE.MeshStandardMaterial({color:0x56764a,roughness:1});const ground=new THREE.Mesh(groundGeo,groundMat);ground.receiveShadow=true;world.add(ground);
+const terrainCanvas=document.createElement('canvas');terrainCanvas.width=512;terrainCanvas.height=512;const tctx=terrainCanvas.getContext('2d');tctx.fillStyle='#657b4e';tctx.fillRect(0,0,512,512);for(let i=0;i<26000;i++){const v=70+Math.random()*75;tctx.fillStyle='rgba('+Math.floor(v*.72)+','+Math.floor(v)+','+Math.floor(v*.58)+','+(Math.random()*.22)+')';tctx.fillRect(Math.random()*512,Math.random()*512,1+Math.random()*5,1+Math.random()*4)}const terrainTexture=new THREE.CanvasTexture(terrainCanvas);terrainTexture.wrapS=terrainTexture.wrapT=THREE.RepeatWrapping;terrainTexture.repeat.set(5,5);terrainTexture.colorSpace=THREE.SRGBColorSpace;
+const groundMat=new THREE.MeshStandardMaterial({map:terrainTexture,color:0xffffff,roughness:1});const ground=new THREE.Mesh(groundGeo,groundMat);ground.receiveShadow=true;world.add(ground);
 const base=new THREE.Mesh(new THREE.PlaneGeometry(60,55),new THREE.MeshStandardMaterial({color:0x315c70,roughness:.95}));base.rotation.x=-Math.PI/2;base.position.y=-.45;world.add(base);
 // procedural terrain detail patches
 for(let i=0;i<220;i++){const x=(Math.random()-.5)*43,z=(Math.random()-.5)*39;const h=terrainHeight(x,z);const patch=new THREE.Mesh(new THREE.CircleGeometry(.12+Math.random()*.34,7),new THREE.MeshStandardMaterial({color:[0x496b40,0x66824c,0x887d55,0x456a4b][i%4],roughness:1}));patch.rotation.x=-Math.PI/2;patch.position.set(x,h+.015,z);patch.scale.y=.55;world.add(patch)}
@@ -86,7 +94,7 @@ function camoMaterial(base){
  return new THREE.MeshStandardMaterial({map:tex,color:0xffffff,roughness:.91,metalness:.08});
 }
 function makeTank(color){
- const g=new THREE.Group(),paint=camoMaterial(color),darkMat=new THREE.MeshStandardMaterial({color:0x171e1b,roughness:.98}),steel=new THREE.MeshStandardMaterial({color:0x4b5550,metalness:.72,roughness:.42}),rubber=new THREE.MeshStandardMaterial({color:0x101513,roughness:1}),glass=new THREE.MeshStandardMaterial({color:0x172e35,metalness:.55,roughness:.22});
+ const g=new THREE.Group();g.userData.rollingParts=[];const paint=camoMaterial(color),darkMat=new THREE.MeshStandardMaterial({color:0x171e1b,roughness:.98}),steel=new THREE.MeshStandardMaterial({color:0x4b5550,metalness:.72,roughness:.42}),rubber=new THREE.MeshStandardMaterial({color:0x101513,roughness:1}),glass=new THREE.MeshStandardMaterial({color:0x172e35,metalness:.55,roughness:.22});
  const add=(geo,mat,x,y,z,rx=0,ry=0,rz=0)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=true;o.receiveShadow=true;g.add(o);return o};
  const box=(w,h,d,m,x,y,z,bevel=0)=>add(new THREE.BoxGeometry(w,h,d,bevel||1,1,bevel||1),m,x,y,z);
  // chassis, sloped glacis, side skirts and detailed tracks
@@ -98,7 +106,7 @@ function makeTank(color){
   for(let i=0;i<7;i++){
    const z=-.73+i*.24;
    add(new THREE.CylinderGeometry(.145,.145,.11,20),rubber,side*.79,.29,z,0,0,Math.PI/2);
-   add(new THREE.CylinderGeometry(.075,.075,.115,16),steel,side*.795,.29,z,0,0,Math.PI/2);
+   add(new THREE.CylinderGeometry(.075,.075,.115,16),steel,side*.795,.29,z,0,0,Math.PI/2);g.userData.rollingParts.push(g.children[g.children.length-1]);
   }
   // individual track links along upper and lower runs
   for(let i=0;i<22;i++){const z=-.88+i*.082;box(.025,.045,.07,steel,side*.79,.52,z);box(.025,.045,.07,steel,side*.79,.08,z)}
@@ -121,7 +129,7 @@ function makeTank(color){
  return g;
 }
 function makeSoldiers(color){
- const g=new THREE.Group(),cloth=camoMaterial(color),web=new THREE.MeshStandardMaterial({color:0x303a30,roughness:1}),armor=new THREE.MeshStandardMaterial({color:0x3b463a,roughness:.92}),skin=new THREE.MeshStandardMaterial({color:0x98745d,roughness:.9}),boot=new THREE.MeshStandardMaterial({color:0x171d19,roughness:1}),metal=new THREE.MeshStandardMaterial({color:0x242b28,metalness:.48,roughness:.55}),lens=new THREE.MeshStandardMaterial({color:0x182b2b,metalness:.35,roughness:.25});
+ const g=new THREE.Group();g.userData.walkParts=[];const cloth=camoMaterial(color),web=new THREE.MeshStandardMaterial({color:0x303a30,roughness:1}),armor=new THREE.MeshStandardMaterial({color:0x3b463a,roughness:.92}),skin=new THREE.MeshStandardMaterial({color:0x98745d,roughness:.9}),boot=new THREE.MeshStandardMaterial({color:0x171d19,roughness:1}),metal=new THREE.MeshStandardMaterial({color:0x242b28,metalness:.48,roughness:.55}),lens=new THREE.MeshStandardMaterial({color:0x182b2b,metalness:.35,roughness:.25});
  const darkMat=new THREE.MeshStandardMaterial({color:0x171d1b,roughness:.9});
  const part=(p,geo,mat,x,y,z,rx=0,ry=0,rz=0)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=true;p.add(o);return o};
  const capsule=(p,r,len,mat,x,y,z,rx=0,rz=0)=>part(p,new THREE.CapsuleGeometry(r,len,5,10),mat,x,y,z,rx,0,rz);
@@ -161,12 +169,12 @@ function makeSoldiers(color){
   part(s,new THREE.CylinderGeometry(.018,.018,.07,8),darkMat,.13,.64,-.72,Math.PI/2);
   part(s,new THREE.BoxGeometry(.045,.035,.09),lens,.13,.69,-.32);
   part(s,new THREE.BoxGeometry(.07,.1,.09),metal,.13,.57,-.18);
-  s.position.set(x,0,z);g.add(s);
+  const legs=[],arms=[];s.traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.type==='CapsuleGeometry'){if(o.position.y<.42)legs.push(o);else if(o.position.y>.45&&o.position.y<.78)arms.push(o)}});g.userData.walkParts.push({legs,arms,phase:i*.9});s.position.set(x,0,z);g.add(s);
  }
  return g;
 }
 function makeAircraft(color){
- const g=new THREE.Group(),paint=camoMaterial(color),metal=new THREE.MeshStandardMaterial({color:0x59635e,metalness:.72,roughness:.35}),glass=new THREE.MeshStandardMaterial({color:0x193743,metalness:.55,roughness:.18}),darkMat=new THREE.MeshStandardMaterial({color:0x222a29,roughness:.8});
+ const g=new THREE.Group();g.userData.flight=true;const paint=camoMaterial(color),metal=new THREE.MeshStandardMaterial({color:0x59635e,metalness:.72,roughness:.35}),glass=new THREE.MeshStandardMaterial({color:0x193743,metalness:.55,roughness:.18}),darkMat=new THREE.MeshStandardMaterial({color:0x222a29,roughness:.8});
  const add=(geo,mat,x,y,z,rx=0,ry=0,rz=0)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=true;g.add(o);return o};
  // fuselage with nose cone, cockpit and tail
  add(new THREE.CylinderGeometry(.12,.2,1.65,16),paint,0,1.08,0,Math.PI/2);
@@ -186,7 +194,8 @@ function makeAircraft(color){
  return g;
 }
 function makeSelectionRing(){const ring=new THREE.Mesh(new THREE.RingGeometry(.72,.82,40),new THREE.MeshBasicMaterial({color:0x5aff79,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.05;return ring}
-const units=[];function addUnit(kind,team,x,z){const color=team==='BRASIL'?0x477d42:0x9b5142;const model=kind==='Tanque'?makeTank(color):kind==='Infantaria'?makeSoldiers(color):makeAircraft(color);const h=terrainHeight(x,z);model.position.set(x,h+.05,z);model.traverse(o=>{if(o.isMesh)o.castShadow=true});world.add(model);const ring=makeSelectionRing();ring.position.set(x,h+.035,z);ring.visible=false;world.add(ring);const u={kind,team,model,ring,hp:100,x,z,target:null,enemy:team!=='BRASIL',alive:true,attackTarget:null};units.push(u);return u}
+// Dados de animação por categoria: rodas/esteiras, marcha da infantaria e voo.
+const units=[];function addUnit(kind,team,x,z){const color=team==='BRASIL'?0x477d42:0x9b5142;const model=kind==='Tanque'?makeTank(color):kind==='Infantaria'?makeSoldiers(color):makeAircraft(color);const h=terrainHeight(x,z);model.position.set(x,h+.05,z);model.traverse(o=>{if(o.isMesh)o.castShadow=true});world.add(model);const ring=makeSelectionRing();ring.position.set(x,h+.035,z);ring.visible=false;world.add(ring);const u={kind,team,model,ring,hp:100,x,z,target:null,enemy:team!=='BRASIL',alive:true,attackTarget:null,walkTime:Math.random()*6,fireCooldown:0};units.push(u);return u}
 const tank1=addUnit('Tanque','BRASIL',1,-3),tank2=addUnit('Tanque','BRASIL',3,-4),inf1=addUnit('Infantaria','BRASIL',-1,-4),air1=addUnit('Avião','BRASIL',5,-6);
 const enemy1=addUnit('Tanque','BOLÍVIA',-5,1),enemy2=addUnit('Infantaria','BOLÍVIA',-3,2),enemy3=addUnit('Tanque','BOLÍVIA',-7,3);
 
@@ -202,7 +211,11 @@ document.getElementById('reset').onclick=()=>{camera.position.set(0,26,28);contr
 function pick(event){const rect=renderer.domElement.getBoundingClientRect();pointer.x=((event.clientX-rect.left)/rect.width)*2-1;pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const objs=[];for(const u of units)if(u.alive)u.model.traverse(o=>{if(o.isMesh)objs.push({obj:o,unit:u})});const hits=raycaster.intersectObjects(objs.map(x=>x.obj),false);if(hits.length){const u=objs.find(x=>x.obj===hits[0].object)?.unit;if(!u)return;if(mode==='attack'&&selected&&selected.team==='BRASIL'&&u.team!=='BRASIL'){selected.attackTarget=u;selected.target=null;orderCount++;mode='select';toast('Ordem de ataque enviada!');refresh();return}if(u.team==='BRASIL'){choose(u);mode='select';document.querySelectorAll('.commands button').forEach(b=>b.classList.remove('active'));return}choose(u);return}
 if(mode==='move'&&selected&&selected.team==='BRASIL'){const p=new THREE.Vector3();if(raycaster.ray.intersectPlane(groundPlane,p)){selected.target={x:p.x,z:p.z};selected.attackTarget=null;orderCount++;toast('Unidade recebeu ordem de movimento.');mode='select';document.querySelectorAll('.commands button').forEach(b=>b.classList.remove('active'));refresh()}}}
 renderer.domElement.addEventListener('pointerdown',pick);
-const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);for(const u of units){if(!u.alive)continue;if(u.target){const dx=u.target.x-u.x,dz=u.target.z-u.z,d=Math.hypot(dx,dz);if(d>.12){const step=Math.min(d,dt*(u.kind==='Tanque'?1.45:u.kind==='Infantaria'?.9:2.5));u.x+=dx/d*step;u.z+=dz/d*step;u.model.position.x=u.x;u.model.position.z=u.z;u.model.position.y=terrainHeight(u.x,u.z)+.05;u.ring.position.set(u.x,terrainHeight(u.x,u.z)+.035,u.z);u.model.rotation.y=Math.atan2(dx,dz)}else{u.target=null;orderCount=Math.max(0,orderCount-1);refresh()}}
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05),elapsed=clock.elapsedTime;for(const u of units){if(!u.alive)continue;u.walkTime+=dt;
+ if(u.kind==='Tanque'){for(const w of (u.model.userData.rollingParts||[]))w.rotation.x+=dt*(u.target?5:0.35);u.model.position.y=terrainHeight(u.x,u.z)+.05+Math.sin(elapsed*2.2+u.x)*.012}
+ if(u.kind==='Infantaria'){const moving=!!u.target||!!u.attackTarget;for(const squad of (u.model.userData.walkParts||[])){const swing=moving?Math.sin(u.walkTime*8+squad.phase)*.48:Math.sin(elapsed*1.7+squad.phase)*.025;for(let j=0;j<squad.legs.length;j++)squad.legs[j].rotation.x=swing*(j%2?1:-1);for(let j=0;j<squad.arms.length;j++)squad.arms[j].rotation.x=-swing*.45;}}
+ if(u.kind==='Avião'){u.model.position.y=terrainHeight(u.x,u.z)+.05+Math.sin(elapsed*1.8)*.12;u.model.rotation.z=u.target?Math.sin(elapsed*2)*.07:Math.sin(elapsed)*.018}
+ if(u.target){const dx=u.target.x-u.x,dz=u.target.z-u.z,d=Math.hypot(dx,dz);if(d>.12){const step=Math.min(d,dt*(u.kind==='Tanque'?1.45:u.kind==='Infantaria'?.9:2.5));u.x+=dx/d*step;u.z+=dz/d*step;u.model.position.x=u.x;u.model.position.z=u.z;u.model.position.y=terrainHeight(u.x,u.z)+.05;u.model.rotation.y=Math.atan2(dx,dz);u.ring.position.set(u.x,terrainHeight(u.x,u.z)+.035,u.z);const heading=Math.atan2(dx,dz);let delta=((heading-u.model.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;u.model.rotation.y+=delta*Math.min(1,dt*5)}else{u.target=null;orderCount=Math.max(0,orderCount-1);refresh()}}
 if(u.attackTarget&&u.attackTarget.alive){const e=u.attackTarget,d=Math.hypot(e.x-u.x,e.z-u.z);if(d>2.2){const dx=e.x-u.x,dz=e.z-u.z;u.x+=dx/d*dt*.65;u.z+=dz/d*dt*.65;u.model.position.x=u.x;u.model.position.z=u.z;u.model.position.y=terrainHeight(u.x,u.z)+.05}else{e.hp-=dt*7;if(Math.random()<.018){const flash=new THREE.Mesh(new THREE.SphereGeometry(.12,6,6),new THREE.MeshBasicMaterial({color:0xff9b38}));flash.position.set(e.x,terrainHeight(e.x,e.z)+.8,e.z);world.add(flash);setTimeout(()=>{world.remove(flash);flash.geometry.dispose();flash.material.dispose()},180)}if(e.hp<=0){e.alive=false;world.remove(e.model);world.remove(e.ring);u.attackTarget=null;orderCount=Math.max(0,orderCount-1);toast('Unidade inimiga neutralizada no cenário fictício.');refresh()}}}}
 controls.update();
 // Evita colisão visual entre nomes de países; os rótulos reaparecem ao aproximar o mapa.
