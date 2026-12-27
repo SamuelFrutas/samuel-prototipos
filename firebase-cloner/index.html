@@ -10,7 +10,7 @@ main{max-width:760px;margin:30px auto}.brand{color:#9db5d2;font-size:12px;letter
 </style>
 </head>
 <body><main><div class="brand">FERRAMENTA DE MIGRAÇÃO</div><section class="card">
-<h1>Clonador Firebase</h1><p>Copie as coleções produtos e fazerpedido do Firestore do projeto Samuel Frutas e importe no Hortifruti Sabor Real.</p>
+<h1>Clonador Firebase</h1><p>Copie as coleções produtos e fazerPedidoConfig do Firestore do projeto Samuel Frutas e importe no Hortifruti Sabor Real.</p>
 <div class="flow"><div class="project"><small>ORIGEM</small><b>Samuel Frutas</b><small>samuel-frutas</small></div><div class="arrow">→</div><div class="project"><small>DESTINO</small><b>Hortifruti Sabor Real</b><small>hortifruti-sabor-real</small></div></div>
 <label for="collections">Coleções do Firestore para copiar (uma por linha ou separadas por vírgula)</label><textarea id="collections">produtos
 fazerPedidoConfig</textarea><div class="hint">Você pode acrescentar outras coleções conhecidas. O Firestore Web SDK não permite descobrir automaticamente todos os nomes das coleções.</div>
@@ -26,7 +26,7 @@ window.addEventListener("unhandledrejection",e=>{const s=document.getElementById
 </script>
 <script type="module">
 import { initializeApp, getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getFirestore, collection, getDocs, doc, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getFirestore, collection, getDocs, getDoc, doc, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 const sourceConfig={apiKey:"AIzaSyBLU3UNXuPGUFrpmV6syI80ynUHppupeNA",authDomain:"samuel-frutas.firebaseapp.com",projectId:"samuel-frutas",storageBucket:"samuel-frutas.firebasestorage.app",messagingSenderId:"475005081261",appId:"1:475005081261:web:314ac91f8b0578b995824"};
 const sourceApp=initializeApp(sourceConfig,"source-samuel-frutas");
 const sourceDb=getFirestore(sourceApp);
@@ -42,8 +42,14 @@ $("copyBtn").addEventListener("click",async()=>{
   let total=0;log("Conectando ao projeto original...");
   for(const name of names){
    log("Copiando coleção: "+name+"...");
-   const snap=await getDocs(collection(sourceDb,name));
-   result.collections[name]=snap.docs.map(d=>({id:d.id,data:d.data()}));total+=snap.size;
+   if(name==="fazerPedidoConfig"){
+    const horarioSnap=await getDoc(doc(sourceDb,"fazerPedidoConfig","horarios"));
+    result.collections[name]=horarioSnap.exists()?[{id:horarioSnap.id,data:horarioSnap.data()}]:[];
+    total+=result.collections[name].length;
+   }else{
+    const snap=await getDocs(collection(sourceDb,name));
+    result.collections[name]=snap.docs.map(d=>({id:d.id,data:d.data()}));total+=snap.size;
+   }
   }
   const blob=new Blob([JSON.stringify(result,null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="samuel-frutas-firestore-export.json";a.click();URL.revokeObjectURL(url);
