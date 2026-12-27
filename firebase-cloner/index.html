@@ -54,7 +54,8 @@ $("fileInput").addEventListener("change",async e=>{
   const parsed=JSON.parse(await file.text());
   if(parsed.format!=="sabor-real-firestore-export-v1"||!parsed.collections)throw new Error("Arquivo inválido. Use o JSON gerado pelo botão COPIAR DADOS.");
   const destConfig={apiKey:"AIzaSyAhLnE5KCMic5epY60Fv0LydM9xYxLPe84",authDomain:"hortifruti-sabor-real.firebaseapp.com",projectId:"hortifruti-sabor-real",appId:"1:474792135018:web:b72d6f7e707b27786b7d13"};
-  let destApp;\n  try{destApp=getApp("destination-hortifruti-sabor-real");}\n  catch{destApp=initializeApp(destConfig,"destination-hortifruti-sabor-real");}
+  let destApp;
+  try{destApp=getApp("destination-hortifruti-sabor-real");}\n  catch{destApp=initializeApp(destConfig,"destination-hortifruti-sabor-real");}
   const destDb=getFirestore(destApp);let total=0;
   const entries=Object.entries(parsed.collections);
   for(const [name,docs] of entries){
@@ -66,7 +67,7 @@ $("fileInput").addEventListener("change",async e=>{
    }
   }
   log("Importação concluída!\nColeções: "+entries.length+"\nDocumentos enviados: "+total+"\nConfira os dados no Firestore do Hortifruti Sabor Real.");
- }catch(e){log("Falha na importação.\n"+(e.code||"")+" "+e.message+"\nVerifique a apiKey, o projeto de destino e as regras de gravação.");}
+ }catch(e){log("Falha na importação.\n"+(e.code||"")+" "+e.message+"\nVerifique o projeto de destino e as regras de gravação.");}
  finally{btn.disabled=false;e.target.value=""}
 });
 </script></body></html>
