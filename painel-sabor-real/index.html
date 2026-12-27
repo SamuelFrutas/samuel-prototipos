@@ -86,7 +86,8 @@ let editingCard=null, unitTypes=[{name:'Unidade',abbr:'UN'},{name:'Quilograma',a
 function showSettingsPanel(name){document.querySelector('.settings-menu').hidden=true;document.querySelectorAll('.settings-panel').forEach(p=>p.hidden=p.id!=='settings-'+name);}
 document.querySelectorAll('[data-settings-tab]').forEach(b=>b.addEventListener('click',()=>showSettingsPanel(b.dataset.settingsTab)));
 document.querySelectorAll('[data-settings-back]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.settings-panel').forEach(p=>p.hidden=true);document.querySelector('.settings-menu').hidden=false;}));
-\nfunction showPage(name){Object.entries(pages).forEach(([k,v])=>v.hidden=k!==name);editorPage.hidden=true;document.getElementById('crumb').textContent=name==='products'?'Produtos':'Configurações';document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===name));window.scrollTo(0,0)}
+
+function showPage(name){Object.entries(pages).forEach(([k,v])=>v.hidden=k!==name);editorPage.hidden=true;document.getElementById('crumb').textContent=name==='products'?'Produtos':'Configurações';document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===name));window.scrollTo(0,0)}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 function measureOptions(){return [...new Set(unitTypes.map(u=>u.abbr))]}
 function measureSelect(selected='Un'){return measureOptions().map(u=>`<option value="${u}" ${u===selected?'selected':''}>${u}</option>`).join('')}
