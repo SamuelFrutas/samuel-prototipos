@@ -16,7 +16,7 @@
 <div class="help" id="help">1. Selecione um tanque ou grupo.<br>2. Escolha <b>MOVER</b> e toque no terreno.<br>3. Escolha <b>ATACAR</b> e toque em uma unidade inimiga.</div>
 <div class="mini">RODAR: arraste · APROXIMAR: pinça/scroll · CENÁRIO FICTÍCIO</div>
 <div class="commands"><button id="move">➜ MOVER</button><button id="attack">◎ ATACAR</button><button id="stop">Ⅱ PARAR</button><button id="reset">⟲ CENTRALIZAR</button></div><div class="toast" id="toast"></div>
-<div id="loading"><div>GUERRA <span style="color:#e7bd62">SEM FRONTEIRAS</span><div style="font-size:10px;color:#8fa4ad">VERSÃO DE DIAGNÓSTICO 3</div></div><div id="loadPercent">0%</div><div class="track"><i id="loadBar"></i></div><div id="loadStage">Iniciando o jogo...</div><div id="loadRemaining" style="font-size:12px;color:#b8c6cc">Faltam 100%</div><div id="loadDetail">Preparando os sistemas gráficos</div></div>
+<div id="loading"><div>GUERRA <span style="color:#e7bd62">SEM FRONTEIRAS</span><div style="font-size:10px;color:#8fa4ad">VERSÃO DE DIAGNÓSTICO 4</div></div><div id="loadPercent">0%</div><div class="track"><i id="loadBar"></i></div><div id="loadStage">Iniciando o jogo...</div><div id="loadRemaining" style="font-size:12px;color:#b8c6cc">Faltam 100%</div><div id="loadDetail">Preparando os sistemas gráficos</div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 const loading=document.getElementById('loading');
@@ -86,15 +86,15 @@ function camoMaterial(base){
  return new THREE.MeshStandardMaterial({map:tex,color:0xffffff,roughness:.91,metalness:.08});
 }
 function makeTank(color){
- const g=new THREE.Group(),paint=camoMaterial(color),dark=new THREE.MeshStandardMaterial({color:0x171e1b,roughness:.98}),steel=new THREE.MeshStandardMaterial({color:0x4b5550,metalness:.72,roughness:.42}),rubber=new THREE.MeshStandardMaterial({color:0x101513,roughness:1}),glass=new THREE.MeshStandardMaterial({color:0x172e35,metalness:.55,roughness:.22});
+ const g=new THREE.Group(),paint=camoMaterial(color),darkMat=new THREE.MeshStandardMaterial({color:0x171e1b,roughness:.98}),steel=new THREE.MeshStandardMaterial({color:0x4b5550,metalness:.72,roughness:.42}),rubber=new THREE.MeshStandardMaterial({color:0x101513,roughness:1}),glass=new THREE.MeshStandardMaterial({color:0x172e35,metalness:.55,roughness:.22});
  const add=(geo,mat,x,y,z,rx=0,ry=0,rz=0)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=true;o.receiveShadow=true;g.add(o);return o};
  const box=(w,h,d,m,x,y,z,bevel=0)=>add(new THREE.BoxGeometry(w,h,d,bevel||1,1,bevel||1),m,x,y,z);
  // chassis, sloped glacis, side skirts and detailed tracks
- box(1.25,.34,1.78,dark,0,.43,0);box(1.12,.28,1.52,paint,0,.58,.04);
+ box(1.25,.34,1.78,darkMat,0,.43,0);box(1.12,.28,1.52,paint,0,.58,.04);
  const glacis=box(1.12,.13,.5,paint,0,.68,-.66);glacis.rotation.x=-.22;
  for(const side of [-1,1]){
   box(.12,.38,1.7,paint,side*.63,.38,0);
-  const track=add(new THREE.BoxGeometry(.17,.43,1.83),dark,side*.69,.3,0);
+  const track=add(new THREE.BoxGeometry(.17,.43,1.83),darkMat,side*.69,.3,0);
   for(let i=0;i<7;i++){
    const z=-.73+i*.24;
    add(new THREE.CylinderGeometry(.145,.145,.11,20),rubber,side*.79,.29,z,0,0,Math.PI/2);
@@ -109,20 +109,20 @@ function makeTank(color){
  const turret=box(.78,.31,.84,paint,0,.94,.08,2);turret.rotation.x=-.04;
  const mantlet=box(.3,.23,.3,paint,0,.96,-.42);
  add(new THREE.CylinderGeometry(.085,.105,1.05,16),steel,0,.98,-.94,Math.PI/2);
- add(new THREE.CylinderGeometry(.12,.12,.15,16),dark,0,.98,-1.48,Math.PI/2);
- box(.13,.08,.3,dark,0,.83,-.5);
+ add(new THREE.CylinderGeometry(.12,.12,.15,16),darkMat,0,.98,-1.48,Math.PI/2);
+ box(.13,.08,.3,darkMat,0,.83,-.5);
  // commander hatch, optics, smoke launchers, lights and tow hooks
  add(new THREE.CylinderGeometry(.14,.14,.055,16),steel,.24,1.12,.22);
- add(new THREE.CylinderGeometry(.105,.105,.05,16),dark,-.22,1.12,.18);
+ add(new THREE.CylinderGeometry(.105,.105,.05,16),darkMat,-.22,1.12,.18);
  for(const x of [-.31,.31]){add(new THREE.CylinderGeometry(.035,.035,.1,10),glass,x,1.13,-.03);for(let i=0;i<4;i++)add(new THREE.CylinderGeometry(.025,.025,.18,8),steel,x*1.25,.91,.25+i*.1,0,0,Math.PI/2)}
  for(const x of [-.47,.47]){add(new THREE.CylinderGeometry(.07,.07,.06,12),glass,x,.57,-.88,Math.PI/2);box(.12,.12,.1,steel,x,.45,.91)}
  // rear engine deck vents
- for(let i=0;i<6;i++)box(.06,.025,.34,dark,-.3+i*.12,.75,.58);
+ for(let i=0;i<6;i++)box(.06,.025,.34,darkMat,-.3+i*.12,.75,.58);
  return g;
 }
 function makeSoldiers(color){
  const g=new THREE.Group(),cloth=camoMaterial(color),web=new THREE.MeshStandardMaterial({color:0x303a30,roughness:1}),armor=new THREE.MeshStandardMaterial({color:0x3b463a,roughness:.92}),skin=new THREE.MeshStandardMaterial({color:0x98745d,roughness:.9}),boot=new THREE.MeshStandardMaterial({color:0x171d19,roughness:1}),metal=new THREE.MeshStandardMaterial({color:0x242b28,metalness:.48,roughness:.55}),lens=new THREE.MeshStandardMaterial({color:0x182b2b,metalness:.35,roughness:.25});
- const dark=new THREE.MeshStandardMaterial({color:0x171d1b,roughness:.9});
+ const darkMat=new THREE.MeshStandardMaterial({color:0x171d1b,roughness:.9});
  const part=(p,geo,mat,x,y,z,rx=0,ry=0,rz=0)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=true;p.add(o);return o};
  const capsule=(p,r,len,mat,x,y,z,rx=0,rz=0)=>part(p,new THREE.CapsuleGeometry(r,len,5,10),mat,x,y,z,rx,0,rz);
  for(let i=0;i<4;i++){
@@ -156,9 +156,9 @@ function makeSoldiers(color){
   // detailed service rifle: stock, receiver, handguard, barrel, magazine, optic
   part(s,new THREE.BoxGeometry(.045,.055,.19),metal,.13,.61,-.13,.12);
   part(s,new THREE.BoxGeometry(.055,.075,.2),metal,.13,.62,-.3);
-  part(s,new THREE.BoxGeometry(.04,.11,.07),dark,.13,.54,-.29,-.22);
+  part(s,new THREE.BoxGeometry(.04,.11,.07),darkMat,.13,.54,-.29,-.22);
   part(s,new THREE.CylinderGeometry(.012,.012,.32,8),metal,.13,.64,-.54,Math.PI/2);
-  part(s,new THREE.CylinderGeometry(.018,.018,.07,8),dark,.13,.64,-.72,Math.PI/2);
+  part(s,new THREE.CylinderGeometry(.018,.018,.07,8),darkMat,.13,.64,-.72,Math.PI/2);
   part(s,new THREE.BoxGeometry(.045,.035,.09),lens,.13,.69,-.32);
   part(s,new THREE.BoxGeometry(.07,.1,.09),metal,.13,.57,-.18);
   s.position.set(x,0,z);g.add(s);
@@ -166,7 +166,7 @@ function makeSoldiers(color){
  return g;
 }
 function makeAircraft(color){
- const g=new THREE.Group(),paint=camoMaterial(color),metal=new THREE.MeshStandardMaterial({color:0x59635e,metalness:.72,roughness:.35}),glass=new THREE.MeshStandardMaterial({color:0x193743,metalness:.55,roughness:.18}),dark=new THREE.MeshStandardMaterial({color:0x222a29,roughness:.8});
+ const g=new THREE.Group(),paint=camoMaterial(color),metal=new THREE.MeshStandardMaterial({color:0x59635e,metalness:.72,roughness:.35}),glass=new THREE.MeshStandardMaterial({color:0x193743,metalness:.55,roughness:.18}),darkMat=new THREE.MeshStandardMaterial({color:0x222a29,roughness:.8});
  const add=(geo,mat,x,y,z,rx=0,ry=0,rz=0)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=true;g.add(o);return o};
  // fuselage with nose cone, cockpit and tail
  add(new THREE.CylinderGeometry(.12,.2,1.65,16),paint,0,1.08,0,Math.PI/2);
@@ -179,10 +179,10 @@ function makeAircraft(color){
  add(new THREE.BoxGeometry(.72,.07,.25),paint,0,1.1,.77);
  add(new THREE.BoxGeometry(.08,.38,.32),paint,0,1.27,.77);
  // twin engines, intakes, pylons and external stores
- for(const x of [-.28,.28]){add(new THREE.CylinderGeometry(.095,.11,.95,12),dark,x,.94,.25,Math.PI/2);add(new THREE.CylinderGeometry(.12,.12,.05,16),metal,x,.94,.73,Math.PI/2);add(new THREE.CylinderGeometry(.07,.09,.22,12),dark,x,.88,-.05,Math.PI/2)}
+ for(const x of [-.28,.28]){add(new THREE.CylinderGeometry(.095,.11,.95,12),darkMat,x,.94,.25,Math.PI/2);add(new THREE.CylinderGeometry(.12,.12,.05,16),metal,x,.94,.73,Math.PI/2);add(new THREE.CylinderGeometry(.07,.09,.22,12),darkMat,x,.88,-.05,Math.PI/2)}
  for(const x of [-.82,-.48,.48,.82]){add(new THREE.BoxGeometry(.07,.12,.25),metal,x,.88,.12);add(new THREE.CylinderGeometry(.035,.055,.42,10),metal,x,.79,.15,Math.PI/2)}
  // landing gear and wheels
- for(const x of [-.42,.42]){add(new THREE.CylinderGeometry(.025,.025,.32,8),metal,x,.72,.36);add(new THREE.CylinderGeometry(.07,.07,.045,12),dark,x,.56,.36,0,0,Math.PI/2)}
+ for(const x of [-.42,.42]){add(new THREE.CylinderGeometry(.025,.025,.32,8),metal,x,.72,.36);add(new THREE.CylinderGeometry(.07,.07,.045,12),darkMat,x,.56,.36,0,0,Math.PI/2)}
  return g;
 }
 function makeSelectionRing(){const ring=new THREE.Mesh(new THREE.RingGeometry(.72,.82,40),new THREE.MeshBasicMaterial({color:0x5aff79,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.05;return ring}
