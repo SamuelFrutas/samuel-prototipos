@@ -122,6 +122,7 @@ function makeTank(color){
 }
 function makeSoldiers(color){
  const g=new THREE.Group(),cloth=camoMaterial(color),web=new THREE.MeshStandardMaterial({color:0x303a30,roughness:1}),armor=new THREE.MeshStandardMaterial({color:0x3b463a,roughness:.92}),skin=new THREE.MeshStandardMaterial({color:0x98745d,roughness:.9}),boot=new THREE.MeshStandardMaterial({color:0x171d19,roughness:1}),metal=new THREE.MeshStandardMaterial({color:0x242b28,metalness:.48,roughness:.55}),lens=new THREE.MeshStandardMaterial({color:0x182b2b,metalness:.35,roughness:.25});
+ const dark=new THREE.MeshStandardMaterial({color:0x171d1b,roughness:.9});
  const part=(p,geo,mat,x,y,z,rx=0,ry=0,rz=0)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=true;p.add(o);return o};
  const capsule=(p,r,len,mat,x,y,z,rx=0,rz=0)=>part(p,new THREE.CapsuleGeometry(r,len,5,10),mat,x,y,z,rx,0,rz);
  for(let i=0;i<4;i++){
