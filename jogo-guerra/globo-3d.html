@@ -18,7 +18,7 @@
 #country{font-size:20px;font-weight:750;color:#fff;margin:5px 0 4px}.muted{font-size:11px;color:#9eafbe}
 .actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.actions button{border:1px solid #9d804d;border-radius:7px;padding:8px 10px;background:#273444;color:#f6e4bf;font-weight:650;cursor:pointer}.actions button:hover{background:#3a4c60}
 .legend{position:absolute;z-index:4;right:14px;bottom:16px;padding:9px 12px;border-radius:9px;background:var(--panel);border:1px solid var(--line);font-size:11px;color:#c7d2dc}
-#loading{position:absolute;z-index:8;inset:0;display:grid;place-items:center;background:#08121d;transition:opacity .4s}.loadbox{text-align:center;color:#e9d4a8}.spinner{width:34px;height:34px;border:3px solid #455361;border-top-color:#d9b66d;border-radius:50%;margin:0 auto 12px;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+#loading{position:absolute;z-index:8;inset:0;display:grid;place-items:center;background:#08121d;transition:opacity .4s}.loadbox{text-align:center;color:#e9d4a8}.progress{width:min(300px,72vw);height:9px;margin:16px auto 10px;background:#344250;border:1px solid #667788;border-radius:20px;overflow:hidden;box-shadow:inset 0 1px 3px #0008}.progress span{display:block;width:38%;height:100%;border-radius:20px;background:linear-gradient(90deg,#a77d37,#f2d58e,#d9b66d);animation:loadingBar 1.5s ease-in-out infinite}@keyframes loadingBar{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
 #error{color:#ffb5a7;font-size:11px;line-height:1.4}
 @media(max-width:600px){.topbar{min-height:52px;padding:8px 11px}.brand{font-size:12px}.status{font-size:10px}.panel{top:65px;left:9px;padding:12px;width:min(265px,calc(100vw - 18px))}.panel h1{font-size:14px}#country{font-size:17px}.legend{right:9px;bottom:9px;font-size:10px}}
 </style>
@@ -35,7 +35,7 @@
   <p id="error"></p>
  </aside>
  <div class="legend">● Unidade de demonstração &nbsp;|&nbsp; Contornos: países</div>
- <div id="loading"><div class="loadbox"><div class="spinner"></div><strong>Preparando o planeta</strong><div class="muted">Carregando imagens e fronteiras geográficas…</div></div></div>
+ <div id="loading"><div class="loadbox"><strong>Preparando o planeta</strong><div class="progress" role="progressbar" aria-label="Carregando o globo"><span></span></div><div class="muted">Carregando imagens e fronteiras geográficas…</div></div></div>
 </div>
 <script src="https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Cesium.js"></script>
 <script>
