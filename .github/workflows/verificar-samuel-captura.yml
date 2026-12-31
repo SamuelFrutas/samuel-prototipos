@@ -1,0 +1,54 @@
+name: Verificar e empacotar Samuel Captura
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "samuel-captura/Verificar-SamuelCaptura.ps1"
+      - "samuel-captura/SEGURANCA.md"
+      - ".github/workflows/verificar-samuel-captura.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: windows-latest
+    steps:
+      - name: Baixar release oficial
+        shell: pwsh
+        run: |
+          $url = "https://github.com/zanopyth/Snap-Tool/releases/download/v1.2.0/SnapTool-v1.2.0-win-x64.exe"
+          Invoke-WebRequest -Uri $url -OutFile "$env:RUNNER_TEMP\SnapTool-v1.2.0-win-x64.exe"
+      - name: Conferir SHA-256 publicado
+        shell: pwsh
+        run: |
+          $file = "$env:RUNNER_TEMP\SnapTool-v1.2.0-win-x64.exe"
+          $expected = "8724f31118f98aeed4ee3ac0effb35f24f8967a28ce7184726b4a00c5031f4ea"
+          $actual = (Get-FileHash $file -Algorithm SHA256).Hash.ToLowerInvariant()
+          Write-Host "SHA256: $actual"
+          if ($actual -ne $expected) { throw "Hash diferente do release oficial. Arquivo reprovado." }
+      - name: Análise Microsoft Defender
+        shell: pwsh
+        run: |
+          Update-MpSignature
+          Start-MpScan -ScanType CustomScan -ScanPath "$env:RUNNER_TEMP\SnapTool-v1.2.0-win-x64.exe"
+          $status = Get-MpThreatDetection
+          if ($status | Where-Object { $_.Resources -match "SnapTool-v1.2.0-win-x64.exe" }) {
+            throw "Microsoft Defender registrou detecção associada ao arquivo."
+          }
+      - name: Registrar assinatura Authenticode
+        shell: pwsh
+        run: |
+          $sig = Get-AuthenticodeSignature "$env:RUNNER_TEMP\SnapTool-v1.2.0-win-x64.exe"
+          Write-Host "Authenticode: $($sig.Status)"
+          if ($sig.Status -ne "Valid") {
+            Write-Warning "Executável sem assinatura Authenticode válida. Hash e análise antivírus não substituem certificado de editor."
+          }
+      - name: Disponibilizar arquivo verificado por hash
+        uses: actions/upload-artifact@v4
+        with:
+          name: Samuel-Captura-release-oficial-v1.2.0
+          path: ${{ runner.temp }}\SnapTool-v1.2.0-win-x64.exe
+          if-no-files-found: error
+          retention-days: 14
